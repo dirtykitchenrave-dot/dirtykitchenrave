@@ -22,6 +22,14 @@ export function releasedReleases(c: Catalog): Release[] {
   return sortedReleases(c).filter((r) => !isUpcoming(r))
 }
 
+/**
+ * Full catalogue for the home flick book, oldest first, so the newest release
+ * is the last one and the upcoming ones sit past it.
+ */
+export function crateReleases(c: Catalog): Release[] {
+  return sortedReleases(c).reverse()
+}
+
 /** Upcoming releases, soonest first. */
 export function upcomingReleases(c: Catalog): Release[] {
   return sortedReleases(c)

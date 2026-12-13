@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Channels from '@/components/Channels'
 import DemoCta from '@/components/DemoCta'
+import Hero1 from '@/components/Hero1'
 import HeroDrop from '@/components/HeroDrop'
 import Marquee from '@/components/Marquee'
 import ReleaseCard from '@/components/ReleaseCard'
@@ -9,13 +10,16 @@ import ShopGrid from '@/components/ShopGrid'
 import { isLang } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import {
+  artistNames,
   artistsByIds,
   artistsWithCounts,
+  crateReleases,
   getCatalog,
   latestRelease,
   releasedReleases,
   upcomingReleases,
 } from '@/lib/catalog'
+import { artworkAt, formatDate, isUpcoming, joinNames } from '@/lib/format'
 import { GENRE_MARQUEE, LINKS, SITE } from '@/lib/site'
 import { toCard } from '@/lib/view'
 
@@ -28,6 +32,23 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const c = await getCatalog()
 
   const latest = latestRelease(c)
+  const trackCount = new Map<number, number>()
+  for (const t of c.tracks) trackCount.set(t.releaseId, (trackCount.get(t.releaseId) || 0) + 1)
+  const flick = crateReleases(c).map((r) => {
+    const names = artistNames(c, r)
+    return {
+      slug: r.slug,
+      catalog: r.catalog || '',
+      title: r.title,
+      artist: names.length ? joinNames(names, lang) : lang === 'es' ? 'Varios artistas' : 'Various Artists',
+      date: formatDate(r.releaseDate, lang),
+      tracks: trackCount.get(r.id) || 0,
+      art: artworkAt(r.artwork, 480),
+      soon: isUpcoming(r),
+    }
+  })
+  const flickFound = latest ? flick.findIndex((r) => r.slug === latest.slug) : -1
+  const flickStart = flickFound >= 0 ? flickFound : Math.max(0, flick.length - 1)
   const upcoming = upcomingReleases(c).slice(0, 4)
   const released = releasedReleases(c)
   const drops = [
@@ -75,6 +96,37 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Hero1
+        lang={lang}
+        items={flick}
+        start={flickStart}
+        copy={{
+          a: d.home.flickA,
+          em: d.home.flickEm,
+          b: d.home.flickB,
+          lead: d.home.flickLead,
+          jump: d.home.flickJump,
+          search: d.home.flickSearch,
+          open: d.home.flickOpen,
+          hint: d.home.flickHint,
+          empty: d.home.flickEmpty,
+          prev: d.home.flickPrev,
+          next: d.home.flickNext,
+          label: d.home.flickLabel,
+          of: d.home.flickOf,
+          track: d.home.flickTrack,
+          tracks: d.home.flickTracks,
+          back10: d.home.flickBack10,
+          fwd10: d.home.flickFwd10,
+          home: d.home.flickHome,
+          end: d.home.flickEnd,
+          gDkr: d.home.flickGDkr,
+          gAnth: d.home.flickGAnth,
+          gEp: d.home.flickGEp,
+          gLp: d.home.flickGLp,
+          soon: d.home.flickSoon,
+        }}
+      />
       <HeroDrop lang={lang} d={d} release={latest} artists={latest ? artistsByIds(c, latest.artistIds) : []} />
 
       <Marquee items={GENRE_MARQUEE} />
