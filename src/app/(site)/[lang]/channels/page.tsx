@@ -71,6 +71,15 @@ export default async function ChannelsPage({ params }: Props) {
         </h1>
         <p className="lead">{d.hub.lead}</p>
         <nav className="ch-jumps" aria-label={d.hub.jumps}>
+          <a href="#youtube">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M23.5 6.2a3 3 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3 3 0 0 0 .5 6.2 31.8 31.8 0 0 0 0 12a31.8 31.8 0 0 0 .5 5.8 3 3 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3 3 0 0 0 2.12-2.14A31.8 31.8 0 0 0 24 12a31.8 31.8 0 0 0-.5-5.8zM9.75 15.57V8.43L15.84 12l-6.09 3.57z"
+              />
+            </svg>
+            <span>{d.hub.youtube}</span>
+          </a>
           <a href="#podcast">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="8.2" cy="7.6" r="2.15" fill="currentColor" />
@@ -105,15 +114,6 @@ export default async function ChannelsPage({ params }: Props) {
               />
             </svg>
             <span>{d.hub.soundcloud}</span>
-          </a>
-          <a href="#youtube">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M23.5 6.2a3 3 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3 3 0 0 0 .5 6.2 31.8 31.8 0 0 0 0 12a31.8 31.8 0 0 0 .5 5.8 3 3 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3 3 0 0 0 2.12-2.14A31.8 31.8 0 0 0 24 12a31.8 31.8 0 0 0-.5-5.8zM9.75 15.57V8.43L15.84 12l-6.09 3.57z"
-              />
-            </svg>
-            <span>{d.hub.youtube}</span>
           </a>
         </nav>
       </header>
