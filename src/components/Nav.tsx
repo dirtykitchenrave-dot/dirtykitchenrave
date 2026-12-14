@@ -105,18 +105,30 @@ export default function Nav({ lang, t }: { lang: Lang; t: NavLabels }) {
     return () => cancelAnimationFrame(id)
   }, [pathname, lang])
 
+  // Kitchen Pass has its own page now, not a Shop anchor: every href is a
+  // distinct route, so keys are unique and aria-current can actually match
+  // (a pathname never contains the old #kitchen-pass fragment).
   const items = [
-    { href: `/${lang}/releases`, label: t.releases },
-    { href: `/${lang}/shop#kitchen-pass`, label: t.kitchenPass },
-    { href: `/${lang}/artists`, label: t.artists },
-    { href: `/${lang}/flick-book`, label: t.flickBook },
-    { href: `/${lang}/shop`, label: t.shop },
-    { href: `/${lang}/channels`, label: t.channels },
-    { href: `/${lang}/demos`, label: t.demos },
-    { href: `/${lang}/booking`, label: t.booking },
-    { href: `/${lang}/about`, label: t.about },
+    { key: 'releases', href: `/${lang}/releases`, label: t.releases },
+    { key: 'kitchen-pass', href: `/${lang}/kitchen-pass`, label: t.kitchenPass },
+    { key: 'artists', href: `/${lang}/artists`, label: t.artists },
+    { key: 'flick-book', href: `/${lang}/flick-book`, label: t.flickBook },
+    { key: 'shop', href: `/${lang}/shop`, label: t.shop },
+    { key: 'channels', href: `/${lang}/channels`, label: t.channels },
+    { key: 'demos', href: `/${lang}/demos`, label: t.demos },
+    { key: 'booking', href: `/${lang}/booking`, label: t.booking },
+    { key: 'about', href: `/${lang}/about`, label: t.about },
   ]
+  const searchLabel = lang === 'es' ? 'Buscar' : 'Search'
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/')
+  const itemEvent = (key: string, placement: string) =>
+    key === 'kitchen-pass'
+      ? {
+          'data-dkr-event': 'kitchen_pass_click',
+          'data-dkr-placement': placement,
+          'data-dkr-language': lang,
+        }
+      : {}
 
   const rememberLang = (l: Lang) => {
     document.cookie = `NEXT_LOCALE=${l}; path=/; max-age=31536000; samesite=lax`
@@ -128,10 +140,11 @@ export default function Nav({ lang, t }: { lang: Lang; t: NavLabels }) {
         <nav className="nav-links" aria-label="Main">
           {items.map((i) => (
             <Link
-              key={i.href}
+              key={i.key}
               href={i.href}
-              className={i.href.endsWith('/about') ? 'nav-more' : undefined}
+              className={i.key === 'about' ? 'nav-more' : undefined}
               aria-current={isActive(i.href) ? 'page' : undefined}
+              {...itemEvent(i.key, 'nav')}
             >
               {i.label}
             </Link>
@@ -160,10 +173,41 @@ export default function Nav({ lang, t }: { lang: Lang; t: NavLabels }) {
               </Link>
             ))}
           </div>
-          <a className="pill" href={LINKS.discord} target="_blank" rel="noopener noreferrer">
+          {/* Search rides with the pills, not the nine-item link row, which
+              has no room for a tenth label. Below the collapse point the
+              pills hide and the mobile sheet carries Search instead. */}
+          <Link
+            className="pill"
+            href={`/${lang}/search`}
+            aria-current={isActive(`/${lang}/search`) ? 'page' : undefined}
+            data-dkr-event="nav_click"
+            data-dkr-placement="nav_search"
+            data-dkr-language={lang}
+          >
+            {searchLabel}
+          </Link>
+          <a
+            className="pill"
+            href={LINKS.discord}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-dkr-event="outbound_click"
+            data-dkr-placement="nav"
+            data-dkr-platform="discord"
+            data-dkr-language={lang}
+          >
             {t.discord}
           </a>
-          <a className="pill fill" href={LINKS.beatport} target="_blank" rel="noopener noreferrer">
+          <a
+            className="pill fill"
+            href={LINKS.beatport}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-dkr-event="outbound_click"
+            data-dkr-placement="nav"
+            data-dkr-platform="beatport"
+            data-dkr-language={lang}
+          >
             {t.listen}
           </a>
           <button
@@ -192,13 +236,41 @@ export default function Nav({ lang, t }: { lang: Lang; t: NavLabels }) {
         </button>
       ) : null}
       <nav id="mobile-menu" className="sheet" data-open={open} aria-label="Mobile">
-        <Link href={`/${lang}`}>{lang === 'es' ? 'Inicio' : 'Home'}</Link>
+        {/* Close on tap as well as on route change: tapping the page you
+            are already on changes no pathname, so the sheet stayed open. */}
+        <Link href={`/${lang}`} onClick={() => setOpen(false)}>
+          {lang === 'es' ? 'Inicio' : 'Home'}
+        </Link>
+        <Link
+          href={`/${lang}/search`}
+          onClick={() => setOpen(false)}
+          aria-current={isActive(`/${lang}/search`) ? 'page' : undefined}
+          data-dkr-event="nav_click"
+          data-dkr-placement="mobile_menu_search"
+          data-dkr-language={lang}
+        >
+          {searchLabel}
+        </Link>
         {items.map((i) => (
-          <Link key={i.href} href={i.href}>
+          <Link
+            key={i.key}
+            href={i.href}
+            onClick={() => setOpen(false)}
+            aria-current={isActive(i.href) ? 'page' : undefined}
+            {...itemEvent(i.key, 'mobile_menu')}
+          >
             {i.label}
           </Link>
         ))}
-        <a href={LINKS.discord} target="_blank" rel="noopener noreferrer">
+        <a
+          href={LINKS.discord}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-dkr-event="outbound_click"
+          data-dkr-placement="mobile_menu"
+          data-dkr-platform="discord"
+          data-dkr-language={lang}
+        >
           {t.discord}
         </a>
       </nav>

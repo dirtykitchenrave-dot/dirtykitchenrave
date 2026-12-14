@@ -79,6 +79,13 @@ export function toPlayerTrack(c: Catalog, t: Track, r: Release, lang: Lang): Pla
     tidalUrl: t.tidalUrl ?? null,
     artistNames: people.map((a) => a.name),
     href: `/${lang}/releases/${r.slug}#t-${t.id}`,
+    // Date-aware primary buy for the sticky player (Beatport through the
+    // two-week exclusive, verified Bandcamp from day 15), plus the plain
+    // release route and catalogue number for the button and its event.
+    buy: primaryBuy(r),
+    catalogue: r.catalog,
+    release: r.slug,
+    releaseHref: `/${lang}/releases/${r.slug}`,
   }
 }
 
@@ -148,6 +155,9 @@ export function toTrackRow(c: Catalog, t: Track, r: Release, lang: Lang, withRel
     releaseDate: withRelease ? formatDate(r.releaseDate, lang) : undefined,
     releaseDateIso: withRelease ? r.releaseDate : undefined,
     releaseHref: `/${lang}/releases/${r.slug}`,
+    buy: primaryBuy(r),
+    catalogue: r.catalog,
+    release: r.slug,
   }
 }
 

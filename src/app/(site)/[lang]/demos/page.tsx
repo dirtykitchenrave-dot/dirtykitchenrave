@@ -4,6 +4,7 @@ import { isLang } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { LINKS } from '@/lib/site'
 import { pageMeta } from '@/lib/view'
+import '@/app/free-fixes-c.css'
 
 type Props = { params: Promise<{ lang: string }> }
 
@@ -18,6 +19,18 @@ export default async function DemosPage({ params }: Props) {
   const { lang } = await params
   if (!isLang(lang)) notFound()
   const d = getDictionary(lang)
+  const c =
+    lang === 'es'
+      ? {
+          boxTitle: 'Qué esperar',
+          boxText:
+            'Dirty Kitchen Rave escucha todas las demos que llegan a través de LabelRadar. En esta página no se promete ningún plazo de respuesta.',
+        }
+      : {
+          boxTitle: 'What to expect',
+          boxText:
+            'Dirty Kitchen Rave listens to every demo sent through LabelRadar. No response time is promised on this page.',
+        }
 
   return (
     <>
@@ -31,8 +44,20 @@ export default async function DemosPage({ params }: Props) {
         {d.demos.body.map((p) => (
           <p key={p}>{p}</p>
         ))}
+        <div className="c-box">
+          <h2>{c.boxTitle}</h2>
+          <p>{c.boxText}</p>
+        </div>
         <p style={{ marginTop: '2rem' }}>
-          <a className="btn" href={LINKS.demos} target="_blank" rel="noopener noreferrer">
+          <a
+            className="btn"
+            href={LINKS.demos}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-dkr-event="demo_click"
+            data-dkr-placement="demos"
+            data-dkr-platform="labelradar"
+          >
             {d.demos.cta}
           </a>
         </p>

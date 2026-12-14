@@ -19,9 +19,11 @@ import {
   releasedReleases,
   upcomingReleases,
 } from '@/lib/catalog'
-import { artworkAt } from '@/lib/format'
+import { kitchenPassOpen } from '@/lib/funnel'
+import { artworkAt, slugify } from '@/lib/format'
 import { GENRE_MARQUEE, LINKS, SITE } from '@/lib/site'
-import { toCard, toPlayerTrack } from '@/lib/view'
+import { chipGenre, toCard, toPlayerTrack } from '@/lib/view'
+import '@/app/free-fixes-b.css'
 
 export const revalidate = 3600
 
@@ -32,7 +34,15 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const c = await getCatalog()
 
   const latest = latestRelease(c)
-  const upcoming = upcomingReleases(c).slice(0, 4)
+  // Every upcoming release in the catalogue. Slicing this to four hid
+  // DKR0391; anything still missing is missing from the data, not the page.
+  const upcoming = upcomingReleases(c)
+  const es = lang === 'es'
+  const passOpen = kitchenPassOpen()
+  const card = (r: (typeof upcoming)[number]) => ({
+    ...toCard(c, r, lang),
+    genres: r.genres.map((g) => ({ name: chipGenre(g), slug: slugify(g), href: `/${lang}/genres/${slugify(g)}` })),
+  })
   const released = releasedReleases(c)
   const drops = [
     ...(latest && released.some((r) => r.id === latest.id) ? [latest] : []),
@@ -86,24 +96,45 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HeroDrop lang={lang} d={d} release={latest} artists={latest ? artistsByIds(c, latest.artistIds) : []} preview={latestPreview} meta={latestMeta || undefined} />
-      <section className="pad"><p className="lead">{d.pass.releasesInCatalogue(c.releases.length)}</p></section>
+      <section className="pad dkrb-home-strip">
+        <p className="lead">{d.pass.releasesInCatalogue(c.releases.length)}</p>
+        <p className="dkrb-head-links">
+          <Link className="btn ghost" href={`/${lang}/search`}>
+            {es ? 'Buscar en todo el catálogo' : 'Search the whole catalogue'}
+          </Link>
+          <Link
+            className="btn ghost"
+            href={`/${lang}/kitchen-pass`}
+            data-dkr-event="kitchen_pass_click"
+            data-dkr-placement="home_strip"
+            data-dkr-platform="bandcamp"
+            data-dkr-window={passOpen ? 'open' : 'closed'}
+          >
+            {passOpen ? d.pass.title : `${d.pass.title} · ${d.pass.closedShort}`}
+          </Link>
+        </p>
+      </section>
 
       <Marquee items={GENRE_MARQUEE} />
 
 
       {upcoming.length > 0 && (
-        <section>
+        <section id="coming-soon">
           <div className="pad-top section-head">
             <h2 className="big">{d.home.upcomingTitle}</h2>
+            <Link href={`/${lang}/releases#coming-soon`}>
+              {es ? `Todos los próximos (${upcoming.length})` : `All coming soon (${upcoming.length})`}
+            </Link>
           </div>
           <div className="drops">
             {upcoming.map((r) => (
               <ReleaseCard
                 key={r.id}
-                r={toCard(c, r, lang)}
+                r={card(r)}
                 href={`/${lang}/releases/${r.slug}`}
                 upcomingLabel={d.releases.upcoming}
                 playLabel={d.release.play}
+                placement="home_upcoming"
               />
             ))}
           </div>
@@ -119,10 +150,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           {drops.map((r) => (
             <ReleaseCard
               key={r.id}
-              r={toCard(c, r, lang)}
+              r={card(r)}
               href={`/${lang}/releases/${r.slug}`}
               upcomingLabel={d.releases.upcoming}
               playLabel={d.release.play}
+              placement="home_latest"
             />
           ))}
         </div>

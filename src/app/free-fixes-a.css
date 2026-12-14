@@ -1,0 +1,146 @@
+/* Free fixes A — funnel measurement surfaces, sticky-player sale,
+   dedicated Kitchen Pass page, nav/footer/links routes.
+   Loaded after globals.css; every new class is ffa- prefixed. */
+
+/* ---------------------------------------------------- STICKY PLAYER SALE */
+/* Text Buy (date-aware destination) and an explicit release link, ahead of
+   the icon-only platform links. Intent is highest while listening. */
+.ffa-player-buy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0.4rem 0.75rem;
+  border: 2px solid var(--naranja);
+  background: var(--naranja);
+  color: var(--tinta);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: 0.78rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.ffa-player-buy:hover {
+  background: var(--blanco);
+  border-color: var(--blanco);
+}
+.ffa-player-release {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0.4rem 0.2rem;
+  color: var(--hormigon);
+  font-weight: 800;
+  font-size: 0.78rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.ffa-player-release:hover {
+  color: var(--naranja);
+}
+.player .out {
+  flex-wrap: wrap;
+  row-gap: 0.35rem;
+}
+/* The "listen to the full track" cue is the first thing to give way:
+   title, Buy and the platform icons all outrank it. */
+@media (max-width: 1200px) {
+  .player .fullcue {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .player .out {
+    justify-content: flex-start;
+  }
+  .player .full {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+  .ffa-player-buy,
+  .ffa-player-release {
+    font-size: 0.72rem;
+  }
+}
+
+/* --------------------------------------------------------- KITCHEN PASS */
+.ffa-pass-smallprint {
+  margin-top: 0.6rem;
+  font-weight: 600;
+  max-width: 52ch;
+}
+.ffa-pass-status {
+  display: inline-block;
+  margin-top: 1.2rem;
+  border: var(--borde);
+  background: var(--naranja);
+  color: var(--tinta);
+  padding: 0.7rem 1rem;
+  font-weight: 800;
+  max-width: 62ch;
+}
+.ffa-pass-status[data-window='closed'] {
+  background: var(--blanco);
+}
+.ffa-pass-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.ffa-pass-grid > div {
+  border: var(--borde);
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+.ffa-pass-h {
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.ffa-pass-price {
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+.ffa-pass-list {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 1.2rem;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .ffa-pass-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------------------------------------------ NAV */
+/* Search pill and mobile-sheet entries can be the current page too. */
+.nav-right a.pill[aria-current='page'] {
+  background: var(--naranja);
+  border-color: var(--naranja);
+  color: var(--tinta);
+}
+.sheet a[aria-current='page'] {
+  color: var(--naranja);
+}
+
+/* Back-to-top already clears the player via --player-h, but the cookie
+   bar sits on top of the same corner (z 60 over z 35) and buried it.
+   While the bar is up, the button simply is not there. */
+body:has(.ck-bar) .to-top {
+  display: none;
+}

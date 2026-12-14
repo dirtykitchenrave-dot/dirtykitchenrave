@@ -12,7 +12,10 @@ interface Labels {
   noPlays: string
 }
 
-/** One read of /api/charts. The list is the morning snapshot. */
+/** One read of /api/charts. The list is the morning snapshot.
+ * Internal site play numbers are deliberately not shown: they are small,
+ * they only count previews on this site, and they read as proof they are not.
+ * An empty snapshot hides the section rather than announcing no plays. */
 export default function PlayCharts({ lang, labels }: { lang: Lang; labels: Labels }) {
   const [artists, setArtists] = useState<ChartArtist[] | null>(null)
   const [tracks, setTracks] = useState<ChartTrack[] | null>(null)
@@ -36,45 +39,49 @@ export default function PlayCharts({ lang, labels }: { lang: Lang; labels: Label
     }
   }, [])
 
+  if (artists === null || tracks === null) return null
+  if (!artists.length && !tracks.length) return null
+  const note =
+    lang === 'es'
+      ? 'Según las escuchas de previews en esta web. Es una forma de descubrir el catálogo, no una lista de ventas.'
+      : 'Based on preview plays on this site. A way into the catalogue, not a sales chart.'
+
   return (
-    <div className="charts">
-      <div>
-        <h2>{labels.topArtists}</h2>
-        {artists === null ? null : artists.length ? (
-          <ol className="chart">
-            {artists.map((row, i) => (
-              <li key={row.id}>
-                <span className="n">{i + 1}</span>
-                <Link href={`/${lang}/artists/${row.slug}`}>{row.name}</Link>
-                <span className="cnt">{row.plays}</span>
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <p>{labels.noPlays}</p>
-        )}
+    <section className="pad">
+      <p className="c-charts-note">{note}</p>
+      <div className="charts">
+        {artists.length ? (
+          <div>
+            <h2>{labels.topArtists}</h2>
+            <ol className="chart">
+              {artists.map((row, i) => (
+                <li key={row.id}>
+                  <span className="n">{i + 1}</span>
+                  <Link href={`/${lang}/artists/${row.slug}`}>{row.name}</Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ) : null}
+        {tracks.length ? (
+          <div>
+            <h2>{labels.topTracks}</h2>
+            <ol className="chart">
+              {tracks.map((row, i) => (
+                <li key={row.id}>
+                  <span className="n">{i + 1}</span>
+                  <span>
+                    <Link href={`/${lang}/releases/${row.releaseSlug}#t-${row.id}`}>
+                      {row.mix ? `${row.title} (${row.mix})` : row.title}
+                    </Link>
+                    {row.artistNames.length ? <span className="who">{joinNames(row.artistNames, lang)}</span> : null}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ) : null}
       </div>
-      <div>
-        <h2>{labels.topTracks}</h2>
-        {tracks === null ? null : tracks.length ? (
-          <ol className="chart">
-            {tracks.map((row, i) => (
-              <li key={row.id}>
-                <span className="n">{i + 1}</span>
-                <span>
-                  <Link href={`/${lang}/releases/${row.releaseSlug}#t-${row.id}`}>
-                    {row.mix ? `${row.title} (${row.mix})` : row.title}
-                  </Link>
-                  {row.artistNames.length ? <span className="who">{joinNames(row.artistNames, lang)}</span> : null}
-                </span>
-                <span className="cnt">{row.plays}</span>
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <p>{labels.noPlays}</p>
-        )}
-      </div>
-    </div>
+    </section>
   )
 }

@@ -163,6 +163,40 @@ export function PodcastPlayer({
   if (!current) return null
   const isThisPlaying = playing && loadedUrl.current === current.audioUrl
 
+  // Recent episodes stay visible; the archive is one expander, so the page
+  // no longer renders the whole feed as a wall. Playback is unchanged.
+  const RECENT = 5
+  const recent = show.episodes.slice(0, RECENT)
+  const archive = show.episodes.slice(RECENT)
+  const archiveLabel =
+    lang === 'es' ? `Episodios anteriores (${archive.length})` : `Earlier episodes (${archive.length})`
+
+  function episodeRow(ep: PodcastEpisode) {
+    const on = ep.id === current.id
+    const rowPlaying = on && isThisPlaying
+    return (
+      <li key={ep.id}>
+        <button
+          type="button"
+          className="pc-ep"
+          aria-current={on ? 'true' : undefined}
+          aria-label={`${rowPlaying ? labels.pause : labels.play}: ${ep.title}`}
+          onClick={() => toggle(ep)}
+        >
+          <span className="num">{ep.episode ?? '–'}</span>
+          <span className="name">
+            <b>{ep.title}</b>
+            {ep.publishedAt ? <span>{formatPodcastDate(ep.publishedAt, lang)}</span> : null}
+          </span>
+          <span className="len">{ep.durationSec ? formatPodcastClock(ep.durationSec) : ''}</span>
+          <span className="mark" aria-hidden="true">
+            {rowPlaying ? '❚❚' : '▶'}
+          </span>
+        </button>
+      </li>
+    )
+  }
+
   return (
     <>
       <section className="pc-stage">
@@ -221,35 +255,15 @@ export function PodcastPlayer({
       <section className="pc-list">
         <div className="pc-list-head">
           <h2>{labels.episodes}</h2>
-          <span>{show.episodes.length}</span>
+          <span aria-label={`${show.episodes.length} ${labels.episodes}`}>{show.episodes.length}</span>
         </div>
-        <ol>
-          {show.episodes.map((ep) => {
-            const on = ep.id === current.id
-            const rowPlaying = on && isThisPlaying
-            return (
-              <li key={ep.id}>
-                <button
-                  type="button"
-                  className="pc-ep"
-                  aria-current={on ? 'true' : undefined}
-                  aria-label={`${rowPlaying ? labels.pause : labels.play}: ${ep.title}`}
-                  onClick={() => toggle(ep)}
-                >
-                  <span className="num">{ep.episode ?? '–'}</span>
-                  <span className="name">
-                    <b>{ep.title}</b>
-                    {ep.publishedAt ? <span>{formatPodcastDate(ep.publishedAt, lang)}</span> : null}
-                  </span>
-                  <span className="len">{ep.durationSec ? formatPodcastClock(ep.durationSec) : ''}</span>
-                  <span className="mark" aria-hidden="true">
-                    {rowPlaying ? '❚❚' : '▶'}
-                  </span>
-                </button>
-              </li>
-            )
-          })}
-        </ol>
+        <ol>{recent.map(episodeRow)}</ol>
+        {archive.length ? (
+          <details className="c-pc-archive">
+            <summary>{archiveLabel}</summary>
+            <ol>{archive.map(episodeRow)}</ol>
+          </details>
+        ) : null}
       </section>
     </>
   )

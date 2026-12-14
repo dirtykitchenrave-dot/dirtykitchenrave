@@ -25,7 +25,21 @@ export interface ReleaseCardData {
   /** First Beatport preview of the release (null if none). */
   preview?: PlayerTrack | null
   /** Date-aware primary buy, verified catalogue link only. */
-  buy?: { href: string; label: string } | null
+  buy?: { href: string; label: string; platform?: string } | null
+  /** Every genre the release belongs to (chip names). When present these
+   * replace the single primary genre, so multi-genre membership never
+   * looks like a wrong filter result. Optional: callers that only have
+   * toCard() data keep the primary genre. */
+  genres?: { name: string; slug: string; href?: string }[]
+}
+
+/** Platform slug for analytics when the caller did not name one. Read from
+ * the verified href itself, never guessed into a link. */
+function buyPlatform(buy: { href: string; platform?: string }): string {
+  if (buy.platform) return buy.platform.toLowerCase()
+  if (buy.href.includes('bandcamp.com')) return 'bandcamp'
+  if (buy.href.includes('beatport.com')) return 'beatport'
+  return 'other'
 }
 
 /**
@@ -37,11 +51,17 @@ export default function ReleaseCard({
   href,
   upcomingLabel,
   playLabel = 'Play',
+  placement = 'release_card',
+  matchedGenreSlug,
 }: {
   r: ReleaseCardData
   href: string
   upcomingLabel: string
   playLabel?: string
+  /** Analytics placement, e.g. home_upcoming, releases_explorer. */
+  placement?: string
+  /** Genre filter currently applied, highlighted in the genre list. */
+  matchedGenreSlug?: string
 }) {
   return (
     <article className="drop">
@@ -53,7 +73,16 @@ export default function ReleaseCard({
       <div className="row">
         {r.upcoming ? <span className="pre">{upcomingLabel}</span> : null}
         {r.catalog ? <span>{r.catalog}</span> : <span />}
-        {r.genre ? (
+        {r.genres && r.genres.length > 0 ? (
+          <span className="genre dkrb-card-genres">
+            {r.genres.map((g, i) => (
+              <span key={g.slug} className={g.slug === matchedGenreSlug ? 'dkrb-matched' : undefined}>
+                {i > 0 ? ' · ' : null}
+                {g.href ? <Link href={g.href}>{g.name}</Link> : g.name}
+              </span>
+            ))}
+          </span>
+        ) : r.genre ? (
           <span className="genre">{r.genreHref ? <Link href={r.genreHref}>{r.genre}</Link> : r.genre}</span>
         ) : null}
         <time dateTime={r.dateIso}>{r.date}</time>
@@ -74,7 +103,17 @@ export default function ReleaseCard({
         </h3>
         {r.buy ? (
           <p className="drop-buy">
-            <a className="btn" href={r.buy.href} target="_blank" rel="noopener noreferrer">
+            <a
+              className="btn"
+              href={r.buy.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-dkr-event="buy_click"
+              data-dkr-placement={placement}
+              data-dkr-platform={buyPlatform(r.buy)}
+              data-dkr-catalogue={r.catalog || undefined}
+              data-dkr-release={r.slug}
+            >
               {r.buy.label}
             </a>
           </p>

@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { trackDkrEvent } from '@/lib/analytics'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Lang } from '@/i18n/config'
 import { colourFor } from '@/lib/format'
@@ -62,8 +63,7 @@ function groupOf(catalog: string): string {
 
 /** Consent is handled by the layout's gtag defaults; this only names the event. */
 function trackFlick(action: string, item: Hero1Item) {
-  const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag
-  gtag?.('event', 'flick_book', { action, catalogue: item.catalog, release: item.slug })
+  trackDkrEvent('flick_book', { placement: `flick_book_${action}`, catalogue: item.catalog || undefined, release: item.slug })
 }
 
 const SPAN = 4

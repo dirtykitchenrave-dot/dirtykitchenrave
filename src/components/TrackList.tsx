@@ -35,6 +35,9 @@ export interface TrackRow {
   releaseDate?: string
   releaseDateIso?: string
   releaseHref: string
+  buy?: { platform: 'Bandcamp' | 'Beatport'; href: string } | null
+  catalogue?: string | null
+  release?: string
 }
 
 export interface TrackListLabels extends PlatformLabels {
@@ -98,6 +101,10 @@ export default function TrackList({
           tidalUrl: t.tidalUrl,
           artistNames: t.artistNames,
           href: `${t.releaseHref}#t-${t.id}`,
+          buy: t.buy,
+          catalogue: t.catalogue,
+          release: t.release,
+          releaseHref: t.releaseHref,
         })),
     [tracks, lang],
   )

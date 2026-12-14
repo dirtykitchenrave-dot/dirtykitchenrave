@@ -72,7 +72,7 @@ export default function HeroDrop({
           <div className="btns">
             {preview ? <PlayButton track={preview} playLabel={d.release.play} pauseLabel={d.release.pause} /> : null}
             {buy ? (
-              <a className="btn" href={buy.href} target="_blank" rel="noopener noreferrer">
+              <a className="btn" href={buy.href} target="_blank" rel="noopener noreferrer" data-dkr-event="buy_click" data-dkr-placement="home_hero" data-dkr-platform={buy.platform.toLowerCase()} data-dkr-catalogue={release?.catalog || undefined} data-dkr-release={release?.slug}>
                 {buy.platform === 'Bandcamp' ? d.release.buyBandcamp : d.release.buy}
               </a>
             ) : null}

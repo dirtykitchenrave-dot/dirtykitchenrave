@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Artwork from '@/components/Artwork'
-import KitchenPass from '@/components/KitchenPass'
 import PlayButton from '@/components/PlayButton'
 import ReleaseCard from '@/components/ReleaseCard'
 import TrackList, { type TrackRow } from '@/components/TrackList'
@@ -14,12 +13,14 @@ import {
   findRelease,
   getCatalog,
   releasesByArtist,
+  sortedReleases,
   tracksFor,
 } from '@/lib/catalog'
 import { kitchenPassOpen, primaryBuy } from '@/lib/funnel'
 import { artworkAt, catalogNumber, formatDate, isUpcoming, joinNames, slugify } from '@/lib/format'
 import { SITE } from '@/lib/site'
-import { breadcrumbJsonLd, pageMeta, toCard, toPlayerTrack, toTrackRow, trackListLabels } from '@/lib/view'
+import { breadcrumbJsonLd, chipGenre, pageMeta, toCard, toPlayerTrack, toTrackRow, trackListLabels } from '@/lib/view'
+import '@/app/free-fixes-b.css'
 
 export const revalidate = 3600
 
@@ -75,6 +76,32 @@ export default async function ReleasePage({ params }: Props) {
         .slice(0, 4)
     : []
 
+  // Routes onward for every release, including the compilations with no main
+  // artist: same series first, then shared genres (most shared, primary
+  // genre weighted, newest first). Catalogue facts only, nothing invented.
+  const card = (x: typeof r) => ({
+    ...toCard(c, x, lang),
+    genres: x.genres.map((g) => ({ name: chipGenre(g), slug: slugify(g), href: `/${lang}/genres/${slugify(g)}` })),
+  })
+  const seriesReleases = r.series
+    ? sortedReleases(c).filter((x) => x.series === r.series && x.id !== r.id)
+    : []
+  const shownIds = new Set([r.id, ...more.map((x) => x.id), ...seriesReleases.slice(0, 4).map((x) => x.id)])
+  const related = sortedReleases(c)
+    .filter((x) => !shownIds.has(x.id))
+    .map((x) => ({
+      x,
+      score:
+        x.genres.filter((g) => r.genres.includes(g)).length +
+        (r.genres[0] && x.genres[0] === r.genres[0] ? 1 : 0),
+    }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map((x) => x.x)
+  const passOpen = kitchenPassOpen()
+  const es = lang === 'es'
+
   const onlyTrack = tracks.length === 1 ? tracks[0] : undefined
   const primary = primaryBuy(r)
   const firstPreview = tracks.find((t) => t.sampleUrl)
@@ -82,16 +109,30 @@ export default async function ReleasePage({ params }: Props) {
   // Verified links only: primary first, then the other store and direct streaming.
   const buy = [
     primary
-      ? { label: primary.platform === 'Bandcamp' ? d.release.buyBandcamp : d.release.buy, href: primary.href, main: true }
+      ? {
+          label: primary.platform === 'Bandcamp' ? d.release.buyBandcamp : d.release.buy,
+          href: primary.href,
+          platform: primary.platform.toLowerCase(),
+          event: 'buy_click',
+          main: true,
+        }
       : null,
-    primary?.platform === 'Bandcamp' && r.links.beatport ? { label: d.release.buy, href: r.links.beatport } : null,
+    primary?.platform === 'Bandcamp' && r.links.beatport
+      ? { label: d.release.buy, href: r.links.beatport, platform: 'beatport', event: 'buy_click' }
+      : null,
     r.links.spotify || onlyTrack?.spotifyUrl
-      ? { label: d.release.listenSpotify, href: r.links.spotify || onlyTrack?.spotifyUrl }
+      ? { label: d.release.listenSpotify, href: r.links.spotify || onlyTrack?.spotifyUrl, platform: 'spotify', event: 'outbound_click' }
       : null,
-    r.links.apple ? { label: 'Apple Music', href: r.links.apple } : null,
-    r.links.soundcloud ? { label: 'SoundCloud', href: r.links.soundcloud } : null,
-    r.links.tidal || onlyTrack?.tidalUrl ? { label: d.release.buyTidal, href: r.links.tidal || onlyTrack?.tidalUrl } : null,
-  ].filter((b): b is { label: string; href: string; main?: boolean } => Boolean(b?.href))
+    r.links.apple ? { label: 'Apple Music', href: r.links.apple, platform: 'apple', event: 'outbound_click' } : null,
+    r.links.soundcloud
+      ? { label: 'SoundCloud', href: r.links.soundcloud, platform: 'soundcloud', event: 'outbound_click' }
+      : null,
+    r.links.tidal || onlyTrack?.tidalUrl
+      ? { label: d.release.buyTidal, href: r.links.tidal || onlyTrack?.tidalUrl, platform: 'tidal', event: 'buy_click' }
+      : null,
+  ].filter(
+    (b): b is { label: string; href: string; platform: string; event: string; main?: boolean } => Boolean(b?.href),
+  )
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -155,11 +196,47 @@ export default async function ReleasePage({ params }: Props) {
                 href={b.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-dkr-event={b.event}
+                data-dkr-placement="release_page"
+                data-dkr-platform={b.platform}
+                data-dkr-catalogue={r.catalog || undefined}
+                data-dkr-release={r.slug}
               >
                 {b.label}
               </a>
             ))}
           </div>
+          {/* Decision placement, next to Buy. Truthful about scope: the Pass
+              is for new releases, the back catalogue is not included, and a
+              closed window gets no buy call to action. */}
+          <aside className="dkrb-pass-decision">
+            <p>
+              <strong>{d.pass.title}.</strong>{' '}
+              {passOpen
+                ? es
+                  ? '10 £ al mes por todos los lanzamientos nuevos de DKR en Bandcamp. El catálogo anterior no está incluido.'
+                  : '£10 a month for every new DKR release on Bandcamp. The back catalogue is not included.'
+                : d.pass.closedText}
+            </p>
+            <Link
+              className="btn ghost"
+              href={`/${lang}/kitchen-pass`}
+              data-dkr-event="kitchen_pass_click"
+              data-dkr-placement="release_page"
+              data-dkr-platform="bandcamp"
+              data-dkr-catalogue={r.catalog || undefined}
+              data-dkr-release={r.slug}
+              data-dkr-window={passOpen ? 'open' : 'closed'}
+            >
+              {passOpen
+                ? es
+                  ? 'Ver The Kitchen Pass'
+                  : 'See The Kitchen Pass'
+                : es
+                  ? 'Cuándo reabre'
+                  : 'When it reopens'}
+            </Link>
+          </aside>
           <dl className="spec">
             {r.catalog && (
               <div>
@@ -171,11 +248,24 @@ export default async function ReleasePage({ params }: Props) {
               <dt>{d.release.date}</dt>
               <dd>{formatDate(r.releaseDate, lang)}</dd>
             </div>
-            {r.genres[0] && (
+            {r.genres.length > 0 && (
               <div>
                 <dt>{d.release.genre}</dt>
                 <dd>
-                  <Link href={`/${lang}/genres/${slugify(r.genres[0])}`}>{r.genres[0]}</Link>
+                  {r.genres.map((g, i) => (
+                    <span key={g}>
+                      {i > 0 && ' · '}
+                      <Link href={`/${lang}/genres/${slugify(g)}`}>{g}</Link>
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            )}
+            {r.series && (
+              <div>
+                <dt>{es ? 'Serie' : 'Series'}</dt>
+                <dd>
+                  <Link href={`/${lang}/releases?q=${encodeURIComponent(r.series)}`}>{r.series}</Link>
                 </dd>
               </div>
             )}
@@ -233,16 +323,62 @@ export default async function ReleasePage({ params }: Props) {
             {more.map((x) => (
               <ReleaseCard
                 key={x.id}
-                r={toCard(c, x, lang)}
+                r={card(x)}
                 href={`/${lang}/releases/${x.slug}`}
                 upcomingLabel={d.releases.upcoming}
                 playLabel={d.release.play}
+                placement="release_more_from_artist"
               />
             ))}
           </div>
         </section>
       )}
-      {kitchenPassOpen() ? <KitchenPass d={d} /> : null}
+      {seriesReleases.length > 0 && r.series && (
+        <section>
+          <div className="pad-top section-head">
+            <h2 className="big">{r.series}</h2>
+            <Link href={`/${lang}/releases?q=${encodeURIComponent(r.series)}`}>
+              {es ? `Toda la serie (${seriesReleases.length + 1})` : `The whole series (${seriesReleases.length + 1})`}
+            </Link>
+          </div>
+          <div className="drops">
+            {seriesReleases.slice(0, 4).map((x) => (
+              <ReleaseCard
+                key={x.id}
+                r={card(x)}
+                href={`/${lang}/releases/${x.slug}`}
+                upcomingLabel={d.releases.upcoming}
+                playLabel={d.release.play}
+                placement="release_series"
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section>
+          <div className="pad-top section-head">
+            <h2 className="big">{es ? 'También te puede gustar' : 'More like this'}</h2>
+            {r.genres[0] && (
+              <Link href={`/${lang}/genres/${slugify(r.genres[0])}`}>{chipGenre(r.genres[0])}</Link>
+            )}
+          </div>
+          <div className="drops">
+            {related.map((x) => (
+              <ReleaseCard
+                key={x.id}
+                r={card(x)}
+                href={`/${lang}/releases/${x.slug}`}
+                upcomingLabel={d.releases.upcoming}
+                playLabel={d.release.play}
+                placement="release_related_genre"
+                matchedGenreSlug={r.genres[0] ? slugify(r.genres[0]) : undefined}
+              />
+            ))}
+          </div>
+        </section>
+      )}
     </>
   )
 }

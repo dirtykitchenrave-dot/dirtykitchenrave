@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Artwork from '@/components/Artwork'
 import ReleaseCard from '@/components/ReleaseCard'
@@ -7,8 +8,10 @@ import { getDictionary } from '@/i18n/dictionaries'
 import { findArtist, getCatalog, releasesByArtist, remixesByArtist, tracksByArtist } from '@/lib/catalog'
 import { LABEL_MANAGER_SLUG, SITE, optimalBreaksArtistUrl } from '@/lib/site'
 import TrackList from '@/components/TrackList'
-import { artworkAt } from '@/lib/format'
-import { breadcrumbJsonLd, pageMeta, toCard, toTrackRow, trackListLabels } from '@/lib/view'
+import { primaryBuy } from '@/lib/funnel'
+import { artworkAt, formatDate, isUpcoming, slugify } from '@/lib/format'
+import { breadcrumbJsonLd, chipGenre, pageMeta, toCard, toTrackRow, trackListLabels } from '@/lib/view'
+import '@/app/free-fixes-b.css'
 
 export const revalidate = 3600
 
@@ -56,13 +59,34 @@ export default async function ArtistPage({ params }: Props) {
   }))
   const bioHref = optimalBreaksArtistUrl(a.slug, lang)
   const links = [
-    { label: 'Beatport', href: a.links.beatport },
-    { label: d.artists.bioLink, href: bioHref },
-    { label: 'Bandcamp', href: a.links.bandcamp },
-    { label: 'Spotify', href: a.links.spotify },
-    { label: 'SoundCloud', href: a.links.soundcloud },
-    { label: 'Instagram', href: a.links.instagram },
+    { label: 'Beatport', href: a.links.beatport, platform: 'beatport' },
+    { label: d.artists.bioLink, href: bioHref, platform: 'optimal-breaks' },
+    { label: 'Bandcamp', href: a.links.bandcamp, platform: 'bandcamp' },
+    { label: 'Spotify', href: a.links.spotify, platform: 'spotify' },
+    { label: 'SoundCloud', href: a.links.soundcloud, platform: 'soundcloud' },
+    { label: 'Instagram', href: a.links.instagram, platform: 'instagram' },
   ].filter((l) => l.href)
+
+  const es = lang === 'es'
+  const card = (x: (typeof releases)[number]) => ({
+    ...toCard(c, x, lang),
+    genres: x.genres.map((g) => ({ name: chipGenre(g), slug: slugify(g), href: `/${lang}/genres/${slugify(g)}` })),
+  })
+  // Latest release and its Buy high on the page, plus the genres this
+  // artist actually releases in. Derived from credits; no invented bio,
+  // country or socials.
+  const latest = releases[0] || remixes[0]
+  const latestBuy = latest ? primaryBuy(latest) : null
+  const genreCounts = new Map<string, { slug: string; name: string; count: number }>()
+  for (const r of [...releases, ...remixes]) {
+    for (const g of r.genres) {
+      const slug = slugify(g)
+      const cur = genreCounts.get(slug) || { slug, name: chipGenre(g), count: 0 }
+      cur.count++
+      genreCounts.set(slug, cur)
+    }
+  }
+  const artistGenres = [...genreCounts.values()].sort((x, y) => y.count - x.count || x.name.localeCompare(y.name))
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -93,11 +117,58 @@ export default async function ArtistPage({ params }: Props) {
             {d.artists.releasesCount(releases.length)}
           </span>
           <h1>{a.name}</h1>
-          <p className="lead">{a.bio?.[lang] || (bioHref ? d.artists.bioElsewhere : d.artists.noBio)}</p>
+          {/* A real bio or the Optimal Breaks route only: no placeholder
+              biography as the lead of the page. */}
+          {(a.bio?.[lang] || bioHref) && (
+            <p className="lead">{a.bio?.[lang] || d.artists.bioElsewhere}</p>
+          )}
+          {latest && (
+            <aside className="dkrb-pass-decision">
+              <p>
+                <strong>
+                  {isUpcoming(latest) ? (es ? 'Próximamente' : 'Coming soon') : es ? 'Último lanzamiento' : 'Latest release'}:
+                </strong>{' '}
+                <Link href={`/${lang}/releases/${latest.slug}`}>{latest.title}</Link>
+                {latest.catalog ? ` · ${latest.catalog}` : ''} · {formatDate(latest.releaseDate, lang)}
+              </p>
+              {latestBuy && (
+                <a
+                  className="btn"
+                  href={latestBuy.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-dkr-event="buy_click"
+                  data-dkr-placement="artist_latest"
+                  data-dkr-platform={latestBuy.platform.toLowerCase()}
+                  data-dkr-catalogue={latest.catalog || undefined}
+                  data-dkr-release={latest.slug}
+                >
+                  {latestBuy.platform === 'Bandcamp' ? d.release.buyBandcamp : d.release.buy}
+                </a>
+              )}
+            </aside>
+          )}
+          {artistGenres.length > 0 && (
+            <div className="tags" aria-label={d.release.genre}>
+              {artistGenres.slice(0, 6).map((g) => (
+                <Link key={g.slug} href={`/${lang}/genres/${g.slug}`}>
+                  {g.name}
+                </Link>
+              ))}
+            </div>
+          )}
           {links.length > 0 && (
             <div className="tags" aria-label={d.artists.links}>
               {links.map((l) => (
-                <a key={l.label} href={l.href!} target="_blank" rel="noopener noreferrer">
+                <a
+                  key={l.label}
+                  href={l.href!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-dkr-event="outbound_click"
+                  data-dkr-placement="artist_page"
+                  data-dkr-platform={l.platform}
+                >
                   {l.label}
                 </a>
               ))}
@@ -130,7 +201,7 @@ export default async function ArtistPage({ params }: Props) {
           </div>
           <div className="drops">
             {releases.map((r) => (
-              <ReleaseCard key={r.id} r={toCard(c, r, lang)} href={`/${lang}/releases/${r.slug}`} upcomingLabel={d.releases.upcoming} playLabel={d.release.play} />
+              <ReleaseCard key={r.id} r={card(r)} href={`/${lang}/releases/${r.slug}`} upcomingLabel={d.releases.upcoming} playLabel={d.release.play} placement="artist_releases" />
             ))}
           </div>
         </section>
@@ -143,7 +214,7 @@ export default async function ArtistPage({ params }: Props) {
           </div>
           <div className="drops">
             {remixes.map((r) => (
-              <ReleaseCard key={r.id} r={toCard(c, r, lang)} href={`/${lang}/releases/${r.slug}`} upcomingLabel={d.releases.upcoming} />
+              <ReleaseCard key={r.id} r={card(r)} href={`/${lang}/releases/${r.slug}`} upcomingLabel={d.releases.upcoming} playLabel={d.release.play} placement="artist_remixes" />
             ))}
           </div>
         </section>

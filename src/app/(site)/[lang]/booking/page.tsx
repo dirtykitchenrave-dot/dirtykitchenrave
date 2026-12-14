@@ -4,7 +4,9 @@ import BookingForm from '@/components/BookingForm'
 import { isLang } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { addMonths, calendarToday } from '@/lib/booking'
+import { SITE } from '@/lib/site'
 import { pageMeta } from '@/lib/view'
+import '@/app/free-fixes-c.css'
 
 type Props = { params: Promise<{ lang: string }> }
 
@@ -20,6 +22,20 @@ export default async function BookingPage({ params }: Props) {
   if (!isLang(lang)) notFound()
   const d = getDictionary(lang)
   const today = calendarToday()
+  const es = lang === 'es'
+  const c = es
+    ? {
+        emailLead:
+          '¿Prefieres no rellenar el formulario? Escribe al sello con lo básico: la fiesta, la fecha, la ciudad y qué quieres reservar.',
+        emailCta: 'Escribir al sello',
+        subject: 'Booking: noche del sello DIRTY KITCHEN RAVE',
+      }
+    : {
+        emailLead:
+          'Rather not fill in the form? Email the label with the basics: the event, the date, the city and what you want to book.',
+        emailCta: 'Email the label',
+        subject: 'Booking: DIRTY KITCHEN RAVE label night',
+      }
 
   return (
     <>
@@ -28,6 +44,22 @@ export default async function BookingPage({ params }: Props) {
         <p className="lead book-lead">{d.booking.lead}</p>
       </header>
       <section className="pad">
+        {SITE.contactEmail ? (
+          <div className="c-book-email">
+            <p>{c.emailLead}</p>
+            <div className="btns">
+              <a
+                className="btn ghost"
+                href={`mailto:${SITE.contactEmail}?subject=${encodeURIComponent(c.subject)}`}
+                data-dkr-event="booking_email_click"
+                data-dkr-placement="booking"
+                data-dkr-platform="email"
+              >
+                {c.emailCta}: {SITE.contactEmail}
+              </a>
+            </div>
+          </div>
+        ) : null}
         <BookingForm lang={lang} t={d.booking} today={today} latest={addMonths(today, 18)} />
       </section>
     </>
