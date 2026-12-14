@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Channels from '@/components/Channels'
 import ShopGrid from '@/components/ShopGrid'
 import { isLang } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
@@ -41,10 +40,6 @@ export default async function ShopPage({ params }: Props) {
           </a>
         </div>
       </section>
-      <section className="pad-top" style={{ borderBottom: 0 }}>
-        <h2 className="big">{d.shop.digital}</h2>
-      </section>
-      <Channels d={d} />
     </>
   )
 }

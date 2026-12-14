@@ -24,6 +24,8 @@ export interface ReleaseCardData {
   upcoming: boolean
   /** First Beatport preview of the release (null if none). */
   preview?: PlayerTrack | null
+  /** Date-aware primary buy, verified catalogue link only. */
+  buy?: { href: string; label: string } | null
 }
 
 /**
@@ -70,6 +72,13 @@ export default function ReleaseCard({
               ))
             : r.artists}
         </h3>
+        {r.buy ? (
+          <p className="drop-buy">
+            <a className="btn" href={r.buy.href} target="_blank" rel="noopener noreferrer">
+              {r.buy.label}
+            </a>
+          </p>
+        ) : null}
       </div>
     </article>
   )

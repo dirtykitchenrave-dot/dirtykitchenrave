@@ -8,6 +8,7 @@ import { LINKS } from '@/lib/site'
 
 interface NavLabels {
   releases: string
+  kitchenPass: string
   artists: string
   shop: string
   demos: string
@@ -105,11 +106,12 @@ export default function Nav({ lang, t }: { lang: Lang; t: NavLabels }) {
 
   const items = [
     { href: `/${lang}/releases`, label: t.releases },
+    { href: `/${lang}/shop#kitchen-pass`, label: t.kitchenPass },
     { href: `/${lang}/artists`, label: t.artists },
     { href: `/${lang}/shop`, label: t.shop },
+    { href: `/${lang}/channels`, label: t.channels },
     { href: `/${lang}/demos`, label: t.demos },
     { href: `/${lang}/booking`, label: t.booking },
-    { href: `/${lang}/channels`, label: t.channels },
     { href: `/${lang}/about`, label: t.about },
   ]
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/')

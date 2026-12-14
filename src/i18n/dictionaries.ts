@@ -8,6 +8,7 @@ const en = {
   },
   nav: {
     releases: 'Releases',
+    kitchenPass: 'Kitchen Pass',
     artists: 'Artists',
     shop: 'Shop',
     demos: 'Demos',
@@ -42,7 +43,7 @@ const en = {
       'DIRTY KITCHEN RAVE is a multi-genre bass label from London, made for bassheads, ravers and late-night misfits. It releases whatever hits hardest on a dancefloor and doesn\u2019t care which genre box it lands in.',
     about2:
       'Label manager Afghan Headspin runs a crew of UK and international producers with deep roots in the Spanish breaks scene. Beyond the releases, DKR streams on Twitch, hosts a podcast, runs a Discord and sells its own clothing and vinyl.',
-    tags: ['London', '400+ drops', 'Multi-genre', 'Demos open'],
+    tags: ['London', 'Multi-genre', 'Demos open'],
     dropsTitle: 'Drops',
     upcomingTitle: 'Coming soon',
     upcomingOn: 'Out',
@@ -101,6 +102,7 @@ const en = {
     tracks: 'Tracks',
     tracklist: 'Tracklist',
     buy: 'Buy on Beatport',
+    buyBandcamp: 'Buy on Bandcamp',
     buyTidal: 'Buy on TIDAL',
     listenSpotify: 'Listen on Spotify',
     listenOn: 'Listen on',
@@ -170,6 +172,19 @@ const en = {
       'Every genre on Dirty Kitchen Rave: breaks, UK bass, UK garage, bassline, drum & bass, electro, dubstep, techno and more.',
     metaDescription: (g: string, n: number) =>
       `${n} ${n === 1 ? 'release' : 'releases'} of ${g} on Dirty Kitchen Rave, the multi-genre bass label from London. Previews, tracklists and links to buy.`,
+  },
+  pass: {
+    title: 'The Kitchen Pass',
+    openText: '£10 a month. Every new Dirty Kitchen Rave release, direct from the label on Bandcamp.',
+    closedText: 'The Kitchen Pass is closed to new subscribers right now. It reopens on 5 February 2027.',
+    cta: 'Get The Kitchen Pass',
+    shopText: '£10 a month for every new release.',
+    closedShort: 'Reopens 5 February 2027.',
+    digitalText: 'Buy the catalogue direct on Bandcamp.',
+    releasesInCatalogue: (n: number) => `${n} releases in the catalogue`,
+    subscribe: 'Subscribe on YouTube',
+    follow: 'Follow on SoundCloud',
+    moreChannels: 'More channels',
   },
   shop: {
     title: 'Shop',
@@ -436,6 +451,7 @@ const es: Dictionary = {
   },
   nav: {
     releases: 'Lanzamientos',
+    kitchenPass: 'Kitchen Pass',
     artists: 'Artistas',
     shop: 'Tienda',
     demos: 'Demos',
@@ -470,7 +486,7 @@ const es: Dictionary = {
       'DIRTY KITCHEN RAVE es un sello de bass multigénero de Londres, hecho para bassheads, ravers y noctámbulos. Publica lo que más pega en una pista de baile, sin importarle en qué cajón de género cae.',
     about2:
       'El label manager, Afghan Headspin, dirige un equipo de productores británicos e internacionales con raíces profundas en la escena breakbeat española. Además de los lanzamientos, DKR emite en Twitch, tiene podcast, un Discord y su propia ropa y vinilos.',
-    tags: ['Londres', 'Más de 400 drops', 'Multigénero', 'Demos abiertas'],
+    tags: ['Londres', 'Multigénero', 'Demos abiertas'],
     dropsTitle: 'Drops',
     upcomingTitle: 'Próximamente',
     upcomingOn: 'Sale el',
@@ -529,6 +545,7 @@ const es: Dictionary = {
     tracks: 'Pistas',
     tracklist: 'Tracklist',
     buy: 'Comprar en Beatport',
+    buyBandcamp: 'Comprar en Bandcamp',
     buyTidal: 'Comprar en TIDAL',
     listenSpotify: 'Escuchar en Spotify',
     listenOn: 'Escuchar en',
@@ -598,6 +615,19 @@ const es: Dictionary = {
       'Todos los géneros de Dirty Kitchen Rave: breaks, UK bass, UK garage, bassline, drum & bass, electro, dubstep, techno y más.',
     metaDescription: (g: string, n: number) =>
       `${n} ${n === 1 ? 'lanzamiento' : 'lanzamientos'} de ${g} en Dirty Kitchen Rave, el sello de bass multigénero de Londres. Previews, tracklists y dónde comprar.`,
+  },
+  pass: {
+    title: 'The Kitchen Pass',
+    openText: '10 £ al mes. Todos los lanzamientos nuevos de Dirty Kitchen Rave, directos del sello en Bandcamp.',
+    closedText: 'The Kitchen Pass está cerrado a nuevas suscripciones ahora mismo. Reabre el 5 de febrero de 2027.',
+    cta: 'Consigue The Kitchen Pass',
+    shopText: '10 £ al mes por todos los lanzamientos nuevos.',
+    closedShort: 'Reabre el 5 de febrero de 2027.',
+    digitalText: 'Compra el catálogo directo en Bandcamp.',
+    releasesInCatalogue: (n: number) => `${n} lanzamientos en el catálogo`,
+    subscribe: 'Suscríbete en YouTube',
+    follow: 'Sigue al sello en SoundCloud',
+    moreChannels: 'Más canales',
   },
   shop: {
     title: 'Tienda',

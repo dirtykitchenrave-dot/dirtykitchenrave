@@ -88,6 +88,7 @@ export default async function LangLayout({
             lang={lang}
             t={{
               releases: d.nav.releases,
+              kitchenPass: d.nav.kitchenPass,
               artists: d.nav.artists,
               shop: d.nav.shop,
               demos: d.nav.demos,

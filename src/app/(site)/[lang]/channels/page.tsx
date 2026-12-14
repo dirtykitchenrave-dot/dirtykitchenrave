@@ -118,6 +118,34 @@ export default async function ChannelsPage({ params }: Props) {
         </nav>
       </header>
 
+
+
+
+      <section id="youtube">
+        <div className="ch-head">
+          <div>
+            <h2>{d.hub.youtube}</h2>
+            <p>{d.hub.youtubeLead}</p>
+          </div>
+          <a href={LINKS.youtube} target="_blank" rel="noopener noreferrer">
+            {d.pass.subscribe}
+          </a>
+        </div>
+        {clips.length > 0 ? (
+          <YouTubeShelf videos={clips} label={d.hub.moreVideos} />
+        ) : (
+          <div className="ch-embed yt">
+            <iframe
+              title={`${d.hub.youtube} — Dirty Kitchen Rave`}
+              src={LINKS.youtubeEmbed}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        )}
+      </section>
+
       <section id="podcast">
         <div className="ch-head">
           <div>
@@ -157,7 +185,7 @@ export default async function ChannelsPage({ params }: Props) {
             <p>{d.hub.soundcloudLead}</p>
           </div>
           <a href={LINKS.soundcloud} target="_blank" rel="noopener noreferrer">
-            {d.hub.openSoundcloud}
+            {d.pass.follow}
           </a>
         </div>
         <div className="ch-embed sc">
@@ -171,29 +199,13 @@ export default async function ChannelsPage({ params }: Props) {
         </div>
       </section>
 
-      <section id="youtube">
-        <div className="ch-head">
-          <div>
-            <h2>{d.hub.youtube}</h2>
-            <p>{d.hub.youtubeLead}</p>
-          </div>
-          <a href={LINKS.youtube} target="_blank" rel="noopener noreferrer">
-            {d.hub.openYoutube}
-          </a>
+      <section className="pad">
+        <h2 className="big">{d.pass.moreChannels}</h2>
+        <div className="btns">
+          <a className="btn ghost" href={LINKS.twitch} target="_blank" rel="noopener noreferrer">Twitch</a>
+          <a className="btn ghost" href={LINKS.discord} target="_blank" rel="noopener noreferrer">Discord</a>
+          <a className="btn ghost" href={LINKS.spotify} target="_blank" rel="noopener noreferrer">Spotify</a>
         </div>
-        {clips.length > 0 ? (
-          <YouTubeShelf videos={clips} label={d.hub.moreVideos} />
-        ) : (
-          <div className="ch-embed yt">
-            <iframe
-              title={`${d.hub.youtube} — Dirty Kitchen Rave`}
-              src={LINKS.youtubeEmbed}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
-        )}
       </section>
     </>
   )

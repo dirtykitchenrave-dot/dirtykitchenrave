@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Artwork from '@/components/Artwork'
+import KitchenPass from '@/components/KitchenPass'
+import PlayButton from '@/components/PlayButton'
 import ReleaseCard from '@/components/ReleaseCard'
 import TrackList, { type TrackRow } from '@/components/TrackList'
 import { isLang } from '@/i18n/config'
@@ -14,10 +16,10 @@ import {
   releasesByArtist,
   tracksFor,
 } from '@/lib/catalog'
-import { spotifyHref, tidalHref } from '@/lib/audio-url'
+import { kitchenPassOpen, primaryBuy } from '@/lib/funnel'
 import { artworkAt, catalogNumber, formatDate, isUpcoming, joinNames, slugify } from '@/lib/format'
 import { SITE } from '@/lib/site'
-import { breadcrumbJsonLd, pageMeta, toCard, toTrackRow, trackListLabels } from '@/lib/view'
+import { breadcrumbJsonLd, pageMeta, toCard, toPlayerTrack, toTrackRow, trackListLabels } from '@/lib/view'
 
 export const revalidate = 3600
 
@@ -73,17 +75,23 @@ export default async function ReleasePage({ params }: Props) {
         .slice(0, 4)
     : []
 
-  const byArtist = artists.map((a) => a.name)
   const onlyTrack = tracks.length === 1 ? tracks[0] : undefined
-  const tidal = tidalHref(r.links.tidal || onlyTrack?.tidalUrl, r.title, byArtist)
-  const spotify = spotifyHref(r.links.spotify || onlyTrack?.spotifyUrl, r.title, byArtist)
+  const primary = primaryBuy(r)
+  const firstPreview = tracks.find((t) => t.sampleUrl)
+  const preview = firstPreview ? toPlayerTrack(c, firstPreview, r, lang) : null
+  // Verified links only: primary first, then the other store and direct streaming.
   const buy = [
-    { label: d.release.buy, href: r.links.beatport, main: true },
-    { label: d.release.buyTidal, href: tidal.href },
-    { label: d.release.listenSpotify, href: spotify.href },
-    { label: 'Bandcamp', href: r.links.bandcamp },
-    { label: 'Apple Music', href: r.links.apple },
-  ].filter((b) => b.href)
+    primary
+      ? { label: primary.platform === 'Bandcamp' ? d.release.buyBandcamp : d.release.buy, href: primary.href, main: true }
+      : null,
+    primary?.platform === 'Bandcamp' && r.links.beatport ? { label: d.release.buy, href: r.links.beatport } : null,
+    r.links.spotify || onlyTrack?.spotifyUrl
+      ? { label: d.release.listenSpotify, href: r.links.spotify || onlyTrack?.spotifyUrl }
+      : null,
+    r.links.apple ? { label: 'Apple Music', href: r.links.apple } : null,
+    r.links.soundcloud ? { label: 'SoundCloud', href: r.links.soundcloud } : null,
+    r.links.tidal || onlyTrack?.tidalUrl ? { label: d.release.buyTidal, href: r.links.tidal || onlyTrack?.tidalUrl } : null,
+  ].filter((b): b is { label: string; href: string; main?: boolean } => Boolean(b?.href))
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -138,6 +146,20 @@ export default async function ReleasePage({ params }: Props) {
                 : 'Various Artists'}
             </p>
           </div>
+          <div className="btns" style={{ marginTop: '1rem' }}>
+            {preview ? <PlayButton track={preview} playLabel={d.release.play} pauseLabel={d.release.pause} /> : null}
+            {buy.map((b) => (
+              <a
+                key={b.label}
+                className={`btn${b.main ? '' : ' ghost'}`}
+                href={b.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {b.label}
+              </a>
+            ))}
+          </div>
           <dl className="spec">
             {r.catalog && (
               <div>
@@ -180,19 +202,6 @@ export default async function ReleasePage({ params }: Props) {
               ))}
             </p>
           )}
-          <div className="btns">
-            {buy.map((b) => (
-              <a
-                key={b.label}
-                className={`btn${b.main ? '' : ' ghost'}`}
-                href={b.href!}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {b.label}
-              </a>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -233,6 +242,7 @@ export default async function ReleasePage({ params }: Props) {
           </div>
         </section>
       )}
+      {kitchenPassOpen() ? <KitchenPass d={d} /> : null}
     </>
   )
 }

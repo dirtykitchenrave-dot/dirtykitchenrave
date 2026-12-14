@@ -1,10 +1,42 @@
 import type { Dictionary } from '@/i18n/dictionaries'
+import { kitchenPassOpen } from '@/lib/funnel'
 import { LINKS } from '@/lib/site'
 
 /** Merch / vinyl / EU store grid from proposal 05 (home + /shop). */
 export default function ShopGrid({ d }: { d: Dictionary }) {
+  const open = kitchenPassOpen()
   return (
     <div className="shop">
+      {open ? (
+        <a className="item" id="kitchen-pass" href={LINKS.kitchenPass} target="_blank" rel="noopener noreferrer">
+          <div className="img" aria-hidden="true" />
+          <h3>{d.pass.title}</h3>
+          <p>{d.pass.shopText}</p>
+        </a>
+      ) : (
+        <div className="item" id="kitchen-pass">
+          <div className="img" aria-hidden="true" />
+          <h3>{d.pass.title}</h3>
+          <p>{d.pass.closedShort}</p>
+        </div>
+      )}
+      <a className="item" href={LINKS.bandcamp} target="_blank" rel="noopener noreferrer">
+        <div className="img" aria-hidden="true" />
+        <h3>{d.shop.digital}</h3>
+        <p>{d.pass.digitalText}</p>
+      </a>
+      <a className="item" href={LINKS.vinyl} target="_blank" rel="noopener noreferrer">
+        <div className="img">
+          <svg className="tee" viewBox="0 0 200 200" aria-hidden="true">
+            <rect x="20" y="20" width="130" height="160" fill="#101113" />
+            <circle cx="130" cy="100" r="62" fill="#26272b" />
+            <circle cx="130" cy="100" r="18" fill="#FF5B14" />
+            <circle cx="130" cy="100" r="3" fill="#FAFAF8" />
+          </svg>
+        </div>
+        <h3>{d.shop.vinyl}</h3>
+        <p>{d.shop.vinylText}</p>
+      </a>
       <a className="item" href={LINKS.merch} target="_blank" rel="noopener noreferrer">
         <div className="img">
           <svg className="tee" viewBox="0 0 200 200" aria-hidden="true">
@@ -19,18 +51,6 @@ export default function ShopGrid({ d }: { d: Dictionary }) {
         </div>
         <h3>{d.shop.merch}</h3>
         <p>{d.shop.merchText}</p>
-      </a>
-      <a className="item" href={LINKS.vinyl} target="_blank" rel="noopener noreferrer">
-        <div className="img">
-          <svg className="tee" viewBox="0 0 200 200" aria-hidden="true">
-            <rect x="20" y="20" width="130" height="160" fill="#101113" />
-            <circle cx="130" cy="100" r="62" fill="#26272b" />
-            <circle cx="130" cy="100" r="18" fill="#FF5B14" />
-            <circle cx="130" cy="100" r="3" fill="#FAFAF8" />
-          </svg>
-        </div>
-        <h3>{d.shop.vinyl}</h3>
-        <p>{d.shop.vinylText}</p>
       </a>
       <a className="item" href={LINKS.merchEu} target="_blank" rel="noopener noreferrer">
         <div className="img">

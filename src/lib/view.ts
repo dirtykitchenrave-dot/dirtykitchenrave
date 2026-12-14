@@ -6,6 +6,7 @@ import type { TrackListLabels, TrackRow } from '@/components/TrackList'
 import type { PlayerTrack } from '@/components/Player'
 import { artistNames, artistsByIds, tracksFor } from './catalog'
 import { artworkAt, formatDate, isUpcoming, joinNames, slugify } from './format'
+import { primaryBuy } from './funnel'
 import { SITE } from './site'
 import type { Catalog, Release, ReleaseType, Track } from './types'
 
@@ -97,6 +98,10 @@ export function toCard(c: Catalog, r: Release, lang: Lang): ReleaseCardData {
     dateIso: r.releaseDate,
     upcoming: isUpcoming(r),
     preview: first ? toPlayerTrack(c, first, r, lang) : null,
+    buy: (() => {
+      const b = primaryBuy(r)
+      return b ? { href: b.href, label: `${lang === 'es' ? 'Comprar en' : 'Buy on'} ${b.platform}` } : null
+    })(),
   }
 }
 

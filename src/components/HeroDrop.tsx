@@ -2,7 +2,9 @@ import Link from 'next/link'
 import type { Lang } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries'
 import { artworkAt, catalogNumber, formatDate } from '@/lib/format'
-import { LINKS } from '@/lib/site'
+import { primaryBuy } from '@/lib/funnel'
+import PlayButton from './PlayButton'
+import type { PlayerTrack } from './Player'
 import type { Artist, Release } from '@/lib/types'
 
 /** Home hero from proposal 05: giant catalogue number, latest drop data, sleeve + spinning record. */
@@ -11,13 +13,18 @@ export default function HeroDrop({
   d,
   release,
   artists,
+  preview,
+  meta,
 }: {
   lang: Lang
   d: Dictionary
   release: Release | null
   artists: Artist[]
+  preview?: PlayerTrack | null
+  meta?: string
 }) {
   const cover = artworkAt(release?.artwork ?? null, 800)
+  const buy = release ? primaryBuy(release) : null
   const href = release ? `/${lang}/releases/${release.slug}` : `/${lang}/releases`
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -54,12 +61,21 @@ export default function HeroDrop({
                 <dt>{d.home.out}</dt>
                 <dd>{formatDate(release.releaseDate, lang)}</dd>
               </div>
+              {meta ? (
+                <div>
+                  <dt>{d.release.genre}</dt>
+                  <dd>{meta}</dd>
+                </div>
+              ) : null}
             </dl>
           )}
           <div className="btns">
-            <a className="btn" href={release?.links.beatport || LINKS.beatport} target="_blank" rel="noopener noreferrer">
-              {d.home.shopCatalogue}
-            </a>
+            {preview ? <PlayButton track={preview} playLabel={d.release.play} pauseLabel={d.release.pause} /> : null}
+            {buy ? (
+              <a className="btn" href={buy.href} target="_blank" rel="noopener noreferrer">
+                {buy.platform === 'Bandcamp' ? d.release.buyBandcamp : d.release.buy}
+              </a>
+            ) : null}
             <Link className="btn ghost" href={`/${lang}/releases`}>
               {d.home.allDrops}
             </Link>
