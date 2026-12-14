@@ -10,6 +10,7 @@ interface NavLabels {
   releases: string
   kitchenPass: string
   artists: string
+  flickBook: string
   shop: string
   demos: string
   booking: string
@@ -108,6 +109,7 @@ export default function Nav({ lang, t }: { lang: Lang; t: NavLabels }) {
     { href: `/${lang}/releases`, label: t.releases },
     { href: `/${lang}/shop#kitchen-pass`, label: t.kitchenPass },
     { href: `/${lang}/artists`, label: t.artists },
+    { href: `/${lang}/flick-book`, label: t.flickBook },
     { href: `/${lang}/shop`, label: t.shop },
     { href: `/${lang}/channels`, label: t.channels },
     { href: `/${lang}/demos`, label: t.demos },

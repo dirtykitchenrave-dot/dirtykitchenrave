@@ -10,6 +10,7 @@ const en = {
     releases: 'Releases',
     kitchenPass: 'Kitchen Pass',
     artists: 'Artists',
+    flickBook: 'Flick Book',
     shop: 'Shop',
     demos: 'Demos',
     booking: 'Booking',
@@ -77,6 +78,14 @@ const en = {
     flickGEp: 'EPs',
     flickGLp: 'LPs',
     flickSoon: 'Coming soon',
+    flickTitle: 'Flick Book',
+    flickMetaDescription:
+      'Flick through every Dirty Kitchen Rave cover. Search by catalogue number, artist or title, play a preview and buy the release.',
+    flickCounts: (released: number, total: number, upcoming: number) =>
+      `${released} released covers of ${total} releases in the catalogue${upcoming ? `, with ${upcoming} coming soon` : ''}.`,
+    flickTeaser: 'Every cover in the catalogue, in one crate. Flick it, play it, buy it.',
+    flickCta: 'Flick the catalogue',
+    flickView: 'Flick view',
   },
   releases: {
     title: 'Releases',
@@ -454,6 +463,7 @@ const es: Dictionary = {
     releases: 'Lanzamientos',
     kitchenPass: 'Kitchen Pass',
     artists: 'Artistas',
+    flickBook: 'Flick book',
     shop: 'Tienda',
     demos: 'Demos',
     booking: 'Booking',
@@ -521,6 +531,14 @@ const es: Dictionary = {
     flickGEp: 'EPs',
     flickGLp: 'LPs',
     flickSoon: 'Próximamente',
+    flickTitle: 'Flick book',
+    flickMetaDescription:
+      'Pasa todas las carátulas de Dirty Kitchen Rave. Busca por número de catálogo, artista o título, escucha una preview y compra el lanzamiento.',
+    flickCounts: (released: number, total: number, upcoming: number) =>
+      `${released} carátulas publicadas de ${total} lanzamientos en el catálogo${upcoming ? `, con ${upcoming} próximamente` : ''}.`,
+    flickTeaser: 'Todas las carátulas del catálogo, en un solo cajón. Pásalo, escúchalo, cómpralo.',
+    flickCta: 'Pasar el catálogo',
+    flickView: 'Vista flick',
   },
   releases: {
     title: 'Lanzamientos',

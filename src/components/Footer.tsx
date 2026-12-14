@@ -27,6 +27,7 @@ export default function Footer({ lang, d }: { lang: Lang; d: Dictionary }) {
           <Link href={`/${lang}/links`}>Links</Link>
           <Link href={`/${lang}/shop#kitchen-pass`}>{d.nav.kitchenPass}</Link>
           <Link href={`/${lang}/releases`}>{d.nav.releases}</Link>
+          <Link href={`/${lang}/flick-book`}>{d.nav.flickBook}</Link>
           <Link href={`/${lang}/channels`}>{d.nav.channels}</Link>
           {social.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">

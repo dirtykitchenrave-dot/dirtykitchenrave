@@ -19,6 +19,7 @@ import {
   releasedReleases,
   upcomingReleases,
 } from '@/lib/catalog'
+import { artworkAt } from '@/lib/format'
 import { GENRE_MARQUEE, LINKS, SITE } from '@/lib/site'
 import { toCard, toPlayerTrack } from '@/lib/view'
 
@@ -138,6 +139,24 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           {genres(c).slice(0, 10).map((g) => (
             <Link key={g.slug} href={`/${lang}/genres/${g.slug}`}>{g.name}</Link>
           ))}
+        </div>
+      </section>
+
+      <section className="flick-teaser">
+        <div>
+          <h2 className="big">{d.nav.flickBook}</h2>
+          <p className="lead">{d.home.flickTeaser}</p>
+          <p style={{ marginTop: '1.2rem' }}>
+            <Link className="btn" href={`/${lang}/flick-book`}>
+              {d.home.flickCta}
+            </Link>
+          </p>
+        </div>
+        <div className="flick-teaser-covers" aria-hidden="true">
+          {drops.slice(0, 5).map((r) => {
+            const art = artworkAt(r.artwork, 250)
+            return art ? <img key={r.id} src={art} alt="" width={250} height={250} loading="lazy" /> : null
+          })}
         </div>
       </section>
 

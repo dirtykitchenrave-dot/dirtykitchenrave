@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import ReleasesExplorer from '@/components/ReleasesExplorer'
 import { isLang } from '@/i18n/config'
@@ -30,6 +31,11 @@ export default async function ReleasesPage({ params }: Props) {
         <span className="kicker">{d.releases.results(items.length)}</span>
         <h1 className="page-title">{d.releases.title}</h1>
         <p className="lead">{d.releases.intro}</p>
+        <p style={{ marginTop: '1.2rem' }}>
+          <Link className="btn ghost" href={`/${lang}/flick-book`}>
+            {d.home.flickView}
+          </Link>
+        </p>
       </header>
       <ReleasesExplorer
         lang={lang}

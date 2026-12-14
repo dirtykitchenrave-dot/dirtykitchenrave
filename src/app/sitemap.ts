@@ -36,6 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry('', 1, now, 'daily'),
     entry('/releases', 0.9, now, 'daily'),
     entry('/artists', 0.8),
+    entry('/flick-book', 0.7),
     entry('/genres', 0.5),
     entry('/shop', 0.5, now, 'monthly'),
     entry('/demos', 0.5, now, 'monthly'),

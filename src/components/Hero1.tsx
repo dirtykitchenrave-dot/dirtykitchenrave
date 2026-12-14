@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Lang } from '@/i18n/config'
 import { colourFor } from '@/lib/format'
+import PlayButton from './PlayButton'
+import type { PlayerTrack } from './Player'
 
 export type Hero1Item = {
   slug: string
@@ -15,6 +17,10 @@ export type Hero1Item = {
   art: string | null
   /** Still ahead of today in the catalogue. Shown, not selectable. */
   soon: boolean
+  /** First catalogue preview, when the release has one. */
+  preview: PlayerTrack | null
+  /** Date-aware verified buy link from catalogue data, never guessed. */
+  buy: { href: string; label: string } | null
 }
 
 export type Hero1Copy = {
@@ -42,6 +48,8 @@ export type Hero1Copy = {
   gEp: string
   gLp: string
   soon: string
+  play: string
+  pause: string
 }
 
 function groupOf(catalog: string): string {
@@ -52,6 +60,12 @@ function groupOf(catalog: string): string {
   return ''
 }
 
+/** Consent is handled by the layout's gtag defaults; this only names the event. */
+function trackFlick(action: string, item: Hero1Item) {
+  const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag
+  gtag?.('event', 'flick_book', { action, catalogue: item.catalog, release: item.slug })
+}
+
 const SPAN = 4
 const DRAG_PX = 78
 
@@ -59,7 +73,7 @@ function fill(template: string, vars: Record<string, number>) {
   return template.replace(/\{(\w+)\}/g, (_, key: string) => String(vars[key] ?? ''))
 }
 
-/** Trial home hero: flick the site catalogue. Upcoming covers stay grey and cannot be selected. */
+/** Dedicated flick book: flick the site catalogue. Upcoming covers stay grey and cannot be selected. */
 export default function Hero1({
   lang,
   items,
@@ -107,8 +121,9 @@ export default function Hero1({
   }
 
   /** Move to a position among released covers. */
-  const go = (p: number) => {
+  const go = (p: number, action?: string) => {
     const next = Math.max(0, Math.min(lastRef.current, p))
+    if (action && next !== posRef.current) trackFlick(action, items[playable[next]])
     posRef.current = next
     setPos(next)
   }
@@ -176,6 +191,16 @@ export default function Hero1({
     return () => document.removeEventListener('mousedown', close)
   }, [q])
 
+  // Shareable deep link (?r=slug), debounced so dragging does not hammer history.
+  useEffect(() => {
+    const item = items[playable[Math.min(pos, lastRef.current)]]
+    if (!item) return
+    const id = window.setTimeout(() => {
+      window.history.replaceState(null, '', `${window.location.pathname}?r=${encodeURIComponent(item.slug)}`)
+    }, 400)
+    return () => window.clearTimeout(id)
+  }, [pos, items, playable])
+
   if (playable.length === 0) return null
 
   const index = playable[Math.min(pos, last)]
@@ -187,7 +212,7 @@ export default function Hero1({
 
   const choose = (i: number) => {
     const p = posOf(i)
-    if (p >= 0) go(p)
+    if (p >= 0) go(p, 'search')
     setQ('')
   }
 
@@ -286,9 +311,9 @@ export default function Hero1({
     <section className="hero1" aria-label={copy.label} onKeyDown={onKeyDown}>
       <div className="hero1-head">
         <div>
-          <h2>
+          <h1>
             {copy.a} <em>{copy.em}</em> {copy.b}
-          </h2>
+          </h1>
           <p className="hero1-lead">{copy.lead}</p>
         </div>
         <div className="hero1-jump" ref={jumpRef}>
@@ -407,13 +432,31 @@ export default function Hero1({
             {' · '}Dirty Kitchen Rave
           </p>
         </div>
-        <Link className="btn" href={`/${lang}/releases/${item.slug}`}>
-          {copy.open}
-        </Link>
+        <div className="hero1-actions">
+          {item.preview ? (
+            <span onClick={() => trackFlick('play', item)}>
+              <PlayButton track={item.preview} playLabel={copy.play} pauseLabel={copy.pause} />
+            </span>
+          ) : null}
+          {item.buy ? (
+            <a
+              className="btn"
+              href={item.buy.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackFlick('buy', item)}
+            >
+              {item.buy.label}
+            </a>
+          ) : null}
+          <Link className="btn ghost" href={`/${lang}/releases/${item.slug}`} onClick={() => trackFlick('release_page', item)}>
+            {copy.open}
+          </Link>
+        </div>
       </div>
 
       <div className="hero1-bar">
-        <button type="button" className="hero1-arrow" aria-label={copy.prev} disabled={pos <= 0} onClick={() => go(pos - 1)}>
+        <button type="button" className="hero1-arrow" aria-label={copy.prev} disabled={pos <= 0} onClick={() => go(pos - 1, 'flick')}>
           ‹
         </button>
         <input
@@ -424,10 +467,11 @@ export default function Hero1({
           step={1}
           value={pos}
           style={{ '--p': `${last > 0 ? (pos / last) * 100 : 0}%` } as React.CSSProperties}
+          aria-label={copy.label}
           aria-valuetext={`${item.catalog} ${item.title}`}
           onChange={(e) => go(Number(e.target.value))}
         />
-        <button type="button" className="hero1-arrow" aria-label={copy.next} disabled={pos >= last} onClick={() => go(pos + 1)}>
+        <button type="button" className="hero1-arrow" aria-label={copy.next} disabled={pos >= last} onClick={() => go(pos + 1, 'flick')}>
           ›
         </button>
       </div>

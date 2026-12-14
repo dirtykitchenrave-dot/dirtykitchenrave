@@ -90,6 +90,7 @@ export default async function LangLayout({
               releases: d.nav.releases,
               kitchenPass: d.nav.kitchenPass,
               artists: d.nav.artists,
+              flickBook: d.nav.flickBook,
               shop: d.nav.shop,
               demos: d.nav.demos,
               booking: d.nav.booking,
