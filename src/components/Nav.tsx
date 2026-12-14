@@ -172,6 +172,17 @@ export default function Nav({ lang, t }: { lang: Lang; t: NavLabels }) {
                 {l.toUpperCase()}
               </Link>
             ))}
+            {/* One German page, not a third full locale: always /de, never
+                a translated copy of the current EN/ES route, and no
+                NEXT_LOCALE cookie the proxy would have to guess at. */}
+            <Link
+              href="/de"
+              hrefLang="de"
+              aria-label={lang === 'es' ? 'Página en alemán' : 'German page'}
+              title={lang === 'es' ? 'Página en alemán' : 'German page'}
+            >
+              DE
+            </Link>
           </div>
           {/* Search rides with the pills, not the nine-item link row, which
               has no room for a tenth label. Below the collapse point the
