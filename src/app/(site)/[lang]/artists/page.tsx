@@ -51,7 +51,7 @@ export default async function ArtistsPage({ params }: Props) {
   return (
     <>
       <header className="page-head">
-        <span className="kicker">{list.length}</span>
+        <span className="kicker">{list.length} {es ? 'artistas' : 'artists'}</span>
         <h1 className="page-title">{d.artists.title}</h1>
         <p className="lead">{d.artists.intro}</p>
         <p className="dkrb-head-links">

@@ -144,3 +144,17 @@
 body:has(.ck-bar) .to-top {
   display: none;
 }
+
+/* Smaller and closer to the corner, so the fixed button covers less card
+   text while scrolling. Still a comfortable target, still clears the player. */
+.to-top {
+  width: 2.75rem;
+  height: 2.75rem;
+  left: max(0.6rem, env(safe-area-inset-left, 0px));
+  bottom: calc(var(--player-h, 0px) + 0.6rem + env(safe-area-inset-bottom, 0px));
+  box-shadow: 2px 2px 0 rgba(16, 17, 19, 0.35);
+}
+.to-top svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}

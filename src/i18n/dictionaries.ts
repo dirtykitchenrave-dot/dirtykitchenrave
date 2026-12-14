@@ -89,9 +89,9 @@ const en = {
   },
   releases: {
     title: 'Releases',
-    intro: 'The full Dirty Kitchen Rave catalogue, newest first.',
+    intro: 'The full Dirty Kitchen Rave catalogue. Search, filter and sort it your way.',
     metaDescription:
-      'The full Dirty Kitchen Rave catalogue, newest first: breaks, UK bass, UK garage, bassline, jungle and drum & bass. Previews and where to buy.',
+      'The full Dirty Kitchen Rave catalogue: breaks, UK bass, UK garage, bassline, jungle and drum & bass. Previews and where to buy.',
     search: 'Search title, artist or catalogue number',
     allGenres: 'All genres',
     allYears: 'All years',
@@ -542,9 +542,9 @@ const es: Dictionary = {
   },
   releases: {
     title: 'Lanzamientos',
-    intro: 'El catálogo completo de Dirty Kitchen Rave, del más nuevo al más antiguo.',
+    intro: 'El catálogo completo de Dirty Kitchen Rave. Busca, filtra y ordénalo como quieras.',
     metaDescription:
-      'El catálogo de Dirty Kitchen Rave, del más nuevo al más antiguo: breaks, UK bass, UK garage, bassline, jungle y drum & bass. Previews y dónde comprar.',
+      'El catálogo de Dirty Kitchen Rave: breaks, UK bass, UK garage, bassline, jungle y drum & bass. Previews y dónde comprar.',
     search: 'Busca por título, artista o número de catálogo',
     allGenres: 'Todos los géneros',
     allYears: 'Todos los años',
