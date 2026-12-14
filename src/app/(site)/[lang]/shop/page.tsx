@@ -31,6 +31,9 @@ export default async function ShopPage({ params }: Props) {
       </section>
       <section className="pad">
         <h2 className="big">{d.shop.amazon}</h2>
+        <p className="lead" style={{ marginTop: '-1rem', marginBottom: '1.5rem' }}>
+          {d.shop.amazonText}
+        </p>
         <div className="btns">
           <a className="btn ghost" href={LINKS.merchUs} target="_blank" rel="noopener noreferrer">
             Amazon US

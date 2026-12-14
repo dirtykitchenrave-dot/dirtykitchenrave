@@ -197,7 +197,8 @@ const en = {
     vinylText: 'Afghan Headspin, Tales From The Cowshed, on wax.',
     eu: 'EU store',
     euText: 'DKR merch for Europe via Deejayskin, from Spain.',
-    amazon: 'Also on Amazon',
+    amazon: 'T-shirts on Amazon',
+    amazonText: 'Next day delivery, free returns',
     digital: 'Digital catalogue',
   },
   demos: {
@@ -640,7 +641,8 @@ const es: Dictionary = {
     vinylText: 'Afghan Headspin, Tales From The Cowshed, en vinilo.',
     eu: 'Tienda UE',
     euText: 'Merch de DKR para Europa a través de Deejayskin, desde España.',
-    amazon: 'También en Amazon',
+    amazon: 'Camisetas en Amazon',
+    amazonText: 'Entrega al día siguiente, devoluciones gratuitas',
     digital: 'Catálogo digital',
   },
   demos: {
