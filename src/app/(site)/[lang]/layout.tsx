@@ -1,8 +1,12 @@
 import '@fontsource-variable/archivo/wdth.css'
 import '../../globals.css'
+import '../../free-fixes-a.css'
+import '../../free-fixes-b.css'
+import '../../free-fixes-c.css'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
+import AnalyticsEvents from '@/components/AnalyticsEvents'
 import CookieBanner from '@/components/CookieBanner'
 import Footer from '@/components/Footer'
 import Nav from '@/components/Nav'
@@ -88,7 +92,9 @@ export default async function LangLayout({
             lang={lang}
             t={{
               releases: d.nav.releases,
+              kitchenPass: d.nav.kitchenPass,
               artists: d.nav.artists,
+              flickBook: d.nav.flickBook,
               shop: d.nav.shop,
               demos: d.nav.demos,
               booking: d.nav.booking,
@@ -105,6 +111,7 @@ export default async function LangLayout({
           <main id="main">{children}</main>
           <Footer lang={lang} d={d} />
           <CookieBanner lang={lang} t={d.cookieBanner} />
+          <AnalyticsEvents />
           {GA_ID && process.env.NODE_ENV === 'production' ? <GoogleAnalytics gaId={GA_ID} /> : null}
         </PlayerProvider>
       </body>

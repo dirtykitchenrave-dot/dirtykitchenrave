@@ -30,6 +30,8 @@ export async function proxy(req: NextRequest) {
     return NextResponse.redirect(url)
   }
   if (isAdminPath(pathname)) return NextResponse.next()
+  // One German test page, not a third locale: /de only, nothing under it.
+  if (pathname === '/de' || pathname === '/de/') return NextResponse.next()
 
   const firstSegment = pathname.split('/')[1] || ''
   if (isLang(firstSegment)) return NextResponse.next()

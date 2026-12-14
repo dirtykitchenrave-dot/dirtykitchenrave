@@ -1,0 +1,193 @@
+/* Part C: Channels, Booking, Sync, About, Shop and Demos.
+   Imported by those owned pages only; globals.css and the layout are untouched.
+   Classes are c- prefixed so nothing here can restyle another part's surfaces. */
+
+/* Strong channel actions: .ch-head a underlines plain text links, so a real
+   button in that row has to say so. */
+.ch-head a.btn {
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.9rem 1.3rem;
+}
+
+/* Channels: latest release + Kitchen Pass band */
+.c-latest {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) 1fr;
+  gap: clamp(1.2rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--pad);
+  background: var(--blanco);
+}
+.c-latest .art {
+  border: var(--borde);
+}
+.c-kicker {
+  font-weight: 800;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.5rem;
+}
+.c-latest h2 {
+  font-weight: 900;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+}
+.c-latest-meta {
+  font-weight: 600;
+  margin: 0.6rem 0 1.2rem;
+}
+.c-pass-line {
+  font-weight: 600;
+  max-width: 56ch;
+  margin-top: 1.2rem;
+}
+.c-pass-line + .btns {
+  margin-top: 0.8rem;
+}
+
+/* Podcast: recent episodes visible, the rest behind one expander */
+.c-pc-archive {
+  border-bottom: var(--borde);
+}
+.c-pc-archive > summary,
+.c-book-step > summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 900;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  padding: 1rem var(--pad);
+  background: var(--hormigon);
+}
+.c-pc-archive > summary::-webkit-details-marker,
+.c-book-step > summary::-webkit-details-marker {
+  display: none;
+}
+.c-pc-archive > summary::after,
+.c-book-step > summary::after {
+  content: ' +';
+}
+.c-pc-archive[open] > summary::after,
+.c-book-step[open] > summary::after {
+  content: ' –';
+}
+.c-pc-archive > summary:hover,
+.c-book-step > summary:hover {
+  background: var(--naranja);
+}
+.c-pc-archive ol {
+  list-style: none;
+}
+
+/* Booking: short first step, required detail in step two */
+.c-book-email {
+  max-width: 65ch;
+  font-weight: 600;
+  margin-bottom: 2rem;
+}
+.c-book-email .btns {
+  margin-top: 1rem;
+}
+.c-book-step-title {
+  font-weight: 900;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+  line-height: 1;
+}
+.c-book-step-note {
+  font-weight: 600;
+  max-width: 60ch;
+}
+.c-book-step {
+  border: var(--borde);
+}
+.c-book-step > summary {
+  padding: 1rem 1.2rem;
+}
+.c-book-step-fields {
+  display: grid;
+  gap: 1.15rem;
+  padding: 1.2rem;
+  border-top: var(--borde);
+}
+
+/* About / Sync / Shop: computed catalogue counts, never updatedAt */
+.c-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2rem;
+  margin-top: 1.5rem;
+  font-weight: 800;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+.c-charts-note {
+  font-weight: 600;
+  max-width: 60ch;
+  margin-bottom: 1.5rem;
+}
+
+/* Shop: real catalogue covers under the digital icon, icons kept */
+.c-shop-covers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+}
+.c-shop-covers img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: var(--borde);
+}
+.c-shop-covers-note {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Sync and Demos: plain expectation / what-to-send boxes */
+.c-box {
+  border: var(--borde);
+  background: var(--blanco);
+  padding: clamp(1.2rem, 3vw, 2rem);
+  margin-top: 2rem;
+  max-width: 72ch;
+}
+.c-box h2 {
+  font-weight: 900;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+  line-height: 1;
+  margin-bottom: 0.8rem;
+}
+.c-box ul {
+  margin: 0.6rem 0 0.6rem 1.2rem;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 1.05rem;
+}
+.c-box p {
+  max-width: 62ch;
+}
+
+@media (max-width: 720px) {
+  .c-latest {
+    grid-template-columns: 1fr;
+  }
+  .c-latest .art {
+    max-width: 240px;
+  }
+  .c-shop-covers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

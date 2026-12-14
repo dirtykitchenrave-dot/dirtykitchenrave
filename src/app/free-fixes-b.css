@@ -1,0 +1,242 @@
+/* Free fixes, part B: catalogue discovery (releases/artists explorers,
+   global search, coming-soon rail, related releases, Pass decision panel).
+   Imported by the part-B pages; every class is dkrb- prefixed so nothing
+   here can restyle another part's work. Uses the globals.css tokens only. */
+
+.dkrb-head-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+}
+
+.dkrb-home-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+}
+.dkrb-home-strip .dkrb-head-links {
+  margin-top: 0;
+}
+
+/* Compact filters: search + sort, then genres and selects, instead of the
+   old 27-chip wall plus a year row. */
+.dkrb-filters {
+  gap: 0.7rem;
+}
+.dkrb-filter-row {
+  display: grid;
+  gap: 0.7rem;
+}
+.dkrb-selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+.dkrb-selects select {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.dkrb-chip-count {
+  font-weight: 600;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+.dkrb-expander {
+  border-style: dashed;
+}
+.dkrb-toggle,
+.dkrb-clear {
+  border: var(--borde);
+  background: transparent;
+  padding: 0.6rem 0.8rem;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.dkrb-toggle[aria-pressed='true'] {
+  background: var(--tinta);
+  color: var(--hormigon);
+}
+.dkrb-clear {
+  border-style: dashed;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.chips .dkrb-clear {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+.dkrb-letters button {
+  min-width: 2.2rem;
+  padding-inline: 0.4rem;
+}
+
+/* All genres on a card, applied filter underlined. The card row already
+   wraps; this only stops a seven-genre compilation bursting the column. */
+.dkrb-card-genres {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.dkrb-matched {
+  font-weight: 900;
+  text-decoration: underline;
+  text-decoration-color: var(--naranja);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+
+.dkrb-artist-genres,
+.dkrb-artist-latest {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--gris);
+}
+
+/* Coming soon rail and search release results share one compact row:
+   cover, title/artists, date, Buy. Never taller than the catalogue it
+   introduces. */
+.dkrb-coming,
+.dkrb-results {
+  border-bottom: var(--borde);
+  padding: 1.2rem var(--pad);
+}
+.dkrb-coming {
+  background: var(--blanco);
+  scroll-margin-top: 72px;
+}
+.dkrb-coming-title,
+.dkrb-results-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  font-weight: 900;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+}
+.dkrb-coming-title span,
+.dkrb-results-title span {
+  color: var(--gris);
+  font-variant-numeric: tabular-nums;
+}
+.dkrb-coming-list,
+.dkrb-result-links {
+  list-style: none;
+  display: grid;
+}
+.dkrb-coming-list li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--hormigon-2);
+}
+.dkrb-coming-list li:first-child {
+  border-top: 0;
+}
+.dkrb-coming-list img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: var(--borde);
+}
+.dkrb-coming-meta {
+  min-width: 0;
+  display: grid;
+}
+.dkrb-coming-meta a {
+  font-weight: 900;
+  overflow-wrap: break-word;
+}
+.dkrb-coming-meta span {
+  font-size: 0.88rem;
+  color: var(--gris);
+  overflow-wrap: break-word;
+}
+.dkrb-coming-list time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dkrb-coming-list .btn {
+  padding: 0.6rem 0.9rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.dkrb-result-links li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--hormigon-2);
+}
+.dkrb-result-links li:first-child {
+  border-top: 0;
+}
+.dkrb-result-links a {
+  font-weight: 900;
+  overflow-wrap: break-word;
+}
+.dkrb-result-links span {
+  font-size: 0.88rem;
+  color: var(--gris);
+  overflow-wrap: break-word;
+}
+.dkrb-more-note {
+  margin-top: 0.8rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--gris);
+}
+
+/* Kitchen Pass / latest-release decision panel beside Buy. */
+.dkrb-pass-decision {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem 1.2rem;
+  border: var(--borde);
+  background: var(--blanco);
+  padding: 0.9rem 1rem;
+  margin-top: 1.2rem;
+}
+.dkrb-pass-decision p {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.dkrb-pass-decision .btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .dkrb-coming-list li {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+  }
+  .dkrb-coming-list img {
+    width: 48px;
+    height: 48px;
+  }
+  .dkrb-coming-list time {
+    grid-column: 2;
+    font-size: 0.88rem;
+  }
+  .dkrb-coming-list .btn {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .dkrb-selects select,
+  .dkrb-toggle {
+    flex: 1 1 140px;
+  }
+  .dkrb-pass-decision .btn {
+    white-space: normal;
+    text-align: center;
+  }
+}

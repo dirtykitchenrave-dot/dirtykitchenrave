@@ -405,7 +405,7 @@ button {
   }
 }
 
-/* ------------------------------------------------------------------ HERO 1 (flick book, trial above the drop hero) */
+/* ------------------------------------------------------------------ FLICK BOOK (its own page, not the hero) */
 .hero1 {
   background: var(--tinta);
   color: var(--blanco);
@@ -417,7 +417,7 @@ button {
   align-items: flex-end;
   gap: 1.2rem 2rem;
 }
-.hero1 h2 {
+.hero1 h1 {
   font-weight: 900;
   font-stretch: 62%;
   font-size: clamp(2.3rem, 6vw, 4.4rem);
@@ -425,7 +425,7 @@ button {
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
-.hero1 h2 em {
+.hero1 h1 em {
   font-style: normal;
   color: var(--naranja);
 }
@@ -657,11 +657,10 @@ button {
 }
 .hero1-jumps {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
   margin-top: 0.75rem;
-  overflow-x: auto;
 }
 .hero1-chip {
   background: transparent;
@@ -776,6 +775,70 @@ button {
   }
   .hero1 .btn {
     text-align: center;
+  }
+}
+.hero1-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: flex-end;
+}
+.hero1-actions .btn.ghost {
+  color: var(--blanco);
+  border-color: #3a3b3f;
+}
+.hero1-actions .btn.dark {
+  border-color: #3a3b3f;
+}
+.flick-teaser {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  background: var(--tinta);
+  color: var(--blanco);
+  padding: clamp(2.5rem, 6vw, 5rem) var(--pad);
+  overflow: hidden;
+}
+.flick-teaser .lead {
+  color: var(--hormigon);
+}
+.flick-teaser-covers {
+  display: flex;
+  justify-content: flex-end;
+}
+.flick-teaser-covers img {
+  width: 24%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-left: -4%;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+.flick-teaser-covers img:first-child {
+  margin-left: 0;
+}
+@media (max-width: 800px) {
+  .hero1-actions {
+    justify-content: stretch;
+  }
+  .hero1-actions > *,
+  .hero1-actions .btn {
+    flex: 1 1 auto;
+  }
+  .hero1-actions .btn {
+    width: 100%;
+  }
+  .hero1-ends {
+    padding: 0;
+  }
+  .hero1-stage {
+    height: clamp(210px, 62vw, 300px);
+  }
+  .flick-teaser {
+    grid-template-columns: 1fr;
+  }
+  .flick-teaser-covers {
+    justify-content: flex-start;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2182,7 +2245,7 @@ h2.big {
 
 /* ------------------------------------------------------------------ RESPONSIVE */
 /* Seven links in Spanish meet the logo. Collapse the bar before they collide. */
-@media (max-width: 1320px) {
+@media (max-width: 1480px) {
   .nav {
     grid-template-columns: auto 1fr;
   }
@@ -4134,3 +4197,7 @@ h2.big {
     margin-left: 0;
   }
 }
+
+/* Phase 1 funnel: card buy sits above the whole-card link. */
+.drop-buy { position: relative; z-index: 2; margin-top: .7rem; }
+.drop-buy .btn { padding: .6rem .9rem; font-size: .8rem; }

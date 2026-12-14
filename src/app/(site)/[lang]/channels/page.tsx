@@ -1,12 +1,18 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import Artwork from '@/components/Artwork'
 import { PodcastPlayer } from '@/components/PodcastPlayer'
 import { YouTubeShelf, type YouTubeClip } from '@/components/YouTubeShelf'
 import { isLang } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
+import { artistNames, getCatalog, releasedReleases } from '@/lib/catalog'
+import { formatDate, joinNames } from '@/lib/format'
+import { kitchenPassOpen, primaryBuy } from '@/lib/funnel'
 import { loadPodcast } from '@/lib/podcast'
 import { LINKS } from '@/lib/site'
 import { pageMeta } from '@/lib/view'
+import '@/app/free-fixes-c.css'
 
 type Props = { params: Promise<{ lang: string }> }
 
@@ -61,7 +67,34 @@ export default async function ChannelsPage({ params }: Props) {
   const { lang } = await params
   if (!isLang(lang)) notFound()
   const d = getDictionary(lang)
-  const [show, clips] = await Promise.all([loadPodcast(), loadYouTubeClips()])
+  const es = lang === 'es'
+  const [show, clips, catalog] = await Promise.all([loadPodcast(), loadYouTubeClips(), getCatalog()])
+  // Latest by release date from catalogue data, not the featured flag and
+  // never the stale catalogue updatedAt. Buy is date-aware and verified only.
+  const latest = releasedReleases(catalog)[0] || null
+  const latestBuy = latest ? primaryBuy(latest) : null
+  const latestArtists = latest
+    ? joinNames(
+        artistNames(catalog, latest).map((n) => (es && n === 'Various Artists' ? 'Varios artistas' : n)),
+        lang,
+      )
+    : ''
+  const passOpen = kitchenPassOpen()
+  const t = es
+    ? {
+        lead: 'El sello en antena: YouTube, el podcast y SoundCloud.',
+        latest: 'Último lanzamiento',
+        releasePage: 'Ver la ficha',
+        buyOn: 'Comprar en',
+        out: 'Publicado el',
+      }
+    : {
+        lead: 'The label on air: YouTube, the podcast and SoundCloud.',
+        latest: 'Latest release',
+        releasePage: 'Release page',
+        buyOn: 'Buy on',
+        out: 'Out',
+      }
 
   return (
     <>
@@ -69,8 +102,17 @@ export default async function ChannelsPage({ params }: Props) {
         <h1 className="page-title" style={{ fontStretch: '62%', fontSize: 'clamp(4rem,14vw,12rem)' }}>
           {d.hub.title}
         </h1>
-        <p className="lead">{d.hub.lead}</p>
+        <p className="lead">{t.lead}</p>
         <nav className="ch-jumps" aria-label={d.hub.jumps}>
+          <a href="#youtube">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M23.5 6.2a3 3 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3 3 0 0 0 .5 6.2 31.8 31.8 0 0 0 0 12a31.8 31.8 0 0 0 .5 5.8 3 3 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3 3 0 0 0 2.12-2.14A31.8 31.8 0 0 0 24 12a31.8 31.8 0 0 0-.5-5.8zM9.75 15.57V8.43L15.84 12l-6.09 3.57z"
+              />
+            </svg>
+            <span>{d.hub.youtube}</span>
+          </a>
           <a href="#podcast">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="8.2" cy="7.6" r="2.15" fill="currentColor" />
@@ -106,17 +148,110 @@ export default async function ChannelsPage({ params }: Props) {
             </svg>
             <span>{d.hub.soundcloud}</span>
           </a>
-          <a href="#youtube">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M23.5 6.2a3 3 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3 3 0 0 0 .5 6.2 31.8 31.8 0 0 0 0 12a31.8 31.8 0 0 0 .5 5.8 3 3 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3 3 0 0 0 2.12-2.14A31.8 31.8 0 0 0 24 12a31.8 31.8 0 0 0-.5-5.8zM9.75 15.57V8.43L15.84 12l-6.09 3.57z"
-              />
-            </svg>
-            <span>{d.hub.youtube}</span>
-          </a>
         </nav>
       </header>
+
+      {latest ? (
+        <section className="c-latest">
+          <Artwork src={latest.artwork} title={latest.title} size={500} />
+          <div>
+            <p className="c-kicker">{t.latest}</p>
+            <h2>{latest.title}</h2>
+            <p className="c-latest-meta">
+              {[latestArtists, latest.catalog, `${t.out} ${formatDate(latest.releaseDate, lang)}`]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+            <div className="btns">
+              {latestBuy ? (
+                <a
+                  className="btn"
+                  href={latestBuy.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-dkr-event="buy_click"
+                  data-dkr-placement="channels_latest"
+                  data-dkr-platform={latestBuy.platform.toLowerCase()}
+                  data-dkr-catalogue={latest.catalog || undefined}
+                  data-dkr-release={latest.slug}
+                >
+                  {t.buyOn} {latestBuy.platform}
+                </a>
+              ) : null}
+              <Link
+                className="btn ghost"
+                href={`/${lang}/releases/${latest.slug}`}
+                data-dkr-event="release_click"
+                data-dkr-placement="channels_latest"
+                data-dkr-catalogue={latest.catalog || undefined}
+                data-dkr-release={latest.slug}
+              >
+                {t.releasePage}
+              </Link>
+            </div>
+            <p className="c-pass-line">{passOpen ? d.pass.openText : d.pass.closedText}</p>
+            <div className="btns">
+              {passOpen ? (
+                <a
+                  className="btn ghost"
+                  href={LINKS.kitchenPass}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-dkr-event="kitchen_pass_subscribe_click"
+                  data-dkr-placement="channels_latest"
+                  data-dkr-platform="bandcamp"
+                  data-dkr-window="open"
+                >
+                  {d.pass.cta}
+                </a>
+              ) : (
+                <Link
+                  className="btn ghost"
+                  href={`/${lang}/kitchen-pass`}
+                  data-dkr-event="kitchen_pass_click"
+                  data-dkr-placement="channels_latest"
+                  data-dkr-window="closed"
+                >
+                  {d.pass.title}
+                </Link>
+              )}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <section id="youtube">
+        <div className="ch-head">
+          <div>
+            <h2>{d.hub.youtube}</h2>
+            <p>{d.hub.youtubeLead}</p>
+          </div>
+          <a
+            className="btn"
+            href={LINKS.youtube}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-dkr-event="youtube_subscribe_click"
+            data-dkr-placement="channels_youtube"
+            data-dkr-platform="youtube"
+          >
+            {d.pass.subscribe}
+          </a>
+        </div>
+        {clips.length > 0 ? (
+          <YouTubeShelf videos={clips} label={d.hub.moreVideos} />
+        ) : (
+          <div className="ch-embed yt">
+            <iframe
+              title={`${d.hub.youtube} — Dirty Kitchen Rave`}
+              src={LINKS.youtubeEmbed}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        )}
+      </section>
 
       <section id="podcast">
         <div className="ch-head">
@@ -124,7 +259,15 @@ export default async function ChannelsPage({ params }: Props) {
             <h2>{d.podcast.title}</h2>
             <p>{d.podcast.lead}</p>
           </div>
-          <a href={LINKS.podcast} target="_blank" rel="noopener noreferrer">
+          <a
+            className="btn ghost"
+            href={LINKS.podcast}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-dkr-event="channel_click"
+            data-dkr-placement="channels_podcast"
+            data-dkr-platform="apple_podcasts"
+          >
             {d.podcast.cta}
           </a>
         </div>
@@ -156,8 +299,16 @@ export default async function ChannelsPage({ params }: Props) {
             <h2>{d.hub.soundcloud}</h2>
             <p>{d.hub.soundcloudLead}</p>
           </div>
-          <a href={LINKS.soundcloud} target="_blank" rel="noopener noreferrer">
-            {d.hub.openSoundcloud}
+          <a
+            className="btn"
+            href={LINKS.soundcloud}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-dkr-event="soundcloud_follow_click"
+            data-dkr-placement="channels_soundcloud"
+            data-dkr-platform="soundcloud"
+          >
+            {d.pass.follow}
           </a>
         </div>
         <div className="ch-embed sc">
@@ -171,29 +322,43 @@ export default async function ChannelsPage({ params }: Props) {
         </div>
       </section>
 
-      <section id="youtube">
-        <div className="ch-head">
-          <div>
-            <h2>{d.hub.youtube}</h2>
-            <p>{d.hub.youtubeLead}</p>
-          </div>
-          <a href={LINKS.youtube} target="_blank" rel="noopener noreferrer">
-            {d.hub.openYoutube}
+      <section className="pad">
+        <h2 className="big">{d.pass.moreChannels}</h2>
+        <div className="btns">
+          <a
+            className="btn ghost"
+            href={LINKS.twitch}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-dkr-event="channel_click"
+            data-dkr-placement="channels_more"
+            data-dkr-platform="twitch"
+          >
+            Twitch
+          </a>
+          <a
+            className="btn ghost"
+            href={LINKS.discord}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-dkr-event="channel_click"
+            data-dkr-placement="channels_more"
+            data-dkr-platform="discord"
+          >
+            Discord
+          </a>
+          <a
+            className="btn ghost"
+            href={LINKS.spotify}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-dkr-event="channel_click"
+            data-dkr-placement="channels_more"
+            data-dkr-platform="spotify"
+          >
+            Spotify
           </a>
         </div>
-        {clips.length > 0 ? (
-          <YouTubeShelf videos={clips} label={d.hub.moreVideos} />
-        ) : (
-          <div className="ch-embed yt">
-            <iframe
-              title={`${d.hub.youtube} — Dirty Kitchen Rave`}
-              src={LINKS.youtubeEmbed}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
-        )}
       </section>
     </>
   )

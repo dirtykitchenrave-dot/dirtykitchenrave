@@ -1,19 +1,21 @@
 import Link from 'next/link'
 import type { Lang } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries'
+import { kitchenPassOpen } from '@/lib/funnel'
 import { LINKS } from '@/lib/site'
 import { CookieSettingsButton } from './CookieBanner'
 
 export default function Footer({ lang, d }: { lang: Lang; d: Dictionary }) {
+  const passWindow = kitchenPassOpen() ? 'open' : 'closed'
   const social = [
-    { label: 'Instagram', href: LINKS.instagram },
-    { label: 'TikTok', href: LINKS.tiktok },
-    { label: 'YouTube', href: LINKS.youtube },
-    { label: 'Facebook', href: LINKS.facebook },
-    { label: 'SoundCloud', href: LINKS.soundcloud },
-    { label: 'Spotify', href: LINKS.spotify },
-    { label: 'Twitch', href: LINKS.twitch },
-    { label: 'Discord', href: LINKS.discord },
+    { label: 'Instagram', platform: 'instagram', href: LINKS.instagram },
+    { label: 'TikTok', platform: 'tiktok', href: LINKS.tiktok },
+    { label: 'YouTube', platform: 'youtube', href: LINKS.youtube },
+    { label: 'Facebook', platform: 'facebook', href: LINKS.facebook },
+    { label: 'SoundCloud', platform: 'soundcloud', href: LINKS.soundcloud },
+    { label: 'Spotify', platform: 'spotify', href: LINKS.spotify },
+    { label: 'Twitch', platform: 'twitch', href: LINKS.twitch },
+    { label: 'Discord', platform: 'discord', href: LINKS.discord },
   ].filter((s) => s.href)
 
   return (
@@ -24,9 +26,46 @@ export default function Footer({ lang, d }: { lang: Lang; d: Dictionary }) {
       <div>
         <p>DIRTY KITCHEN RAVE, {d.footer.city}</p>
         <nav aria-label="Social" style={{ marginTop: '.6rem' }}>
-          <Link href={`/${lang}/links`}>Links</Link>
+          <Link href={`/${lang}/links`}>{d.links.title}</Link>
+          <Link
+            href={`/${lang}/kitchen-pass`}
+            data-dkr-event="kitchen_pass_click"
+            data-dkr-placement="footer"
+            data-dkr-window={passWindow}
+            data-dkr-language={lang}
+          >
+            {d.nav.kitchenPass}
+          </Link>
+          <Link href={`/${lang}/releases`}>{d.nav.releases}</Link>
+          <Link
+            href={`/${lang}/search`}
+            data-dkr-event="nav_click"
+            data-dkr-placement="footer_search"
+            data-dkr-language={lang}
+          >
+            {lang === 'es' ? 'Buscar' : 'Search'}
+          </Link>
+          <Link href={`/${lang}/flick-book`}>{d.nav.flickBook}</Link>
+          <Link href={`/${lang}/channels`}>{d.nav.channels}</Link>
+          <Link
+            href={`/${lang}/sync`}
+            data-dkr-event="nav_click"
+            data-dkr-placement="footer_sync"
+            data-dkr-language={lang}
+          >
+            {lang === 'es' ? 'Sync y licencias' : 'Sync & licensing'}
+          </Link>
           {social.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
+            <a
+              key={s.platform}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-dkr-event="outbound_click"
+              data-dkr-placement="footer"
+              data-dkr-platform={s.platform}
+              data-dkr-language={lang}
+            >
               {s.label}
             </a>
           ))}

@@ -1,10 +1,15 @@
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import ReleasesExplorer from '@/components/ReleasesExplorer'
+import ReleasesExplorer, { type ReleasesExplorerItem } from '@/components/ReleasesExplorer'
 import { isLang } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import { genres, getCatalog, sortedReleases } from '@/lib/catalog'
-import { chipGenre, pageMeta, toExplorerItem } from '@/lib/view'
+import { genres, getCatalog, sortedReleases, tracksFor, upcomingReleases } from '@/lib/catalog'
+import { bandcampEligible } from '@/lib/funnel'
+import { artworkAt, slugify } from '@/lib/format'
+import { chipGenre, pageMeta, toCard, toExplorerItem } from '@/lib/view'
+import '@/app/free-fixes-b.css'
 
 export const revalidate = 3600
 
@@ -22,7 +27,32 @@ export default async function ReleasesPage({ params }: Props) {
   if (!isLang(lang)) notFound()
   const d = getDictionary(lang)
   const c = await getCatalog()
-  const items = sortedReleases(c).map((r) => toExplorerItem(c, r, lang))
+  const es = lang === 'es'
+
+  // Track facts for the BPM/key filters, and every genre for the card, are
+  // computed here so src/lib/view.ts keeps its existing shape.
+  const items: ReleasesExplorerItem[] = sortedReleases(c).map((r) => {
+    const tracks = tracksFor(c, r.id)
+    const base = toExplorerItem(c, r, lang)
+    return {
+      ...base,
+      genres: r.genres.map((g) => ({
+        name: chipGenre(g),
+        slug: slugify(g),
+        href: `/${lang}/genres/${slugify(g)}`,
+      })),
+      // Series joins the search text so /releases?q=Universal+Breaks works.
+      search: r.series ? `${base.search} ${r.series.toLowerCase()}` : base.search,
+      bpms: [...new Set(tracks.map((t) => t.bpm).filter((b): b is number => typeof b === 'number'))].sort(
+        (a, b) => a - b,
+      ),
+      keys: [...new Set(tracks.map((t) => t.key).filter((k): k is string => Boolean(k)))],
+      bandcamp: Boolean(r.links.bandcamp) && bandcampEligible(r.releaseDate),
+    }
+  })
+  // Every upcoming release in the catalogue, soonest first, never a slice.
+  // Anything missing here is missing from the catalogue data itself.
+  const upcoming = upcomingReleases(c)
 
   return (
     <>
@@ -30,27 +60,88 @@ export default async function ReleasesPage({ params }: Props) {
         <span className="kicker">{d.releases.results(items.length)}</span>
         <h1 className="page-title">{d.releases.title}</h1>
         <p className="lead">{d.releases.intro}</p>
+        <p className="dkrb-head-links">
+          <Link className="btn ghost" href={`/${lang}/flick-book`}>
+            {d.home.flickView}
+          </Link>
+          <Link className="btn ghost" href={`/${lang}/search`}>
+            {es ? 'Buscar en todo el catálogo' : 'Search the whole catalogue'}
+          </Link>
+          {upcoming.length > 0 && (
+            <a className="btn ghost" href="#coming-soon">
+              {es ? `Próximos lanzamientos (${upcoming.length})` : `Coming soon (${upcoming.length})`}
+            </a>
+          )}
+        </p>
       </header>
-      <ReleasesExplorer
-        lang={lang}
-        items={items}
-        genres={genres(c).map((g) => ({ slug: g.slug, name: chipGenre(g.name), title: g.name }))}
-        labels={{
-          search: d.releases.search,
-          allGenres: d.releases.allGenres,
-          allYears: d.releases.allYears,
-          allTypes: d.releases.allTypes,
-          types: d.releases.types,
-          one: lang === 'es' ? 'lanzamiento' : 'release',
-          many: lang === 'es' ? 'lanzamientos' : 'releases',
-          empty: d.releases.empty,
-          clear: d.releases.clear,
-          upcoming: d.releases.upcoming,
-          play: d.release.play,
-          more: d.releases.more,
-          views: d.views,
-        }}
-      />
+
+      {upcoming.length > 0 && (
+        <section id="coming-soon" className="dkrb-coming" aria-labelledby="coming-soon-title">
+          <h2 id="coming-soon-title" className="dkrb-coming-title">
+            {es ? 'Próximos lanzamientos' : 'Coming soon'}
+            <span>{upcoming.length}</span>
+          </h2>
+          <ul className="dkrb-coming-list">
+            {upcoming.map((r) => {
+              const card = toCard(c, r, lang)
+              const art = artworkAt(r.artwork, 160)
+              return (
+                <li key={r.id}>
+                  {art ? <img src={art} alt="" width={64} height={64} loading="lazy" /> : <span aria-hidden="true" />}
+                  <div className="dkrb-coming-meta">
+                    <Link href={`/${lang}/releases/${r.slug}`}>{r.title}</Link>
+                    <span>
+                      {card.artists}
+                      {r.catalog ? ` · ${r.catalog}` : ''}
+                    </span>
+                  </div>
+                  <time dateTime={r.releaseDate}>{card.date}</time>
+                  {card.buy ? (
+                    <a
+                      className="btn"
+                      href={card.buy.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-dkr-event="buy_click"
+                      data-dkr-placement="releases_coming_soon"
+                      data-dkr-platform={card.buy.href.includes('bandcamp.com') ? 'bandcamp' : 'beatport'}
+                      data-dkr-catalogue={r.catalog || undefined}
+                      data-dkr-release={r.slug}
+                    >
+                      {card.buy.label}
+                    </a>
+                  ) : null}
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
+
+      {/* useSearchParams in the explorer needs this boundary on a prerendered
+          route (installed Next docs: use-search-params, Prerendering). */}
+      <Suspense fallback={<div className="empty">{d.releases.results(items.length)}</div>}>
+        <ReleasesExplorer
+          lang={lang}
+          items={items}
+          genres={genres(c).map((g) => ({ slug: g.slug, name: chipGenre(g.name), title: g.name, count: g.count }))}
+          labels={{
+            search: d.releases.search,
+            allGenres: d.releases.allGenres,
+            allYears: d.releases.allYears,
+            allTypes: d.releases.allTypes,
+            types: d.releases.types,
+            one: es ? 'lanzamiento' : 'release',
+            many: es ? 'lanzamientos' : 'releases',
+            empty: d.releases.empty,
+            clear: d.releases.clear,
+            upcoming: d.releases.upcoming,
+            play: d.release.play,
+            more: d.releases.more,
+            views: d.views,
+          }}
+        />
+      </Suspense>
     </>
   )
 }

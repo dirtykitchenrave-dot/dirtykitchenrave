@@ -5,7 +5,8 @@ import { isLang } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { genres, getCatalog, releasesByGenre } from '@/lib/catalog'
 import { SITE } from '@/lib/site'
-import { breadcrumbJsonLd, pageMeta, toCard } from '@/lib/view'
+import { slugify } from '@/lib/format'
+import { breadcrumbJsonLd, chipGenre, pageMeta, toCard } from '@/lib/view'
 
 export const revalidate = 3600
 
@@ -61,7 +62,9 @@ export default async function GenrePage({ params }: Props) {
         <h1 className="page-title">{g.name}</h1>
       </header>
       <PagedReleases
-        items={list.map((r) => toCard(c, r, lang))}
+        items={list.map((r) => ({ ...toCard(c, r, lang), genres: r.genres.map((n) => ({ name: chipGenre(n), slug: slugify(n), href: `/${lang}/genres/${slugify(n)}` })) }))}
+        placement="genre_page"
+        matchedGenreSlug={slug}
         lang={lang}
         upcomingLabel={d.releases.upcoming}
         playLabel={d.release.play}

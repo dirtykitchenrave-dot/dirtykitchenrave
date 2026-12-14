@@ -8,7 +8,9 @@ const en = {
   },
   nav: {
     releases: 'Releases',
+    kitchenPass: 'Kitchen Pass',
     artists: 'Artists',
+    flickBook: 'Flick Book',
     shop: 'Shop',
     demos: 'Demos',
     booking: 'Booking',
@@ -42,7 +44,7 @@ const en = {
       'DIRTY KITCHEN RAVE is a multi-genre bass label from London, made for bassheads, ravers and late-night misfits. It releases whatever hits hardest on a dancefloor and doesn\u2019t care which genre box it lands in.',
     about2:
       'Label manager Afghan Headspin runs a crew of UK and international producers with deep roots in the Spanish breaks scene. Beyond the releases, DKR streams on Twitch, hosts a podcast, runs a Discord and sells its own clothing and vinyl.',
-    tags: ['London', '400+ drops', 'Multi-genre', 'Demos open'],
+    tags: ['London', 'Multi-genre', 'Demos open'],
     dropsTitle: 'Drops',
     upcomingTitle: 'Coming soon',
     upcomingOn: 'Out',
@@ -76,12 +78,20 @@ const en = {
     flickGEp: 'EPs',
     flickGLp: 'LPs',
     flickSoon: 'Coming soon',
+    flickTitle: 'Flick Book',
+    flickMetaDescription:
+      'Flick through every Dirty Kitchen Rave cover. Search by catalogue number, artist or title, play a preview and buy the release.',
+    flickCounts: (released: number, total: number, upcoming: number) =>
+      `${released} released covers of ${total} releases in the catalogue${upcoming ? `, with ${upcoming} coming soon` : ''}.`,
+    flickTeaser: 'Every cover in the catalogue, in one crate. Flick it, play it, buy it.',
+    flickCta: 'Flick the catalogue',
+    flickView: 'Flick view',
   },
   releases: {
     title: 'Releases',
-    intro: 'The full Dirty Kitchen Rave catalogue, newest first.',
+    intro: 'The full Dirty Kitchen Rave catalogue. Search, filter and sort it your way.',
     metaDescription:
-      'The full Dirty Kitchen Rave catalogue, newest first: breaks, UK bass, UK garage, bassline, jungle and drum & bass. Previews and where to buy.',
+      'The full Dirty Kitchen Rave catalogue: breaks, UK bass, UK garage, bassline, jungle and drum & bass. Previews and where to buy.',
     search: 'Search title, artist or catalogue number',
     allGenres: 'All genres',
     allYears: 'All years',
@@ -101,6 +111,7 @@ const en = {
     tracks: 'Tracks',
     tracklist: 'Tracklist',
     buy: 'Buy on Beatport',
+    buyBandcamp: 'Buy on Bandcamp',
     buyTidal: 'Buy on TIDAL',
     listenSpotify: 'Listen on Spotify',
     listenOn: 'Listen on',
@@ -171,6 +182,19 @@ const en = {
     metaDescription: (g: string, n: number) =>
       `${n} ${n === 1 ? 'release' : 'releases'} of ${g} on Dirty Kitchen Rave, the multi-genre bass label from London. Previews, tracklists and links to buy.`,
   },
+  pass: {
+    title: 'The Kitchen Pass',
+    openText: '£10 a month. Every new Dirty Kitchen Rave release, direct from the label on Bandcamp.',
+    closedText: 'The Kitchen Pass is closed to new subscribers right now. It reopens on 5 February 2027.',
+    cta: 'Get The Kitchen Pass',
+    shopText: '£10 a month for every new release.',
+    closedShort: 'Reopens 5 February 2027.',
+    digitalText: 'Buy the catalogue direct on Bandcamp.',
+    releasesInCatalogue: (n: number) => `${n} releases in the catalogue`,
+    subscribe: 'Subscribe on YouTube',
+    follow: 'Follow on SoundCloud',
+    moreChannels: 'More channels',
+  },
   shop: {
     title: 'Shop',
     intro: 'Official DKR clothing, vinyl and the full digital catalogue.',
@@ -182,7 +206,8 @@ const en = {
     vinylText: 'Afghan Headspin, Tales From The Cowshed, on wax.',
     eu: 'EU store',
     euText: 'DKR merch for Europe via Deejayskin, from Spain.',
-    amazon: 'Also on Amazon',
+    amazon: 'T-shirts on Amazon',
+    amazonText: 'Next day delivery, free returns',
     digital: 'Digital catalogue',
   },
   demos: {
@@ -436,7 +461,9 @@ const es: Dictionary = {
   },
   nav: {
     releases: 'Lanzamientos',
+    kitchenPass: 'Kitchen Pass',
     artists: 'Artistas',
+    flickBook: 'Flick book',
     shop: 'Tienda',
     demos: 'Demos',
     booking: 'Booking',
@@ -470,7 +497,7 @@ const es: Dictionary = {
       'DIRTY KITCHEN RAVE es un sello de bass multigénero de Londres, hecho para bassheads, ravers y noctámbulos. Publica lo que más pega en una pista de baile, sin importarle en qué cajón de género cae.',
     about2:
       'El label manager, Afghan Headspin, dirige un equipo de productores británicos e internacionales con raíces profundas en la escena breakbeat española. Además de los lanzamientos, DKR emite en Twitch, tiene podcast, un Discord y su propia ropa y vinilos.',
-    tags: ['Londres', 'Más de 400 drops', 'Multigénero', 'Demos abiertas'],
+    tags: ['Londres', 'Multigénero', 'Demos abiertas'],
     dropsTitle: 'Drops',
     upcomingTitle: 'Próximamente',
     upcomingOn: 'Sale el',
@@ -504,12 +531,20 @@ const es: Dictionary = {
     flickGEp: 'EPs',
     flickGLp: 'LPs',
     flickSoon: 'Próximamente',
+    flickTitle: 'Flick book',
+    flickMetaDescription:
+      'Pasa todas las carátulas de Dirty Kitchen Rave. Busca por número de catálogo, artista o título, escucha una preview y compra el lanzamiento.',
+    flickCounts: (released: number, total: number, upcoming: number) =>
+      `${released} carátulas publicadas de ${total} lanzamientos en el catálogo${upcoming ? `, con ${upcoming} próximamente` : ''}.`,
+    flickTeaser: 'Todas las carátulas del catálogo, en un solo cajón. Pásalo, escúchalo, cómpralo.',
+    flickCta: 'Pasar el catálogo',
+    flickView: 'Vista flick',
   },
   releases: {
     title: 'Lanzamientos',
-    intro: 'El catálogo completo de Dirty Kitchen Rave, del más nuevo al más antiguo.',
+    intro: 'El catálogo completo de Dirty Kitchen Rave. Busca, filtra y ordénalo como quieras.',
     metaDescription:
-      'El catálogo de Dirty Kitchen Rave, del más nuevo al más antiguo: breaks, UK bass, UK garage, bassline, jungle y drum & bass. Previews y dónde comprar.',
+      'El catálogo de Dirty Kitchen Rave: breaks, UK bass, UK garage, bassline, jungle y drum & bass. Previews y dónde comprar.',
     search: 'Busca por título, artista o número de catálogo',
     allGenres: 'Todos los géneros',
     allYears: 'Todos los años',
@@ -529,6 +564,7 @@ const es: Dictionary = {
     tracks: 'Pistas',
     tracklist: 'Tracklist',
     buy: 'Comprar en Beatport',
+    buyBandcamp: 'Comprar en Bandcamp',
     buyTidal: 'Comprar en TIDAL',
     listenSpotify: 'Escuchar en Spotify',
     listenOn: 'Escuchar en',
@@ -599,6 +635,19 @@ const es: Dictionary = {
     metaDescription: (g: string, n: number) =>
       `${n} ${n === 1 ? 'lanzamiento' : 'lanzamientos'} de ${g} en Dirty Kitchen Rave, el sello de bass multigénero de Londres. Previews, tracklists y dónde comprar.`,
   },
+  pass: {
+    title: 'The Kitchen Pass',
+    openText: '10 £ al mes. Todos los lanzamientos nuevos de Dirty Kitchen Rave, directos del sello en Bandcamp.',
+    closedText: 'The Kitchen Pass está cerrado a nuevas suscripciones ahora mismo. Reabre el 5 de febrero de 2027.',
+    cta: 'Consigue The Kitchen Pass',
+    shopText: '10 £ al mes por todos los lanzamientos nuevos.',
+    closedShort: 'Reabre el 5 de febrero de 2027.',
+    digitalText: 'Compra el catálogo directo en Bandcamp.',
+    releasesInCatalogue: (n: number) => `${n} lanzamientos en el catálogo`,
+    subscribe: 'Suscríbete en YouTube',
+    follow: 'Sigue al sello en SoundCloud',
+    moreChannels: 'Más canales',
+  },
   shop: {
     title: 'Tienda',
     intro: 'Ropa oficial de DKR, vinilos y el catálogo digital completo.',
@@ -610,7 +659,8 @@ const es: Dictionary = {
     vinylText: 'Afghan Headspin, Tales From The Cowshed, en vinilo.',
     eu: 'Tienda UE',
     euText: 'Merch de DKR para Europa a través de Deejayskin, desde España.',
-    amazon: 'También en Amazon',
+    amazon: 'Camisetas en Amazon',
+    amazonText: 'Entrega al día siguiente, devoluciones gratuitas',
     digital: 'Catálogo digital',
   },
   demos: {

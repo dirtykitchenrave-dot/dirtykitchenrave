@@ -24,6 +24,19 @@ export interface PlayerTrack {
   artistNames?: string[]
   /** Page to go back to from the player bar (release page, with #t-<id>). */
   href?: string
+  /**
+   * Date-aware primary buy for the release (lib/funnel primaryBuy, supplied
+   * by lib/view toPlayerTrack): Beatport through the two-week exclusive,
+   * verified Bandcamp from day 15. Optional because not every queue is
+   * built in view.ts — without it the bar shows no Buy button rather than
+   * guessing a destination.
+   */
+  buy?: { platform: 'Bandcamp' | 'Beatport'; href: string } | null
+  /** Catalogue number and release slug, for the buy/release events. */
+  catalogue?: string | null
+  release?: string
+  /** Plain release page (no #t-<id>), for the explicit release link. */
+  releaseHref?: string
 }
 
 interface PlayerLabels {
@@ -97,7 +110,7 @@ export function PlayerProvider({
 }: {
   children: React.ReactNode
   labels: PlayerLabels
-  lang: Lang
+  lang: Lang | 'de'
 }) {
   const audio = useRef<HTMLAudioElement | null>(null)
   const shell = useRef<HTMLDivElement | null>(null)
@@ -283,6 +296,10 @@ export function PlayerProvider({
     } else a.pause()
   }
 
+  // Explicit release route: the clean page when view.ts supplied it, else
+  // the title link without its track anchor (queues built elsewhere).
+  const releaseHref = current?.releaseHref || current?.href?.split('#')[0]
+
   return (
     <Ctx.Provider value={{ current, playing, queueKey, playQueue, toggleTrack, stop }}>
       {children}
@@ -310,7 +327,20 @@ export function PlayerProvider({
           </div>
           <div className="who">
             <b>
-              {current.href ? <Link href={current.href}>{current.title}</Link> : current.title}
+              {current.href ? (
+                <Link
+                  href={current.href}
+                  data-dkr-event="release_click"
+                  data-dkr-placement="sticky_player_title"
+                  data-dkr-catalogue={current.catalogue || undefined}
+                  data-dkr-release={current.release}
+                  data-dkr-language={lang}
+                >
+                  {current.title}
+                </Link>
+              ) : (
+                current.title
+              )}
               {current.mix ? (
                 <>
                   {' ('}
@@ -340,6 +370,35 @@ export function PlayerProvider({
             </span>
           </div>
           <div className="out">
+            {releaseHref ? (
+              <Link
+                className="ffa-player-release"
+                href={releaseHref}
+                data-dkr-event="release_click"
+                data-dkr-placement="sticky_player"
+                data-dkr-catalogue={current.catalogue || undefined}
+                data-dkr-release={current.release}
+                data-dkr-language={lang}
+              >
+                {lang === 'es' ? 'Lanzamiento' : 'Release'}
+              </Link>
+            ) : null}
+            {current.buy ? (
+              <a
+                className="ffa-player-buy"
+                href={current.buy.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-dkr-event="buy_click"
+                data-dkr-placement="sticky_player"
+                data-dkr-platform={current.buy.platform.toLowerCase()}
+                data-dkr-catalogue={current.catalogue || undefined}
+                data-dkr-release={current.release}
+                data-dkr-language={lang}
+              >
+                {lang === 'es' ? 'Comprar en' : lang === 'de' ? 'Kaufen bei' : 'Buy on'} {current.buy.platform}
+              </a>
+            ) : null}
             <button
               type="button"
               className={copied ? 'plat sh ok' : 'plat sh'}
