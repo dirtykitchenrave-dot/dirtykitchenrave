@@ -110,7 +110,7 @@ export function PlayerProvider({
 }: {
   children: React.ReactNode
   labels: PlayerLabels
-  lang: Lang
+  lang: Lang | 'de'
 }) {
   const audio = useRef<HTMLAudioElement | null>(null)
   const shell = useRef<HTMLDivElement | null>(null)
@@ -396,7 +396,7 @@ export function PlayerProvider({
                 data-dkr-release={current.release}
                 data-dkr-language={lang}
               >
-                {lang === 'es' ? 'Comprar en' : 'Buy on'} {current.buy.platform}
+                {lang === 'es' ? 'Comprar en' : lang === 'de' ? 'Kaufen bei' : 'Buy on'} {current.buy.platform}
               </a>
             ) : null}
             <button

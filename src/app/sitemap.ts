@@ -58,5 +58,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const artists = artistsWithCounts(c).flatMap((a) => entry(`/artists/${a.slug}`, 0.6))
   const genreEntries = genres(c).flatMap((g) => entry(`/genres/${g.slug}`, 0.5))
 
-  return [...statics, ...releases, ...artists, ...genreEntries]
+  // German test page only; no hreflang set promising a full German site.
+  const german: MetadataRoute.Sitemap = [
+    { url: `${SITE.url}/de`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
+  ]
+
+  return [...statics, ...german, ...releases, ...artists, ...genreEntries]
 }

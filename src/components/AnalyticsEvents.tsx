@@ -44,7 +44,7 @@ function fieldsFromElement(el: Element): AnalyticsFields {
 function withLanguage(fields: AnalyticsFields): AnalyticsFields {
   if (fields.language) return fields
   const lang = document.documentElement.lang
-  return lang === 'en' || lang === 'es' ? { ...fields, language: lang } : fields
+  return lang === 'en' || lang === 'es' || lang === 'de' ? { ...fields, language: lang } : fields
 }
 
 export default function AnalyticsEvents() {
