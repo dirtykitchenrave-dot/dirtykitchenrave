@@ -30,6 +30,7 @@ export default async function ArtistsPage({ params }: Props) {
   const c = await getCatalog()
   const list = artistsWithCounts(c)
   const es = lang === 'es'
+  const de = lang === 'de'
 
   // Genre and latest activity per artist, derived here from catalogue
   // credits (release and track, artist and remixer — the same credits the
@@ -51,12 +52,12 @@ export default async function ArtistsPage({ params }: Props) {
   return (
     <>
       <header className="page-head">
-        <span className="kicker">{list.length} {es ? 'artistas' : 'artists'}</span>
+        <span className="kicker">{list.length} {de ? 'Artists' : es ? 'artistas' : 'artists'}</span>
         <h1 className="page-title">{d.artists.title}</h1>
         <p className="lead">{d.artists.intro}</p>
         <p className="dkrb-head-links">
           <Link className="btn ghost" href={`/${lang}/search`}>
-            {es ? 'Buscar en todo el catálogo' : 'Search the whole catalogue'}
+            {de ? 'Den ganzen Katalog durchsuchen' : es ? 'Buscar en todo el catálogo' : 'Search the whole catalogue'}
           </Link>
         </p>
       </header>
@@ -89,15 +90,15 @@ export default async function ArtistsPage({ params }: Props) {
                 .map(({ slug, name }) => ({ slug, name })),
               latestDate: latest?.releaseDate,
               latestLabel: latest
-                ? `${es ? 'Último' : 'Latest'}: ${formatDate(latest.releaseDate, lang)}`
+                ? `${de ? 'Zuletzt' : es ? 'Último' : 'Latest'}: ${formatDate(latest.releaseDate, lang)}`
                 : undefined,
               releaseCount: a.releaseCount,
             }
           })}
           labels={{
             search: d.artists.search,
-            one: es ? 'artista' : 'artist',
-            many: es ? 'artistas' : 'artists',
+            one: de ? 'Artist' : es ? 'artista' : 'artist',
+            many: de ? 'Artists' : es ? 'artistas' : 'artists',
             empty: d.artists.empty,
             clear: d.artists.clear,
             views: d.views,

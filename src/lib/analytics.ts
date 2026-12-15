@@ -19,7 +19,7 @@
  * `links_hub`, `footer`); `platform` is a lowercase token (`bandcamp`,
  * `beatport`, `youtube`, …); `catalogue` is the catalogue number,
  * `release` the release slug, `window` the Kitchen Pass window state
- * (`open` / `closed`) and `language` is `en` or `es`.
+ * (`open` / `closed`) and `language` is `en`, `es` or `de`.
  *
  * UTM convention for links TO this site (socials, Shorts descriptions,
  * Bandcamp messages, email — never on internal links, which would

@@ -54,7 +54,9 @@ export default function HeroDrop({
                           <Link href={`/${lang}/artists/${a.slug}`}>{a.name}</Link>
                         </span>
                       ))
-                    : 'Various Artists'}
+                    : lang === 'de'
+                      ? 'Verschiedene Artists'
+                      : 'Various Artists'}
                 </dd>
               </div>
               <div>

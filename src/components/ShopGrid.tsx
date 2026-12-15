@@ -1,5 +1,5 @@
 import type { Lang } from '@/i18n/config'
-import type { Dictionary } from '@/i18n/dictionaries'
+import { getDictionary, type Dictionary } from '@/i18n/dictionaries'
 import { kitchenPassOpen } from '@/lib/funnel'
 import { LINKS } from '@/lib/site'
 
@@ -57,29 +57,44 @@ export default function ShopGrid({
   placement?: string
 }) {
   const open = kitchenPassOpen()
-  // The homepage passes no lang yet; the dictionary itself says which it is.
-  const es = lang ? lang === 'es' : d.nav.shop === 'Tienda'
-  const c = es
-    ? {
-        passTag: 'Bandcamp · suscripción mensual',
-        digitalTag: 'Digital · Bandcamp',
-        digitalText: 'Compra lanzamientos de DKR directos en Bandcamp.',
-        coversNote: 'En Bandcamp ahora',
-        vinylTag: 'Vinilo · Elastic Stage',
-        vinylNote: 'Enlace a ese lanzamiento, no a todo el vinilo del sello.',
-        merchTag: 'Ropa · tienda Fourthwall (GBP)',
-        euTag: 'Europa · Deejayskin',
-      }
-    : {
-        passTag: 'Bandcamp · monthly subscription',
-        digitalTag: 'Digital · Bandcamp',
-        digitalText: 'Buy DKR releases direct on Bandcamp.',
-        coversNote: 'On Bandcamp now',
-        vinylTag: 'Vinyl · Elastic Stage',
-        vinylNote: 'A link to that release, not the full vinyl range.',
-        merchTag: 'Clothing · Fourthwall shop (GBP)',
-        euTag: 'Europe · Deejayskin',
-      }
+  // The homepage passes no lang yet; dictionaries are singletons, so the
+  // language is recovered by identity (a label check would miss German,
+  // whose shop label need not differ from the English one).
+  const language: Lang = lang ?? (d === getDictionary('de') ? 'de' : d === getDictionary('es') ? 'es' : 'en')
+  const es = language === 'es'
+  const c =
+    language === 'de'
+      ? {
+          passTag: 'Bandcamp · monatliches Abo',
+          digitalTag: 'Digital · Bandcamp',
+          digitalText: 'Kauf DKR-Releases direkt auf Bandcamp.',
+          coversNote: 'Jetzt auf Bandcamp',
+          vinylTag: 'Vinyl · Elastic Stage',
+          vinylNote: 'Ein Link zu diesem Release, nicht zum gesamten Vinyl-Sortiment.',
+          merchTag: 'Kleidung · Fourthwall-Shop (GBP)',
+          euTag: 'Europa · Deejayskin',
+        }
+      : es
+        ? {
+            passTag: 'Bandcamp · suscripción mensual',
+            digitalTag: 'Digital · Bandcamp',
+            digitalText: 'Compra lanzamientos de DKR directos en Bandcamp.',
+            coversNote: 'En Bandcamp ahora',
+            vinylTag: 'Vinilo · Elastic Stage',
+            vinylNote: 'Enlace a ese lanzamiento, no a todo el vinilo del sello.',
+            merchTag: 'Ropa · tienda Fourthwall (GBP)',
+            euTag: 'Europa · Deejayskin',
+          }
+        : {
+            passTag: 'Bandcamp · monthly subscription',
+            digitalTag: 'Digital · Bandcamp',
+            digitalText: 'Buy DKR releases direct on Bandcamp.',
+            coversNote: 'On Bandcamp now',
+            vinylTag: 'Vinyl · Elastic Stage',
+            vinylNote: 'A link to that release, not the full vinyl range.',
+            merchTag: 'Clothing · Fourthwall shop (GBP)',
+            euTag: 'Europe · Deejayskin',
+          }
   const tag = (label: string) => (
     <div className="tags" style={{ marginTop: 0 }}>
       <span>{label}</span>

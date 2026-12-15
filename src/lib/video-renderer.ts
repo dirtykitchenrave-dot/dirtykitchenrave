@@ -22,7 +22,7 @@ export type ReelData = {
   kicker: string
   /** data: URL (o mismo origen) de la carátula cuadrada. */
   artwork: string | null
-  lang: 'es' | 'en'
+  lang: 'es' | 'en' | 'de'
   /** Pulso visual. Sin audio, solo marca el ritmo de la animación. */
   bpm?: number
 }
@@ -642,10 +642,11 @@ export function drawReelFrame(
     const parts = (data.meta || '').split('·').map((s) => s.trim()).filter(Boolean)
     const key = parts.find((p) => !/BPM$/.test(p) && !/^\d+:\d\d$/.test(p)) || '—'
     const time = parts.find((p) => /^\d+:\d\d$/.test(p)) || '—'
+    // German labels only; English and Spanish keep the KEY / TIME they had.
     const cells: [string, string, boolean][] = [
-      ['KEY', key, false],
+      [data.lang === 'de' ? 'TONART' : 'KEY', key, false],
       ['BPM', data.bpm ? String(Math.round(bpm)) : '—', true],
-      ['TIME', time, false],
+      [data.lang === 'de' ? 'DAUER' : 'TIME', time, false],
     ]
     const gap = 14
     const cw = (colW - gap * 2) / 3
@@ -667,7 +668,7 @@ export function drawReelFrame(
 
   // bandas de peligro
   band(ctx, L.BAND_TOP_Y, -0.03, `DIRTY KITCHEN RAVE   ▲   ${data.kicker || 'LONDON'}   ▲   LONDON`, t * 150, prog(t, DROP_T, DROP_T + 0.35))
-  band(ctx, L.BAND_BOTTOM_Y, 0.025, `FULL TRACK  →  DIRTYKITCHENRAVE.COM`, -t * 130, prog(t, DROP_T + 0.15, DROP_T + 0.5))
+  band(ctx, L.BAND_BOTTOM_Y, 0.025, `${data.lang === 'de' ? 'GANZER TRACK' : 'FULL TRACK'}  →  DIRTYKITCHENRAVE.COM`, -t * 130, prog(t, DROP_T + 0.15, DROP_T + 0.5))
 
   ctx.restore() // fin cámara
 
@@ -710,17 +711,20 @@ export function drawReelFrame(
       ctx.textAlign = L.END_ALIGN
       ctx.textBaseline = 'alphabetic'
       const maxW = horizontal ? W - L.END_TEXT_X - 120 : W - 160
+      // Both lines are measured: the German second line is the long one.
+      // For LISTEN / NOW the first line already was, so that render is unchanged.
+      const endLines = data.lang === 'de' ? ['JETZT', 'ANHÖREN'] : ['LISTEN', 'NOW']
       let size = L.END_SIZE
       ctx.font = archivo('expanded', 900, size)
-      while (ctx.measureText('LISTEN').width > maxW && size > 60) {
+      while (Math.max(...endLines.map((line) => ctx.measureText(line).width)) > maxW && size > 60) {
         size -= 4
         ctx.font = archivo('expanded', 900, size)
       }
       ctx.font = archivo(st, 900, size)
       ctx.fillStyle = RED
-      ctx.fillText('LISTEN', L.END_TEXT_X, L.END_TEXT_Y + size)
+      ctx.fillText(endLines[0], L.END_TEXT_X, L.END_TEXT_Y + size)
       ctx.fillStyle = CONCRETE
-      ctx.fillText('NOW', L.END_TEXT_X, L.END_TEXT_Y + size * 2)
+      ctx.fillText(endLines[1], L.END_TEXT_X, L.END_TEXT_Y + size * 2)
       ctx.font = archivo('expanded', 800, 30)
       ctx.fillStyle = WHITE
       ctx.fillText('DIRTYKITCHENRAVE.COM', L.END_TEXT_X, L.END_TEXT_Y + size * 2 + 80)

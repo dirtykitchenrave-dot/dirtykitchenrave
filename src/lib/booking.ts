@@ -1,4 +1,4 @@
-import type { Lang } from '@/i18n/config'
+import { isLang, type Lang } from '@/i18n/config'
 
 export type BookingError =
   | 'name'
@@ -56,7 +56,8 @@ export type BookingInput = {
 
 /** Collective booking. Every field the visitor sees is required. There is no event link. */
 export function readBooking(formData: FormData): { error: BookingError } | { row: BookingInput } {
-  const lang: Lang = formData.get('lang') === 'es' ? 'es' : 'en'
+  const rawLang = formData.get('lang')
+  const lang: Lang = typeof rawLang === 'string' && isLang(rawLang) ? rawLang : 'en'
   const name = field(formData, 'contact_name')
   const email = field(formData, 'contact_email').toLowerCase()
   const phone = field(formData, 'contact_phone')

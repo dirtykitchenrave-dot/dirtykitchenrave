@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next'
+import { locales } from '@/i18n/config'
 import { artistsWithCounts, genres, getCatalog } from '@/lib/catalog'
 import { artworkAt } from '@/lib/format'
 import { SITE } from '@/lib/site'
 
 export const revalidate = 3600
 
-/** Every URL in both languages, with hreflang alternates (including x-default). */
+/** Every URL in all three languages, with hreflang alternates (including x-default). */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const c = await getCatalog()
   const now = new Date(c.updatedAt || Date.now())
@@ -17,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] = 'weekly',
     images?: string[],
   ): MetadataRoute.Sitemap =>
-    (['en', 'es'] as const).map((lang) => ({
+    locales.map((lang) => ({
       url: `${SITE.url}/${lang}${path}`,
       lastModified,
       changeFrequency,
@@ -26,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         languages: {
           en: `${SITE.url}/en${path}`,
           es: `${SITE.url}/es${path}`,
+          de: `${SITE.url}/de${path}`,
           'x-default': `${SITE.url}/en${path}`,
         },
       },
@@ -58,10 +60,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const artists = artistsWithCounts(c).flatMap((a) => entry(`/artists/${a.slug}`, 0.6))
   const genreEntries = genres(c).flatMap((g) => entry(`/genres/${g.slug}`, 0.5))
 
-  // German test page only; no hreflang set promising a full German site.
-  const german: MetadataRoute.Sitemap = [
-    { url: `${SITE.url}/de`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
-  ]
-
-  return [...statics, ...german, ...releases, ...artists, ...genreEntries]
+  return [...statics, ...releases, ...artists, ...genreEntries]
 }

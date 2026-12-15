@@ -110,7 +110,7 @@ export function PlayerProvider({
 }: {
   children: React.ReactNode
   labels: PlayerLabels
-  lang: Lang | 'de'
+  lang: Lang
 }) {
   const audio = useRef<HTMLAudioElement | null>(null)
   const shell = useRef<HTMLDivElement | null>(null)
@@ -361,7 +361,7 @@ export function PlayerProvider({
               {current.artistLinks && current.artistLinks.length > 0
                 ? current.artistLinks.map((a, i) => (
                     <span key={a.href}>
-                      {i > 0 ? (i === current.artistLinks!.length - 1 ? (lang === 'es' ? ' y ' : ' & ') : ', ') : null}
+                      {i > 0 ? (i === current.artistLinks!.length - 1 ? (lang === 'es' ? ' y ' : lang === 'de' ? ' und ' : ' & ') : ', ') : null}
                       <Link href={a.href}>{a.name}</Link>
                     </span>
                   ))
@@ -380,6 +380,7 @@ export function PlayerProvider({
                 data-dkr-release={current.release}
                 data-dkr-language={lang}
               >
+                {/* German keeps "Release": it is the word DJs use, and the bar is tight. */}
                 {lang === 'es' ? 'Lanzamiento' : 'Release'}
               </Link>
             ) : null}

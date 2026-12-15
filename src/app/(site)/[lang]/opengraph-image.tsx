@@ -1,13 +1,18 @@
 import { ImageResponse } from 'next/og'
 
 /** Default social share image (release pages use their own artwork via generateMetadata). */
-export const alt = 'Dirty Kitchen Rave — multi-genre bass label, London'
+export const alt = 'Dirty Kitchen Rave: underground bass music without borders'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
 export default async function OpengraphImage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
-  const tagline = lang === 'es' ? 'Sello de bass multigénero · Londres' : 'Multi-genre bass label · London'
+  const tagline =
+    lang === 'de'
+      ? 'Underground-Bassmusik ohne Grenzen'
+      : lang === 'es'
+        ? 'Sello de bass multigénero · Londres'
+        : 'Underground bass music without borders'
   return new ImageResponse(
     (
       <div

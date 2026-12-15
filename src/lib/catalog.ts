@@ -1,3 +1,4 @@
+import type { Lang } from '@/i18n/config'
 import seed from '../../data/catalog.seed.json'
 import { isUpcoming, slugify } from './format'
 import type { Artist, Catalog, Genre, Release, Track } from './types'
@@ -154,12 +155,14 @@ export function releasesByGenre(c: Catalog, genreSlug: string): Release[] {
 
 /* ------------------------------------------------------------------ labels */
 
-export function artistNames(c: Catalog, r: Release): string[] {
+/** `lang` only names the compilation stand-in; real artist names never change.
+ * Omitted (the English feed, older callers) it stays "Various Artists", as Spanish always had. */
+export function artistNames(c: Catalog, r: Release, lang?: Lang): string[] {
   const names = artistsByIds(c, r.artistIds).map((a) => a.name)
   if (names.length) return names
   const fromTracks = new Set<number>()
   tracksFor(c, r.id).forEach((t) => t.artistIds.forEach((id) => fromTracks.add(id)))
   const n = artistsByIds(c, [...fromTracks]).map((a) => a.name)
-  if (r.type === 'compilation' || n.length > 3) return ['Various Artists']
+  if (r.type === 'compilation' || n.length > 3) return [lang === 'de' ? 'Verschiedene Artists' : 'Various Artists']
   return n
 }

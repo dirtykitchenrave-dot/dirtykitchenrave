@@ -13,6 +13,9 @@ export interface Links {
 export interface Localized {
   en: string
   es: string
+  /** Optional: catalogue bios and notes predate the German site, so a missing
+   * German text must fall back rather than render blank. */
+  de?: string
 }
 
 export interface Artist {

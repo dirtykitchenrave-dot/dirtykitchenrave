@@ -25,7 +25,7 @@ export default function Footer({ lang, d }: { lang: Lang; d: Dictionary }) {
       </p>
       <div>
         <p>DIRTY KITCHEN RAVE, {d.footer.city}</p>
-        <nav aria-label="Social" style={{ marginTop: '.6rem' }}>
+        <nav aria-label={lang === 'de' ? 'Social Media' : 'Social'} style={{ marginTop: '.6rem' }}>
           <Link href={`/${lang}/links`}>{d.links.title}</Link>
           <Link
             href={`/${lang}/kitchen-pass`}
@@ -43,7 +43,7 @@ export default function Footer({ lang, d }: { lang: Lang; d: Dictionary }) {
             data-dkr-placement="footer_search"
             data-dkr-language={lang}
           >
-            {lang === 'es' ? 'Buscar' : 'Search'}
+            {lang === 'es' ? 'Buscar' : lang === 'de' ? 'Suche' : 'Search'}
           </Link>
           <Link href={`/${lang}/flick-book`}>{d.nav.flickBook}</Link>
           <Link href={`/${lang}/channels`}>{d.nav.channels}</Link>
@@ -53,7 +53,7 @@ export default function Footer({ lang, d }: { lang: Lang; d: Dictionary }) {
             data-dkr-placement="footer_sync"
             data-dkr-language={lang}
           >
-            {lang === 'es' ? 'Sync y licencias' : 'Sync & licensing'}
+            {lang === 'es' ? 'Sync y licencias' : lang === 'de' ? 'Sync und Lizenzen' : 'Sync & licensing'}
           </Link>
           {social.map((s) => (
             <a

@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { Lang } from '@/i18n/config'
 import { artworkAt } from '@/lib/format'
 import type { ReelFormat } from '@/lib/video-renderer'
 
@@ -74,6 +75,7 @@ export default function VideoMaker({
   track,
   kicker,
   sharePath,
+  lang = 'en',
   labels,
 }: {
   track: VideoTrack
@@ -81,6 +83,8 @@ export default function VideoMaker({
   kicker: string
   /** Track link path (`/en/releases/x?play=beatport:id`), copied for the post / story sticker. */
   sharePath: string
+  /** Language of the words drawn into the video itself. */
+  lang?: Lang
   labels: VideoLabels
 }) {
   const [open, setOpen] = useState(false)
@@ -135,7 +139,7 @@ export default function VideoMaker({
             .toUpperCase(),
           kicker: kicker.toUpperCase().slice(0, 28),
           artwork: art,
-          lang: 'en',
+          lang,
           bpm: track.bpm ?? undefined,
         },
         { format: f, onProgress: (r) => setPct(Math.round(r * 100)) },

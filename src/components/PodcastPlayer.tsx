@@ -169,7 +169,11 @@ export function PodcastPlayer({
   const recent = show.episodes.slice(0, RECENT)
   const archive = show.episodes.slice(RECENT)
   const archiveLabel =
-    lang === 'es' ? `Episodios anteriores (${archive.length})` : `Earlier episodes (${archive.length})`
+    lang === 'es'
+      ? `Episodios anteriores (${archive.length})`
+      : lang === 'de'
+        ? `Ältere Folgen (${archive.length})`
+        : `Earlier episodes (${archive.length})`
 
   function episodeRow(ep: PodcastEpisode) {
     const on = ep.id === current.id

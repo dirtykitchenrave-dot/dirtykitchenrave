@@ -25,6 +25,11 @@ const COPY = {
     intro: 'Todos los lanzamientos, artistas y temas del catálogo de Dirty Kitchen Rave, en una sola búsqueda.',
     meta: 'Busca en todo el catálogo de Dirty Kitchen Rave: lanzamientos, artistas y temas por título, número de catálogo, género, BPM y tonalidad.',
   },
+  de: {
+    title: 'Suche',
+    intro: 'Alle Releases, Artists und Tracks im Katalog von Dirty Kitchen Rave, in einer Suche.',
+    meta: 'Durchsuche den ganzen Katalog von Dirty Kitchen Rave: Releases, Artists und Tracks nach Titel, Katalognummer, Genre, BPM und Tonart.',
+  },
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -39,6 +44,7 @@ export default async function SearchPage({ params }: Props) {
   const d = getDictionary(lang)
   const c = await getCatalog()
   const es = lang === 'es'
+  const de = lang === 'de'
   const people = artistMap(c)
   const sorted = sortedReleases(c)
 
@@ -111,9 +117,11 @@ export default async function SearchPage({ params }: Props) {
     <>
       <header className="page-head">
         <span className="kicker">
-          {es
-            ? `${releases.length} lanzamientos · ${artists.length} artistas · ${tracks.length} temas`
-            : `${releases.length} releases · ${artists.length} artists · ${tracks.length} tracks`}
+          {de
+            ? `${releases.length} Veröffentlichungen · ${artists.length} Artists · ${tracks.length} Tracks`
+            : es
+              ? `${releases.length} lanzamientos · ${artists.length} artistas · ${tracks.length} temas`
+              : `${releases.length} releases · ${artists.length} artists · ${tracks.length} tracks`}
         </span>
         <h1 className="page-title">{COPY[lang].title}</h1>
         <p className="lead">{COPY[lang].intro}</p>

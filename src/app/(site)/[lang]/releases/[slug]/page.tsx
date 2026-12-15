@@ -38,14 +38,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = findRelease(c, slug)
   if (!r) return {}
   const d = getDictionary(lang)
-  const by = joinNames(artistNames(c, r), lang)
+  const by = joinNames(artistNames(c, r, lang), lang)
   const title = `${r.title} – ${by}${r.catalog ? ` [${r.catalog}]` : ''}`
   const kind = d.releases.types[r.type]
   const when = formatDate(r.releaseDate, lang, 'long')
   const genre = r.genres[0]
   const description =
-    lang === 'es'
-      ? `${r.title} de ${by}. ${kind}${r.catalog ? ` ${r.catalog}` : ''} en Dirty Kitchen Rave${genre ? `, ${genre}` : ''}. Sale el ${when}. Preview y compra.`
+    lang === 'de'
+      ? `${r.title} von ${by}. ${kind}${r.catalog ? ` ${r.catalog}` : ''} auf Dirty Kitchen Rave${genre ? `, ${genre}` : ''}. Veröffentlichung: ${when}. Preview und Kauf-Links.`
+      : lang === 'es'
+        ? `${r.title} de ${by}. ${kind}${r.catalog ? ` ${r.catalog}` : ''} en Dirty Kitchen Rave${genre ? `, ${genre}` : ''}. Sale el ${when}. Preview y compra.`
       : `${r.title} by ${by}. ${kind}${r.catalog ? ` ${r.catalog}` : ''} on Dirty Kitchen Rave${genre ? `, ${genre}` : ''}. Out ${when}. Preview and buy links.`
   const image = artworkAt(r.artwork, 1000)
   return pageMeta(lang, `/releases/${r.slug}`, title, description, {
@@ -101,6 +103,9 @@ export default async function ReleasePage({ params }: Props) {
     .map((x) => x.x)
   const passOpen = kitchenPassOpen()
   const es = lang === 'es'
+  const de = lang === 'de'
+  // Notes have no German text yet, so German pages fall back to the English note.
+  const note = r.note?.[lang] || (de ? r.note?.en : undefined)
 
   const onlyTrack = tracks.length === 1 ? tracks[0] : undefined
   const primary = primaryBuy(r)
@@ -180,11 +185,13 @@ export default async function ReleasePage({ params }: Props) {
               {artists.length
                 ? artists.map((a, i) => (
                     <span key={a.id}>
-                      {i > 0 && (i === artists.length - 1 ? (lang === 'es' ? ' y ' : ' & ') : ', ')}
+                      {i > 0 && (i === artists.length - 1 ? (de ? ' und ' : lang === 'es' ? ' y ' : ' & ') : ', ')}
                       <Link href={`/${lang}/artists/${a.slug}`}>{a.name}</Link>
                     </span>
                   ))
-                : 'Various Artists'}
+                : de
+                  ? 'Verschiedene Artists'
+                  : 'Various Artists'}
             </p>
           </div>
           <div className="btns" style={{ marginTop: '1rem' }}>
@@ -213,9 +220,11 @@ export default async function ReleasePage({ params }: Props) {
             <p>
               <strong>{d.pass.title}.</strong>{' '}
               {passOpen
-                ? es
-                  ? '10 £ al mes por todos los lanzamientos nuevos de DKR en Bandcamp. El catálogo anterior no está incluido.'
-                  : '£10 a month for every new DKR release on Bandcamp. The back catalogue is not included.'
+                ? de
+                  ? '£10 im Monat für jedes neue DKR-Release auf Bandcamp. Der Backkatalog ist nicht enthalten.'
+                  : es
+                    ? '10 £ al mes por todos los lanzamientos nuevos de DKR en Bandcamp. El catálogo anterior no está incluido.'
+                    : '£10 a month for every new DKR release on Bandcamp. The back catalogue is not included.'
                 : d.pass.closedText}
             </p>
             <Link
@@ -229,12 +238,16 @@ export default async function ReleasePage({ params }: Props) {
               data-dkr-window={passOpen ? 'open' : 'closed'}
             >
               {passOpen
-                ? es
-                  ? 'Ver The Kitchen Pass'
-                  : 'See The Kitchen Pass'
-                : es
-                  ? 'Cuándo reabre'
-                  : 'When it reopens'}
+                ? de
+                  ? 'The Kitchen Pass ansehen'
+                  : es
+                    ? 'Ver The Kitchen Pass'
+                    : 'See The Kitchen Pass'
+                : de
+                  ? 'Wann er wieder öffnet'
+                  : es
+                    ? 'Cuándo reabre'
+                    : 'When it reopens'}
             </Link>
           </aside>
           <dl className="spec">
@@ -263,7 +276,7 @@ export default async function ReleasePage({ params }: Props) {
             )}
             {r.series && (
               <div>
-                <dt>{es ? 'Serie' : 'Series'}</dt>
+                <dt>{de ? 'Serie' : es ? 'Serie' : 'Series'}</dt>
                 <dd>
                   <Link href={`/${lang}/releases?q=${encodeURIComponent(r.series)}`}>{r.series}</Link>
                 </dd>
@@ -280,7 +293,7 @@ export default async function ReleasePage({ params }: Props) {
               </div>
             )}
           </dl>
-          {r.note && <p className="note">{r.note[lang]}</p>}
+          {note && <p className="note">{note}</p>}
           {remixers.length > 0 && (
             <p>
               <strong>{d.release.remixers}: </strong>
@@ -338,7 +351,7 @@ export default async function ReleasePage({ params }: Props) {
           <div className="pad-top section-head">
             <h2 className="big">{r.series}</h2>
             <Link href={`/${lang}/releases?q=${encodeURIComponent(r.series)}`}>
-              {es ? `Toda la serie (${seriesReleases.length + 1})` : `The whole series (${seriesReleases.length + 1})`}
+              {de ? `Die ganze Serie (${seriesReleases.length + 1})` : es ? `Toda la serie (${seriesReleases.length + 1})` : `The whole series (${seriesReleases.length + 1})`}
             </Link>
           </div>
           <div className="drops">
@@ -359,7 +372,7 @@ export default async function ReleasePage({ params }: Props) {
       {related.length > 0 && (
         <section>
           <div className="pad-top section-head">
-            <h2 className="big">{es ? 'También te puede gustar' : 'More like this'}</h2>
+            <h2 className="big">{de ? 'Ähnliche Releases' : es ? 'También te puede gustar' : 'More like this'}</h2>
             {r.genres[0] && (
               <Link href={`/${lang}/genres/${slugify(r.genres[0])}`}>{chipGenre(r.genres[0])}</Link>
             )}

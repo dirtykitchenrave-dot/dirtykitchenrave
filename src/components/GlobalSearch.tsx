@@ -129,39 +129,57 @@ export default function GlobalSearch({
     return { releases: rel, artists: art, tracks: trk }
   }, [tokens, q, releases, artists, tracks, bySlug])
 
-  const t = es
-    ? {
-        label: 'Buscar lanzamientos, artistas y temas',
-        placeholder: 'Título, artista, número de catálogo, género…',
-        all: 'Todo',
-        releases: 'Lanzamientos',
-        artists: 'Artistas',
-        tracks: 'Temas',
-        upcoming: 'Próximamente',
-        empty: 'Nada coincide con esa búsqueda. Prueba con un artista, un título o un número de catálogo como DKR0380.',
-        showing: (n: number, total: number) => `Mostrando ${n} de ${total}. Afina la búsqueda para ver el resto.`,
-        results: (n: number) => `${n} ${n === 1 ? 'resultado' : 'resultados'}`,
-        browse: 'O explora el catálogo:',
-        comingSoon: 'Próximos lanzamientos',
-        genres: 'Géneros',
-        flick: 'Flick book',
-      }
-    : {
-        label: 'Search releases, artists and tracks',
-        placeholder: 'Title, artist, catalogue number, genre…',
-        all: 'All',
-        releases: 'Releases',
-        artists: 'Artists',
-        tracks: 'Tracks',
-        upcoming: 'Coming soon',
-        empty: 'Nothing matches that search. Try an artist, a title or a catalogue number like DKR0380.',
-        showing: (n: number, total: number) => `Showing ${n} of ${total}. Narrow the search to see the rest.`,
-        results: (n: number) => `${n} ${n === 1 ? 'result' : 'results'}`,
-        browse: 'Or browse the catalogue:',
-        comingSoon: 'Coming soon',
-        genres: 'Genres',
-        flick: 'Flick book',
-      }
+  const t =
+    lang === 'de'
+      ? {
+          label: 'Releases, Artists und Tracks suchen',
+          placeholder: 'Titel, Artist, Katalognummer, Genre…',
+          all: 'Alles',
+          releases: 'Releases',
+          artists: 'Artists',
+          tracks: 'Tracks',
+          upcoming: 'Demnächst',
+          empty: 'Dazu gibt es keine Treffer. Versuch es mit einem Artist, einem Titel oder einer Katalognummer wie DKR0380.',
+          showing: (n: number, total: number) => `${n} von ${total} angezeigt. Grenz die Suche ein, um den Rest zu sehen.`,
+          results: (n: number) => `${n} ${n === 1 ? 'Ergebnis' : 'Ergebnisse'}`,
+          browse: 'Oder stöber im Katalog:',
+          comingSoon: 'Kommende Releases',
+          genres: 'Genres',
+          flick: 'Flick Book',
+        }
+      : es
+        ? {
+            label: 'Buscar lanzamientos, artistas y temas',
+            placeholder: 'Título, artista, número de catálogo, género…',
+            all: 'Todo',
+            releases: 'Lanzamientos',
+            artists: 'Artistas',
+            tracks: 'Temas',
+            upcoming: 'Próximamente',
+            empty: 'Nada coincide con esa búsqueda. Prueba con un artista, un título o un número de catálogo como DKR0380.',
+            showing: (n: number, total: number) => `Mostrando ${n} de ${total}. Afina la búsqueda para ver el resto.`,
+            results: (n: number) => `${n} ${n === 1 ? 'resultado' : 'resultados'}`,
+            browse: 'O explora el catálogo:',
+            comingSoon: 'Próximos lanzamientos',
+            genres: 'Géneros',
+            flick: 'Flick book',
+          }
+        : {
+            label: 'Search releases, artists and tracks',
+            placeholder: 'Title, artist, catalogue number, genre…',
+            all: 'All',
+            releases: 'Releases',
+            artists: 'Artists',
+            tracks: 'Tracks',
+            upcoming: 'Coming soon',
+            empty: 'Nothing matches that search. Try an artist, a title or a catalogue number like DKR0380.',
+            showing: (n: number, total: number) => `Showing ${n} of ${total}. Narrow the search to see the rest.`,
+            results: (n: number) => `${n} ${n === 1 ? 'result' : 'results'}`,
+            browse: 'Or browse the catalogue:',
+            comingSoon: 'Coming soon',
+            genres: 'Genres',
+            flick: 'Flick book',
+          }
   const tabs: { id: Kind; label: string; count: number }[] = [
     { id: 'all', label: t.all, count: found.releases.length + found.artists.length + found.tracks.length },
     { id: 'releases', label: t.releases, count: found.releases.length },

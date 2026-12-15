@@ -158,29 +158,42 @@ export default function ArtistsExplorer({
   }
   const active = Boolean(q.trim() || genre || letter || sort !== 'featured')
 
-  const t = es
-    ? {
-        allGenres: 'Todos los géneros',
-        sort: 'Ordenar',
-        featured: 'Destacados primero',
-        az: 'Nombre A–Z',
-        latest: 'Lanzamiento más reciente',
-        releases: 'Más lanzamientos',
-        letters: 'Filtrar por letra',
-        all: 'Todos',
-        clearFilters: 'Borrar filtros',
-      }
-    : {
-        allGenres: 'All genres',
-        sort: 'Sort',
-        featured: 'Featured first',
-        az: 'Name A–Z',
-        latest: 'Latest release',
-        releases: 'Most releases',
-        letters: 'Filter by letter',
-        all: 'All',
-        clearFilters: 'Clear filters',
-      }
+  const t =
+    lang === 'de'
+      ? {
+          allGenres: 'Alle Genres',
+          sort: 'Sortieren',
+          featured: 'Empfohlene zuerst',
+          az: 'Name A–Z',
+          latest: 'Neuester Release',
+          releases: 'Meiste Releases',
+          letters: 'Nach Buchstabe filtern',
+          all: 'Alle',
+          clearFilters: 'Filter zurücksetzen',
+        }
+      : es
+        ? {
+            allGenres: 'Todos los géneros',
+            sort: 'Ordenar',
+            featured: 'Destacados primero',
+            az: 'Nombre A–Z',
+            latest: 'Lanzamiento más reciente',
+            releases: 'Más lanzamientos',
+            letters: 'Filtrar por letra',
+            all: 'Todos',
+            clearFilters: 'Borrar filtros',
+          }
+        : {
+            allGenres: 'All genres',
+            sort: 'Sort',
+            featured: 'Featured first',
+            az: 'Name A–Z',
+            latest: 'Latest release',
+            releases: 'Most releases',
+            letters: 'Filter by letter',
+            all: 'All',
+            clearFilters: 'Clear filters',
+          }
 
   return (
     <>

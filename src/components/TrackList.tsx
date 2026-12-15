@@ -196,7 +196,7 @@ export default function TrackList({
                   {t.artistLinks.length > 0
                     ? t.artistLinks.map((a, i) => (
                         <span key={`${a.slug}-${i}`}>
-                          {i > 0 ? (i === t.artistLinks.length - 1 ? (lang === 'es' ? ' y ' : ' & ') : ', ') : null}
+                          {i > 0 ? (i === t.artistLinks.length - 1 ? (lang === 'es' ? ' y ' : lang === 'de' ? ' und ' : ' & ') : ', ') : null}
                           <Link href={`/${lang}/artists/${a.slug}`}>{a.name}</Link>
                         </span>
                       ))
@@ -237,6 +237,7 @@ export default function TrackList({
                   }}
                   kicker={t.releaseTitle || videoKicker || 'Dirty Kitchen Rave'}
                   sharePath={`${sharePath}?play=beatport:${t.id}`}
+                  lang={lang}
                   labels={labels.video}
                 />
                 <button className="iconbtn" onClick={() => share(t.id)} title={labels.share}>

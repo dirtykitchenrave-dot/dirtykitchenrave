@@ -22,6 +22,7 @@ import {
 import { kitchenPassOpen } from '@/lib/funnel'
 import { artworkAt, slugify } from '@/lib/format'
 import { GENRE_MARQUEE, LINKS, SITE } from '@/lib/site'
+import { TAGLINE } from '@/lib/tagline'
 import { chipGenre, toCard, toPlayerTrack } from '@/lib/view'
 import '@/app/free-fixes-b.css'
 
@@ -38,6 +39,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   // DKR0391; anything still missing is missing from the data, not the page.
   const upcoming = upcomingReleases(c)
   const es = lang === 'es'
+  const de = lang === 'de'
   const passOpen = kitchenPassOpen()
   const card = (r: (typeof upcoming)[number]) => ({
     ...toCard(c, r, lang),
@@ -60,13 +62,17 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Organization',
+        '@type': 'RecordLabel',
         '@id': `${SITE.url}/#label`,
         name: SITE.name,
         alternateName: SITE.short,
         url: `${SITE.url}/${lang}`,
         logo: `${SITE.url}/logo.png`,
         description: d.meta.description,
+        slogan: TAGLINE,
+        foundingDate: '2023',
+        founder: { '@type': 'Person', name: 'Jason', alternateName: 'Afghan Headspin' },
+        genre: ['Breaks', 'Breakbeat', 'UK Garage', 'Bassline', 'Jungle', 'Drum and Bass', 'Electro', '140', 'Deep Dubstep'],
         email: SITE.contactEmail || undefined,
         address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' },
         sameAs: [
@@ -77,7 +83,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           LINKS.youtube,
           LINKS.facebook,
           LINKS.soundcloud,
-          LINKS.spotify,
           LINKS.twitch,
         ].filter(Boolean),
       },
@@ -97,10 +102,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HeroDrop lang={lang} d={d} release={latest} artists={latest ? artistsByIds(c, latest.artistIds) : []} preview={latestPreview} meta={latestMeta || undefined} />
       <section className="pad dkrb-home-strip">
-        <p className="lead">{d.pass.releasesInCatalogue(c.releases.length)}</p>
+        <div>
+          <p className="lead">{d.meta.description}</p>
+          <p>{d.pass.releasesInCatalogue(c.releases.length)}</p>
+        </div>
         <p className="dkrb-head-links">
           <Link className="btn ghost" href={`/${lang}/search`}>
-            {es ? 'Buscar en todo el catálogo' : 'Search the whole catalogue'}
+            {de ? 'Den ganzen Katalog durchsuchen' : es ? 'Buscar en todo el catálogo' : 'Search the whole catalogue'}
           </Link>
           <Link
             className="btn ghost"
@@ -123,7 +131,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div className="pad-top section-head">
             <h2 className="big">{d.home.upcomingTitle}</h2>
             <Link href={`/${lang}/releases#coming-soon`}>
-              {es ? `Todos los próximos (${upcoming.length})` : `All coming soon (${upcoming.length})`}
+              {de ? `Alle kommenden Releases (${upcoming.length})` : es ? `Todos los próximos (${upcoming.length})` : `All coming soon (${upcoming.length})`}
             </Link>
           </div>
           <div className="drops">

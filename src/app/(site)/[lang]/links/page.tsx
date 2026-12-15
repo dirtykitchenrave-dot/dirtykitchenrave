@@ -46,7 +46,7 @@ export default async function LinksPage({ params }: Props) {
     { label: 'YouTube', platform: 'youtube', sub: 'Dirty Kitchen Rave', href: LINKS.youtube },
     { label: 'Facebook', platform: 'facebook', sub: 'dirtykitchenrave', href: LINKS.facebook },
     { label: 'WhatsApp', platform: 'whatsapp', sub: '+44 7590 630773', href: LINKS.whatsapp },
-    { label: lang === 'es' ? 'Correo' : 'Email', platform: 'email', sub: SITE.contactEmail, href: SITE.contactEmail ? `mailto:${SITE.contactEmail}` : '' },
+    { label: lang === 'de' ? 'E-Mail' : lang === 'es' ? 'Correo' : 'Email', platform: 'email', sub: SITE.contactEmail, href: SITE.contactEmail ? `mailto:${SITE.contactEmail}` : '' },
   ].filter((l) => l.href)
 
   return (
@@ -69,7 +69,7 @@ export default async function LinksPage({ params }: Props) {
               {latest.title}
               <br />
               <small>
-                {d.links.latest}: {joinNames(artistNames(c, latest), lang)}
+                {d.links.latest}: {joinNames(artistNames(c, latest, lang), lang)}
               </small>
             </span>
             <span aria-hidden="true">→</span>
@@ -106,7 +106,7 @@ export default async function LinksPage({ params }: Props) {
           data-dkr-placement="links_hub_search"
           data-dkr-language={lang}
         >
-          <span>{lang === 'es' ? 'Buscar' : 'Search'}</span>
+          <span>{lang === 'de' ? 'Suche' : lang === 'es' ? 'Buscar' : 'Search'}</span>
           <span aria-hidden="true">→</span>
         </Link>
         <Link
