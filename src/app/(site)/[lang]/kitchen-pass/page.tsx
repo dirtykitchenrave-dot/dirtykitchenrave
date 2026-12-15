@@ -50,7 +50,7 @@ const COPY: Record<
     lead: 'Every new Dirty Kitchen Rave release, direct from the label on Bandcamp, for £10 a month.',
     status: {
       december:
-        'Open to new subscribers until 24 December 2026. It then closes to new subscribers and reopens on 5 February 2027.',
+        'Soft launch: open to new subscribers from 8 to 24 December 2026. It then closes to new subscribers and reopens on 5 February 2027.',
       closed: 'Closed to new subscribers right now. It reopens on 5 February 2027.',
       reopened: 'Open to new subscribers. The Kitchen Pass reopened on 5 February 2027.',
     },
@@ -60,7 +60,7 @@ const COPY: Record<
     includedTitle: 'What is included',
     included: [
       'All new Dirty Kitchen Rave releases.',
-      'Universal Breaks Vol. 1 — the sole back-catalogue release included.',
+      'The complete Universal Breaks Vol. 1 — the sole back-catalogue release included.',
     ],
     excludedTitle: 'What is not included',
     excluded: [
@@ -78,7 +78,7 @@ const COPY: Record<
     lead: 'Todos los lanzamientos nuevos de Dirty Kitchen Rave, directos del sello en Bandcamp, por 10 £ al mes.',
     status: {
       december:
-        'Abierto a nuevas suscripciones hasta el 24 de diciembre de 2026. Después se cierra a nuevas suscripciones y reabre el 5 de febrero de 2027.',
+        'Lanzamiento suave: abierto a nuevas suscripciones del 8 al 24 de diciembre de 2026. Después se cierra a nuevas suscripciones y reabre el 5 de febrero de 2027.',
       closed: 'Cerrado a nuevas suscripciones ahora mismo. Reabre el 5 de febrero de 2027.',
       reopened: 'Abierto a nuevas suscripciones. The Kitchen Pass reabrió el 5 de febrero de 2027.',
     },
@@ -88,7 +88,7 @@ const COPY: Record<
     includedTitle: 'Qué incluye',
     included: [
       'Todos los lanzamientos nuevos de Dirty Kitchen Rave.',
-      'Universal Breaks Vol. 1, el único disco del catálogo anterior incluido.',
+      'Universal Breaks Vol. 1 completo, el único disco del catálogo anterior incluido.',
     ],
     excludedTitle: 'Qué no incluye',
     excluded: [
@@ -106,7 +106,7 @@ const COPY: Record<
     lead: 'Jedes neue Release von Dirty Kitchen Rave, direkt vom Label auf Bandcamp, für £10 im Monat.',
     status: {
       december:
-        'Für neue Abonnentinnen und Abonnenten bis zum 24. Dezember 2026 geöffnet. Danach schließt er für neue Abos und öffnet am 5. Februar 2027 wieder.',
+        'Soft Launch: für neue Abonnentinnen und Abonnenten vom 8. bis zum 24. Dezember 2026 geöffnet. Danach schließt er für neue Abos und öffnet am 5. Februar 2027 wieder.',
       closed: 'Gerade für neue Abos geschlossen. Er öffnet am 5. Februar 2027 wieder.',
       reopened: 'Für neue Abos geöffnet. The Kitchen Pass hat am 5. Februar 2027 wieder geöffnet.',
     },
@@ -116,7 +116,7 @@ const COPY: Record<
     includedTitle: 'Was enthalten ist',
     included: [
       'Alle neuen Releases von Dirty Kitchen Rave.',
-      'Universal Breaks Vol. 1, die einzige enthaltene Veröffentlichung aus dem Backkatalog.',
+      'Universal Breaks Vol. 1 komplett, die einzige enthaltene Veröffentlichung aus dem Backkatalog.',
     ],
     excludedTitle: 'Was nicht enthalten ist',
     excluded: [
