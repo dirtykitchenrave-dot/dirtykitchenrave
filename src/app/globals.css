@@ -809,6 +809,9 @@ button {
 }
 .flick-teaser-covers img {
   width: 24%;
+  /* height:auto or the 250px height attribute wins over aspect-ratio
+     and the covers render tall and cropped. */
+  height: auto;
   aspect-ratio: 1;
   object-fit: cover;
   margin-left: -4%;
@@ -1103,6 +1106,9 @@ h2.big {
 .shop {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  /* Cards keep their own height: the taller digital card was stretching
+     its neighbours into large blank panels. */
+  align-items: start;
   border-top: var(--borde);
 }
 .item {
@@ -1634,7 +1640,9 @@ h2.big {
 
 /* ------------------------------------------------------------------ FOOTER */
 .foot {
-  padding: 2rem var(--pad) calc(2rem + env(safe-area-inset-bottom, 0px));
+  /* Bottom clearance clears the fixed back-to-top button (2.75rem + 0.6rem
+     offset), which was covering the footer credit at full scroll. */
+  padding: 2rem var(--pad) calc(4rem + env(safe-area-inset-bottom, 0px));
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 1.5rem;
