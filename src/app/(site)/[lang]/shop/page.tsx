@@ -22,8 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     lang,
     '/shop',
     d.shop.title,
-    lang === 'es'
-      ? 'Tienda oficial de Dirty Kitchen Rave: ropa, vinilo y lanzamientos digitales, con The Kitchen Pass en Bandcamp.'
+    lang === 'de'
+      ? 'Der offizielle Shop von Dirty Kitchen Rave: Kleidung, Vinyl und digitale Releases, mit The Kitchen Pass auf Bandcamp.'
+      : lang === 'es'
+        ? 'Tienda oficial de Dirty Kitchen Rave: ropa, vinilo y lanzamientos digitales, con The Kitchen Pass en Bandcamp.'
       : 'Official Dirty Kitchen Rave shop: clothing, vinyl and digital releases, with The Kitchen Pass on Bandcamp.',
   )
 }
@@ -47,7 +49,18 @@ export default async function ShopPage({ params }: Props) {
       return src ? [{ src, title: r.title, catalog: r.catalog }] : []
     })
     .slice(0, 4)
-  const c = es
+  const c = lang === 'de'
+    ? {
+        intro: 'Offizielle DKR-Kleidung, Vinyl und digitale Releases.',
+        counts: [
+          `${released.length} erschienene Veröffentlichungen`,
+          ...(upcoming ? [`${upcoming} demnächst`] : []),
+          `${onBandcamp.length} direkt auf Bandcamp`,
+        ],
+        amazonUs: 'Amazon USA',
+        amazonUk: 'Amazon Großbritannien',
+      }
+    : es
     ? {
         intro: 'Ropa oficial de DKR, vinilo y lanzamientos digitales.',
         counts: [

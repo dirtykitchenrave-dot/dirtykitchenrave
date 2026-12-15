@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import type { Lang } from '@/i18n/config'
+import { alternateOgLocales, ogLocales, type Lang } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries'
 import type { ReleaseCardData } from '@/components/ReleaseCard'
 import type { TrackListLabels, TrackRow } from '@/components/TrackList'
@@ -96,7 +96,7 @@ export function toCard(c: Catalog, r: Release, lang: Lang): ReleaseCardData {
     title: r.title,
     catalog: r.catalog,
     artwork: r.artwork,
-    artists: joinNames(artistNames(c, r), lang),
+    artists: joinNames(artistNames(c, r, lang), lang),
     artistLinks: cardPeople(c, r).map((a) => ({ name: a.name, slug: a.slug })),
     genre: chipGenre(r.genres[0] || ''),
     genreHref: r.genres[0] ? `/${lang}/genres/${slugify(r.genres[0])}` : undefined,
@@ -107,7 +107,7 @@ export function toCard(c: Catalog, r: Release, lang: Lang): ReleaseCardData {
     preview: first ? toPlayerTrack(c, first, r, lang) : null,
     buy: (() => {
       const b = primaryBuy(r)
-      return b ? { href: b.href, label: `${lang === 'es' ? 'Comprar en' : 'Buy on'} ${b.platform}` } : null
+      return b ? { href: b.href, label: `${lang === 'es' ? 'Comprar en' : lang === 'de' ? 'Kaufen bei' : 'Buy on'} ${b.platform}` } : null
     })(),
   }
 }
@@ -214,8 +214,8 @@ export function pageMeta(
     openGraph: {
       type: og.type ?? 'website',
       siteName: SITE.name,
-      locale: lang === 'es' ? 'es_ES' : 'en_GB',
-      alternateLocale: lang === 'es' ? 'en_GB' : 'es_ES',
+      locale: ogLocales[lang],
+      alternateLocale: alternateOgLocales(lang),
       url: `/${lang}${path}`,
       title: { absolute: fullTitle },
       description: text,
@@ -225,7 +225,7 @@ export function pageMeta(
   }
 }
 
-/** BreadcrumbList for a page that exists in both languages. `path` is "" or starts with "/". */
+/** BreadcrumbList for a page that exists in all three languages. `path` is "" or starts with "/". */
 export function breadcrumbJsonLd(lang: Lang, items: { name: string; path: string }[]) {
   return {
     '@type': 'BreadcrumbList',
@@ -238,13 +238,14 @@ export function breadcrumbJsonLd(lang: Lang, items: { name: string; path: string
   }
 }
 
-/** hreflang + canonical for a path that exists in both languages (path starts with "/" or is ""). */
+/** hreflang + canonical for a path that exists in all three languages (path starts with "/" or is ""). */
 export function alternates(lang: Lang, path: string) {
   return {
     canonical: `/${lang}${path}`,
     languages: {
       en: `/en${path}`,
       es: `/es${path}`,
+      de: `/de${path}`,
       'x-default': `/en${path}`,
     },
   }

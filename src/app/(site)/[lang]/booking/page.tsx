@@ -23,7 +23,14 @@ export default async function BookingPage({ params }: Props) {
   const d = getDictionary(lang)
   const today = calendarToday()
   const es = lang === 'es'
-  const c = es
+  const c = lang === 'de'
+    ? {
+        emailLead:
+          'Du willst lieber kein Formular ausfüllen? Schreib dem Label die wichtigsten Infos: die Veranstaltung, das Datum, die Stadt und was du buchen möchtest.',
+        emailCta: 'Dem Label schreiben',
+        subject: 'Booking: DIRTY KITCHEN RAVE Labelnacht',
+      }
+    : es
     ? {
         emailLead:
           '¿Prefieres no rellenar el formulario? Escribe al sello con lo básico: la fiesta, la fecha, la ciudad y qué quieres reservar.',

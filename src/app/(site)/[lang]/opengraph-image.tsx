@@ -7,7 +7,12 @@ export const contentType = 'image/png'
 
 export default async function OpengraphImage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
-  const tagline = lang === 'es' ? 'Sello de bass multigénero · Londres' : 'Underground bass music without borders'
+  const tagline =
+    lang === 'de'
+      ? 'Underground-Bassmusik ohne Grenzen'
+      : lang === 'es'
+        ? 'Sello de bass multigénero · Londres'
+        : 'Underground bass music without borders'
   return new ImageResponse(
     (
       <div

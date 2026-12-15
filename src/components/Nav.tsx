@@ -78,8 +78,8 @@ export default function Nav({ lang, t }: { lang: Lang; t: NavLabels }) {
 
   useEffect(() => setOpen(false), [pathname])
 
-  // Next scrolls to the top on a route change. EN/ES is the same page in the
-  // other language, so put the viewport back where it was.
+  // Next scrolls to the top on a route change. A language switch is the same
+  // page in another language, so put the viewport back where it was.
   useLayoutEffect(() => {
     const prev = prevPath.current
     const y = takeStashedScroll()
@@ -119,7 +119,7 @@ export default function Nav({ lang, t }: { lang: Lang; t: NavLabels }) {
     { key: 'booking', href: `/${lang}/booking`, label: t.booking },
     { key: 'about', href: `/${lang}/about`, label: t.about },
   ]
-  const searchLabel = lang === 'es' ? 'Buscar' : 'Search'
+  const searchLabel = lang === 'es' ? 'Buscar' : lang === 'de' ? 'Suche' : 'Search'
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/')
   const itemEvent = (key: string, placement: string) =>
     key === 'kitchen-pass'
@@ -137,7 +137,7 @@ export default function Nav({ lang, t }: { lang: Lang; t: NavLabels }) {
   return (
     <>
       <header className="nav">
-        <nav className="nav-links" aria-label="Main">
+        <nav className="nav-links" aria-label={lang === 'de' ? 'Hauptnavigation' : 'Main'}>
           {items.map((i) => (
             <Link
               key={i.key}
@@ -172,17 +172,6 @@ export default function Nav({ lang, t }: { lang: Lang; t: NavLabels }) {
                 {l.toUpperCase()}
               </Link>
             ))}
-            {/* One German page, not a third full locale: always /de, never
-                a translated copy of the current EN/ES route, and no
-                NEXT_LOCALE cookie the proxy would have to guess at. */}
-            <Link
-              href="/de"
-              hrefLang="de"
-              aria-label={lang === 'es' ? 'Página en alemán' : 'German page'}
-              title={lang === 'es' ? 'Página en alemán' : 'German page'}
-            >
-              DE
-            </Link>
           </div>
           {/* Search rides with the pills, not the nine-item link row, which
               has no room for a tenth label. Below the collapse point the
@@ -246,11 +235,11 @@ export default function Nav({ lang, t }: { lang: Lang; t: NavLabels }) {
           </svg>
         </button>
       ) : null}
-      <nav id="mobile-menu" className="sheet" data-open={open} aria-label="Mobile">
+      <nav id="mobile-menu" className="sheet" data-open={open} aria-label={lang === 'de' ? 'Mobiles Menü' : 'Mobile'}>
         {/* Close on tap as well as on route change: tapping the page you
             are already on changes no pathname, so the sheet stayed open. */}
         <Link href={`/${lang}`} onClick={() => setOpen(false)}>
-          {lang === 'es' ? 'Inicio' : 'Home'}
+          {lang === 'es' ? 'Inicio' : lang === 'de' ? 'Start' : 'Home'}
         </Link>
         <Link
           href={`/${lang}/search`}

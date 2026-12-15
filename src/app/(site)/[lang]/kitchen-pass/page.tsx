@@ -100,6 +100,34 @@ const COPY: Record<
       'Los lanzamientos nuevos pasan primero por dos semanas de exclusiva en Beatport. Cuando corresponde, la ruta de Bandcamp y The Kitchen Pass llega a partir del día 15, al terminar esa exclusiva. Es decir: el Pass incluye todos los lanzamientos nuevos, pero no promete que Bandcamp lo tenga el primer día de Beatport.',
     browse: 'Ver los lanzamientos',
   },
+  de: {
+    description:
+      'The Kitchen Pass ist das Bandcamp-Abo von Dirty Kitchen Rave für £10 im Monat: jedes neue Release, nur monatlich, mit Universal Breaks Vol. 1 als einziger Veröffentlichung aus dem Backkatalog.',
+    lead: 'Jedes neue Release von Dirty Kitchen Rave, direkt vom Label auf Bandcamp, für £10 im Monat.',
+    status: {
+      december:
+        'Für neue Abonnentinnen und Abonnenten bis zum 24. Dezember 2026 geöffnet. Danach schließt er für neue Abos und öffnet am 5. Februar 2027 wieder.',
+      closed: 'Gerade für neue Abos geschlossen. Er öffnet am 5. Februar 2027 wieder.',
+      reopened: 'Für neue Abos geöffnet. The Kitchen Pass hat am 5. Februar 2027 wieder geöffnet.',
+    },
+    priceTitle: 'Der Preis',
+    price: '£10 im Monat',
+    priceText: 'Nur monatlich, über Bandcamp. Ein Abo, ein Monatspreis.',
+    includedTitle: 'Was enthalten ist',
+    included: [
+      'Alle neuen Releases von Dirty Kitchen Rave.',
+      'Universal Breaks Vol. 1, die einzige enthaltene Veröffentlichung aus dem Backkatalog.',
+    ],
+    excludedTitle: 'Was nicht enthalten ist',
+    excluded: [
+      'Der Rest des Backkatalogs. Ältere Releases werden einzeln verkauft, Release für Release.',
+      'Die Bereitstellung auf Bandcamp am ersten Tag, solange ein Release in der Beatport-Exklusivphase ist (siehe Zeitablauf unten).',
+    ],
+    timingTitle: 'Wann jedes Release ankommt',
+    timing:
+      'Neue Releases laufen zuerst zwei Wochen exklusiv auf Beatport. Wo es zutrifft, folgt der Weg über Bandcamp und The Kitchen Pass ab Tag 15, wenn diese Exklusivphase endet. Der Pass bedeutet also jedes neue Release, aber kein Versprechen, dass Bandcamp es schon am ersten Beatport-Tag hat.',
+    browse: 'Die Releases ansehen',
+  },
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

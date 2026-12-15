@@ -33,7 +33,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const genre = rels.find((r) => r.genres[0])?.genres[0]
   const description =
     a.bio?.[lang] ||
-    (lang === 'es'
+    (lang === 'de' ? a.bio?.en : undefined) ||
+    (lang === 'de'
+      ? `${a.name} auf Dirty Kitchen Rave${n ? `: ${n} ${n === 1 ? 'Veröffentlichung' : 'Veröffentlichungen'}` : ''}${genre ? `, ${genre}` : ''}. Previews und Tracklists vom Londoner Bass-Label.`
+      : lang === 'es'
       ? `${a.name} en Dirty Kitchen Rave${n ? `: ${n} ${n === 1 ? 'lanzamiento' : 'lanzamientos'}` : ''}${genre ? `, ${genre}` : ''}. Previews y tracklists del sello de bass de Londres.`
       : `${a.name} on Dirty Kitchen Rave${n ? `: ${n} ${n === 1 ? 'release' : 'releases'}` : ''}${genre ? `, ${genre}` : ''}. Previews and tracklists from the London bass label.`)
   const image = artworkAt(a.image, 1000)
@@ -68,6 +71,9 @@ export default async function ArtistPage({ params }: Props) {
   ].filter((l) => l.href)
 
   const es = lang === 'es'
+  const de = lang === 'de'
+  // Bios have no German text yet, so German pages fall back to the English bio.
+  const bio = a.bio?.[lang] || (de ? a.bio?.en : undefined)
   const card = (x: (typeof releases)[number]) => ({
     ...toCard(c, x, lang),
     genres: x.genres.map((g) => ({ name: chipGenre(g), slug: slugify(g), href: `/${lang}/genres/${slugify(g)}` })),
@@ -96,7 +102,7 @@ export default async function ArtistPage({ params }: Props) {
         name: a.name,
         url: `${SITE.url}/${lang}/artists/${a.slug}`,
         image: artworkAt(a.image, 1000) || undefined,
-        description: a.bio?.[lang] || undefined,
+        description: bio || undefined,
         sameAs: links.map((l) => l.href).filter(Boolean),
       },
       breadcrumbJsonLd(lang, [
@@ -119,14 +125,14 @@ export default async function ArtistPage({ params }: Props) {
           <h1>{a.name}</h1>
           {/* A real bio or the Optimal Breaks route only: no placeholder
               biography as the lead of the page. */}
-          {(a.bio?.[lang] || bioHref) && (
-            <p className="lead">{a.bio?.[lang] || d.artists.bioElsewhere}</p>
+          {(bio || bioHref) && (
+            <p className="lead">{bio || d.artists.bioElsewhere}</p>
           )}
           {latest && (
             <aside className="dkrb-pass-decision">
               <p>
                 <strong>
-                  {isUpcoming(latest) ? (es ? 'Próximamente' : 'Coming soon') : es ? 'Último lanzamiento' : 'Latest release'}:
+                  {isUpcoming(latest) ? (de ? 'Demnächst' : es ? 'Próximamente' : 'Coming soon') : de ? 'Neuestes Release' : es ? 'Último lanzamiento' : 'Latest release'}:
                 </strong>{' '}
                 <Link href={`/${lang}/releases/${latest.slug}`}>{latest.title}</Link>
                 {latest.catalog ? ` · ${latest.catalog}` : ''} · {formatDate(latest.releaseDate, lang)}

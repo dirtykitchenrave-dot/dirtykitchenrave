@@ -3,9 +3,9 @@ import { defaultLocale, isLang, type Lang } from '@/i18n/config'
 
 /**
  * Next.js 16 "proxy" (formerly middleware).
- * - Every public page lives under /en or /es. Anything else is redirected to the visitor's language
+ * - Every public page lives under /en, /es or /de. Anything else is redirected to the visitor's language
  *   (NEXT_LOCALE cookie first, then Accept-Language, then English).
- * - /administrator stays unprefixed. /en/administrator and /es/administrator redirect there.
+ * - /administrator stays unprefixed. /en/administrator, /es/administrator and /de/administrator redirect there.
  * - Short links for socials: /dkr0237 -> /{lang}/r/dkr0237 -> release page.
  */
 function pickLang(req: NextRequest): Lang {
@@ -13,8 +13,8 @@ function pickLang(req: NextRequest): Lang {
   if (cookie && isLang(cookie)) return cookie
   const accept = (req.headers.get('accept-language') || '').toLowerCase()
   const first = accept.split(',')[0]?.trim() || ''
-  if (first.startsWith('es')) return 'es'
-  return defaultLocale
+  const preferred = first.match(/^(es|de)(?:-|;|$)/)?.[1]
+  return preferred && isLang(preferred) ? preferred : defaultLocale
 }
 
 function isAdminPath(pathname: string) {
@@ -23,15 +23,13 @@ function isAdminPath(pathname: string) {
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl
-  const langAdmin = pathname.match(/^\/(en|es)\/administrator(\/.*)?$/)
+  const langAdmin = pathname.match(/^\/(en|es|de)\/administrator(\/.*)?$/)
   if (langAdmin) {
     const url = req.nextUrl.clone()
     url.pathname = `/administrator${langAdmin[2] || ''}`
     return NextResponse.redirect(url)
   }
   if (isAdminPath(pathname)) return NextResponse.next()
-  // One German test page, not a third locale: /de only, nothing under it.
-  if (pathname === '/de' || pathname === '/de/') return NextResponse.next()
 
   const firstSegment = pathname.split('/')[1] || ''
   if (isLang(firstSegment)) return NextResponse.next()

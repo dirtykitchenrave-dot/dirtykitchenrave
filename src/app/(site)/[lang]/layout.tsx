@@ -11,7 +11,7 @@ import CookieBanner from '@/components/CookieBanner'
 import Footer from '@/components/Footer'
 import Nav from '@/components/Nav'
 import { PlayerProvider } from '@/components/Player'
-import { isLang, locales } from '@/i18n/config'
+import { alternateOgLocales, isLang, locales, ogLocales } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { SITE } from '@/lib/site'
 import { alternates } from '@/lib/view'
@@ -56,8 +56,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     openGraph: {
       type: 'website',
       siteName: SITE.name,
-      locale: lang === 'es' ? 'es_ES' : 'en_GB',
-      alternateLocale: lang === 'es' ? 'en_GB' : 'es_ES',
+      locale: ogLocales[lang],
+      alternateLocale: alternateOgLocales(lang),
       url: `/${lang}`,
       title: { absolute: d.meta.title },
       description: d.meta.description,

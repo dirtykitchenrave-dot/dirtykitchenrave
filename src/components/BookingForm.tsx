@@ -30,23 +30,33 @@ export default function BookingForm({
   const [state, action, pending] = useActionState(submitBooking, idle)
   const [detailOpen, setDetailOpen] = useState(false)
   const es = lang === 'es'
-  const c = es
-    ? {
-        step1: 'Paso 1: lo básico',
-        step1Note: 'Quién eres, la fiesta y cuándo y dónde es.',
-        step2: 'Paso 2: datos del evento',
-        step2Note:
-          'El formulario necesita estos datos para poder enviarse. Si prefieres no rellenarlos ahora, escribe al sello por email con lo básico.',
-        city: 'Ciudad',
-      }
-    : {
-        step1: 'Step 1: the basics',
-        step1Note: 'Who you are, the event, and when and where it is.',
-        step2: 'Step 2: event details',
-        step2Note:
-          'The form needs these details before it can be sent. If you would rather not fill them in now, email the label with the basics instead.',
-        city: t.city,
-      }
+  const c =
+    lang === 'de'
+      ? {
+          step1: 'Schritt 1: das Wichtigste',
+          step1Note: 'Wer du bist, das Event und wann und wo es stattfindet.',
+          step2: 'Schritt 2: Details zum Event',
+          step2Note:
+            'Das Formular braucht diese Angaben, bevor es abgeschickt werden kann. Wenn du sie jetzt lieber nicht ausfüllen möchtest, schreib dem Label stattdessen eine E-Mail mit den wichtigsten Infos.',
+          city: t.city,
+        }
+      : es
+        ? {
+            step1: 'Paso 1: lo básico',
+            step1Note: 'Quién eres, la fiesta y cuándo y dónde es.',
+            step2: 'Paso 2: datos del evento',
+            step2Note:
+              'El formulario necesita estos datos para poder enviarse. Si prefieres no rellenarlos ahora, escribe al sello por email con lo básico.',
+            city: 'Ciudad',
+          }
+        : {
+            step1: 'Step 1: the basics',
+            step1Note: 'Who you are, the event, and when and where it is.',
+            step2: 'Step 2: event details',
+            step2Note:
+              'The form needs these details before it can be sent. If you would rather not fill them in now, email the label with the basics instead.',
+            city: t.city,
+          }
 
   useEffect(() => {
     if (state.status === 'error') setDetailOpen(true)
@@ -72,7 +82,7 @@ export default function BookingForm({
       <input type="hidden" name="lang" value={lang} />
       <p className="hp" aria-hidden="true">
         <label>
-          {es ? 'Empresa' : 'Company'}
+          {es ? 'Empresa' : lang === 'de' ? 'Firma' : 'Company'}
           <input type="text" name="company_website" tabIndex={-1} autoComplete="off" />
         </label>
       </p>

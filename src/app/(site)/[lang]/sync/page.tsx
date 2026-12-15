@@ -15,7 +15,30 @@ type Props = { params: Promise<{ lang: string }> }
  * are confirmed per track before any licence is agreed.
  */
 function copy(lang: Lang) {
-  return lang === 'es'
+  return lang === 'de'
+    ? {
+        title: 'Sync und Lizenzen',
+        metaDescription:
+          'Sync- und Lizenzanfragen für Tracks von Dirty Kitchen Rave. Rechte und Freigaben werden vor jeder Lizenz für jeden Track einzeln bestätigt.',
+        lead: 'Du möchtest einen Track von Dirty Kitchen Rave lizenzieren? Anfragen sind willkommen.',
+        body: [
+          'Schreib dem Label, welcher Track dich interessiert und wofür du ihn nutzen möchtest. Wir sagen dir, ob genau dieser Track lizenziert werden kann und zu welchen Bedingungen.',
+          'Rechte und Freigaben werden vor jeder Lizenz für jeden Track einzeln bestätigt. Nicht der ganze Katalog ist one-stop. Bitte geh bei keinem Track von einer Freigabe aus, bis das Label sie schriftlich bestätigt hat.',
+        ],
+        boxTitle: 'Was du schicken solltest',
+        boxLead: 'Je klarer die erste E-Mail, desto schneller kann das Label antworten:',
+        items: [
+          'Den Track und, falls du sie hast, die Katalognummer des Releases',
+          'Das Projekt und wie du den Track nutzen möchtest',
+          'Das Gebiet und die Lizenzdauer, die du brauchst',
+          'Bis wann du ihn brauchst',
+        ],
+        emailCta: 'Dem Label schreiben',
+        subject: 'Sync- / Lizenzanfrage: Dirty Kitchen Rave',
+        browse: 'Die Releases ansehen',
+        released: (n: number) => `${n} erschienene Veröffentlichungen im Katalog`,
+      }
+    : lang === 'es'
     ? {
         title: 'Sync y licencias',
         metaDescription:

@@ -1,4 +1,4 @@
-import type { Lang } from '@/i18n/config'
+import { dateLocales, type Lang } from '@/i18n/config'
 
 /** Public Podbean feed (the same one Apple Podcasts uses). Audio files stay on their CDN. */
 const FEED_URL = 'https://feed.podbean.com/dirtykitchenrave/feed.xml'
@@ -124,7 +124,7 @@ export function formatPodcastClock(sec: number): string {
 export function formatPodcastDate(iso: string, lang: Lang): string {
   const d = new Date(iso)
   if (!iso || Number.isNaN(d.getTime())) return ''
-  return new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-GB', {
+  return new Intl.DateTimeFormat(dateLocales[lang], {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

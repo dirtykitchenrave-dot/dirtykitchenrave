@@ -28,6 +28,7 @@ export default async function ReleasesPage({ params }: Props) {
   const d = getDictionary(lang)
   const c = await getCatalog()
   const es = lang === 'es'
+  const de = lang === 'de'
 
   // Track facts for the BPM/key filters, and every genre for the card, are
   // computed here so src/lib/view.ts keeps its existing shape.
@@ -65,11 +66,11 @@ export default async function ReleasesPage({ params }: Props) {
             {d.home.flickView}
           </Link>
           <Link className="btn ghost" href={`/${lang}/search`}>
-            {es ? 'Buscar en todo el catálogo' : 'Search the whole catalogue'}
+            {de ? 'Den ganzen Katalog durchsuchen' : es ? 'Buscar en todo el catálogo' : 'Search the whole catalogue'}
           </Link>
           {upcoming.length > 0 && (
             <a className="btn ghost" href="#coming-soon">
-              {es ? `Próximos lanzamientos (${upcoming.length})` : `Coming soon (${upcoming.length})`}
+              {de ? `Demnächst (${upcoming.length})` : es ? `Próximos lanzamientos (${upcoming.length})` : `Coming soon (${upcoming.length})`}
             </a>
           )}
         </p>
@@ -78,7 +79,7 @@ export default async function ReleasesPage({ params }: Props) {
       {upcoming.length > 0 && (
         <section id="coming-soon" className="dkrb-coming" aria-labelledby="coming-soon-title">
           <h2 id="coming-soon-title" className="dkrb-coming-title">
-            {es ? 'Próximos lanzamientos' : 'Coming soon'}
+            {de ? 'Demnächst' : es ? 'Próximos lanzamientos' : 'Coming soon'}
             <span>{upcoming.length}</span>
           </h2>
           <ul className="dkrb-coming-list">
@@ -131,8 +132,8 @@ export default async function ReleasesPage({ params }: Props) {
             allYears: d.releases.allYears,
             allTypes: d.releases.allTypes,
             types: d.releases.types,
-            one: es ? 'lanzamiento' : 'release',
-            many: es ? 'lanzamientos' : 'releases',
+            one: de ? 'Veröffentlichung' : es ? 'lanzamiento' : 'release',
+            many: de ? 'Veröffentlichungen' : es ? 'lanzamientos' : 'releases',
             empty: d.releases.empty,
             clear: d.releases.clear,
             upcoming: d.releases.upcoming,

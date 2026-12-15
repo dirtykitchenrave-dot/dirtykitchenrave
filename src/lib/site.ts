@@ -1,3 +1,5 @@
+import type { Lang } from '@/i18n/config'
+
 // On Vercel this is the production domain (www.dirtykitchenrave.com). It wins over
 // NEXT_PUBLIC_SITE_URL. Apex dirtykitchenrave.com 308s to www, so canonicals use www.
 const vercelProd = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL
@@ -95,10 +97,14 @@ const OPTIMAL_BREAKS_ARTISTS = new Set([
   'xana',
 ])
 
-/** Optimal Breaks artist page, or null when that artist has no page there. */
-export function optimalBreaksArtistUrl(slug: string, lang: 'en' | 'es'): string | null {
+/**
+ * Optimal Breaks artist page, or null when that artist has no page there.
+ * Only its English and Spanish pages are known here, so German visitors get
+ * the English page rather than a guessed /de URL that may not exist.
+ */
+export function optimalBreaksArtistUrl(slug: string, lang: Lang): string | null {
   if (!OPTIMAL_BREAKS_ARTISTS.has(slug)) return null
-  return `https://www.optimalbreaks.com/${lang}/artists/${slug}`
+  return `https://www.optimalbreaks.com/${lang === 'de' ? 'en' : lang}/artists/${slug}`
 }
 
 export const LINKS = {

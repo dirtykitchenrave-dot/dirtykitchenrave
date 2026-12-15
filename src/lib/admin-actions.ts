@@ -9,6 +9,7 @@ import { readBookingsFile, readCatalogFile, writeBookingsFile, writeCatalogFile 
 function refreshCatalog() {
   revalidatePath('/en', 'layout')
   revalidatePath('/es', 'layout')
+  revalidatePath('/de', 'layout')
   revalidatePath('/feed.xml')
 }
 
@@ -16,9 +17,11 @@ async function gate() {
   if (!(await getAdminUser())) redirect('/administrator/login')
 }
 
-function textOrNull(en: string, es: string) {
-  if (!en && !es) return null
-  return { en, es }
+/** The admin forms edit English and Spanish only; any German text already in
+ * the catalogue is carried through a save instead of being wiped. */
+function textOrNull(en: string, es: string, de?: string) {
+  if (!en && !es && !de) return null
+  return de ? { en, es, de } : { en, es }
 }
 
 function numId(formData: FormData): number | null {
@@ -92,7 +95,7 @@ export async function saveArtist(formData: FormData) {
     const catalog = await readCatalogFile()
     const artist = catalog.artists.find((a) => a.id === id)
     if (!artist) redirect(`${back}?error=save`)
-    artist.bio = textOrNull(bioEn, bioEs)
+    artist.bio = textOrNull(bioEn, bioEs, artist.bio?.de)
     artist.country = country || null
     artist.image = links.image_url
     artist.links = {
@@ -134,7 +137,7 @@ export async function saveRelease(formData: FormData) {
         if (other.id !== id) other.featured = false
       }
     }
-    release.note = textOrNull(noteEn, noteEs)
+    release.note = textOrNull(noteEn, noteEs, release.note?.de)
     release.featured = featured
     release.links = {
       ...release.links,

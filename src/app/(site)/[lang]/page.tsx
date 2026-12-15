@@ -39,6 +39,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   // DKR0391; anything still missing is missing from the data, not the page.
   const upcoming = upcomingReleases(c)
   const es = lang === 'es'
+  const de = lang === 'de'
   const passOpen = kitchenPassOpen()
   const card = (r: (typeof upcoming)[number]) => ({
     ...toCard(c, r, lang),
@@ -107,7 +108,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
         <p className="dkrb-head-links">
           <Link className="btn ghost" href={`/${lang}/search`}>
-            {es ? 'Buscar en todo el catálogo' : 'Search the whole catalogue'}
+            {de ? 'Den ganzen Katalog durchsuchen' : es ? 'Buscar en todo el catálogo' : 'Search the whole catalogue'}
           </Link>
           <Link
             className="btn ghost"
@@ -130,7 +131,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div className="pad-top section-head">
             <h2 className="big">{d.home.upcomingTitle}</h2>
             <Link href={`/${lang}/releases#coming-soon`}>
-              {es ? `Todos los próximos (${upcoming.length})` : `All coming soon (${upcoming.length})`}
+              {de ? `Alle kommenden Releases (${upcoming.length})` : es ? `Todos los próximos (${upcoming.length})` : `All coming soon (${upcoming.length})`}
             </Link>
           </div>
           <div className="drops">

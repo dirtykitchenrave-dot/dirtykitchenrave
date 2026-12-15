@@ -14,14 +14,21 @@ import { LINKS } from '@/lib/site'
  * dictionaries are singletons, so the language is recovered by identity.
  */
 export default function KitchenPass({ d, lang }: { d: Dictionary; lang?: Lang }) {
-  const language: Lang = lang ?? (d === getDictionary('es') ? 'es' : 'en')
+  const language: Lang = lang ?? (d === getDictionary('de') ? 'de' : d === getDictionary('es') ? 'es' : 'en')
   const open = kitchenPassOpen()
   const windowState = open ? 'open' : 'closed'
-  const details = language === 'es' ? 'Cómo funciona The Kitchen Pass' : 'How The Kitchen Pass works'
+  const details =
+    language === 'es'
+      ? 'Cómo funciona The Kitchen Pass'
+      : language === 'de'
+        ? 'So funktioniert The Kitchen Pass'
+        : 'How The Kitchen Pass works'
   const smallPrint =
     language === 'es'
       ? 'Solo mensual. El catálogo anterior no está incluido, salvo Universal Breaks Vol. 1.'
-      : 'Monthly only. The back catalogue is not included, apart from Universal Breaks Vol. 1.'
+      : language === 'de'
+        ? 'Nur als Monatsabo. Ältere Releases sind nicht enthalten, außer Universal Breaks Vol. 1.'
+        : 'Monthly only. The back catalogue is not included, apart from Universal Breaks Vol. 1.'
   return (
     <section className="pad" id="kitchen-pass">
       <h2 className="big">{d.pass.title}</h2>

@@ -44,7 +44,9 @@ export default function PlayCharts({ lang, labels }: { lang: Lang; labels: Label
   const note =
     lang === 'es'
       ? 'Según las escuchas de previews en esta web. Es una forma de descubrir el catálogo, no una lista de ventas.'
-      : 'Based on preview plays on this site. A way into the catalogue, not a sales chart.'
+      : lang === 'de'
+        ? 'Nach den Preview-Plays auf dieser Seite. Ein Weg in den Katalog, keine Verkaufscharts.'
+        : 'Based on preview plays on this site. A way into the catalogue, not a sales chart.'
 
   return (
     <section className="pad">

@@ -68,6 +68,7 @@ export default async function ChannelsPage({ params }: Props) {
   if (!isLang(lang)) notFound()
   const d = getDictionary(lang)
   const es = lang === 'es'
+  const de = lang === 'de'
   const [show, clips, catalog] = await Promise.all([loadPodcast(), loadYouTubeClips(), getCatalog()])
   // Latest by release date from catalogue data, not the featured flag and
   // never the stale catalogue updatedAt. Buy is date-aware and verified only.
@@ -75,12 +76,22 @@ export default async function ChannelsPage({ params }: Props) {
   const latestBuy = latest ? primaryBuy(latest) : null
   const latestArtists = latest
     ? joinNames(
-        artistNames(catalog, latest).map((n) => (es && n === 'Various Artists' ? 'Varios artistas' : n)),
+        artistNames(catalog, latest).map((n) =>
+          n === 'Various Artists' ? (de ? 'Verschiedene Artists' : es ? 'Varios artistas' : n) : n,
+        ),
         lang,
       )
     : ''
   const passOpen = kitchenPassOpen()
-  const t = es
+  const t = de
+    ? {
+        lead: 'Das Label on air: YouTube, der Podcast und SoundCloud.',
+        latest: 'Neuestes Release',
+        releasePage: 'Zur Release-Seite',
+        buyOn: 'Kaufen bei',
+        out: 'Erschienen am',
+      }
+    : es
     ? {
         lead: 'El sello en antena: YouTube, el podcast y SoundCloud.',
         latest: 'Último lanzamiento',

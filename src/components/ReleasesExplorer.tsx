@@ -29,11 +29,11 @@ type SortKey = 'newest' | 'oldest' | 'artist' | 'bpm' | 'bpm-desc'
 const SORTS: SortKey[] = ['newest', 'oldest', 'artist', 'bpm', 'bpm-desc']
 
 const BPM_BUCKETS = [
-  { id: 'up-to-119', min: 0, max: 119, en: 'Up to 119 BPM', es: 'Hasta 119 BPM' },
-  { id: '120-129', min: 120, max: 129, en: '120–129 BPM', es: '120–129 BPM' },
-  { id: '130-139', min: 130, max: 139, en: '130–139 BPM', es: '130–139 BPM' },
-  { id: '140-149', min: 140, max: 149, en: '140–149 BPM', es: '140–149 BPM' },
-  { id: '150-plus', min: 150, max: 999, en: '150+ BPM', es: '150+ BPM' },
+  { id: 'up-to-119', min: 0, max: 119, en: 'Up to 119 BPM', es: 'Hasta 119 BPM', de: 'Bis 119 BPM' },
+  { id: '120-129', min: 120, max: 129, en: '120–129 BPM', es: '120–129 BPM', de: '120–129 BPM' },
+  { id: '130-139', min: 130, max: 139, en: '130–139 BPM', es: '130–139 BPM', de: '130–139 BPM' },
+  { id: '140-149', min: 140, max: 149, en: '140–149 BPM', es: '140–149 BPM', de: '140–149 BPM' },
+  { id: '150-plus', min: 150, max: 999, en: '150+ BPM', es: '150+ BPM', de: '150+ BPM' },
 ]
 
 function fold(s: string) {
@@ -268,37 +268,54 @@ export default function ReleasesExplorer({
     return selected && !top.some((g) => g.slug === genre) ? [...top, selected] : top
   }, [genres, genre, allGenresShown])
 
-  const t = es
-    ? {
-        sort: 'Ordenar',
-        newest: 'Más recientes',
-        oldest: 'Más antiguos',
-        artist: 'Artista A–Z',
-        bpm: 'BPM: de menor a mayor',
-        bpmDesc: 'BPM: de mayor a menor',
-        anyBpm: 'Cualquier BPM',
-        bpmLabel: 'BPM, cualquier tema del lanzamiento',
-        anyKey: 'Cualquier tonalidad',
-        keyLabel: 'Tonalidad, cualquier tema del lanzamiento',
-        bandcamp: 'En Bandcamp ahora',
-        moreGenres: (n: number) => `Más géneros (${n})`,
-        fewerGenres: 'Menos géneros',
-      }
-    : {
-        sort: 'Sort',
-        newest: 'Newest first',
-        oldest: 'Oldest first',
-        artist: 'Artist A–Z',
-        bpm: 'BPM: low to high',
-        bpmDesc: 'BPM: high to low',
-        anyBpm: 'Any BPM',
-        bpmLabel: 'BPM, any track on the release',
-        anyKey: 'Any key',
-        keyLabel: 'Key, any track on the release',
-        bandcamp: 'On Bandcamp now',
-        moreGenres: (n: number) => `More genres (${n})`,
-        fewerGenres: 'Fewer genres',
-      }
+  const t =
+    lang === 'de'
+      ? {
+          sort: 'Sortieren',
+          newest: 'Neueste zuerst',
+          oldest: 'Älteste zuerst',
+          artist: 'Artist A–Z',
+          bpm: 'BPM aufsteigend',
+          bpmDesc: 'BPM absteigend',
+          anyBpm: 'Alle BPM',
+          bpmLabel: 'BPM, beliebiger Track des Releases',
+          anyKey: 'Alle Tonarten',
+          keyLabel: 'Tonart, beliebiger Track des Releases',
+          bandcamp: 'Jetzt auf Bandcamp',
+          moreGenres: (n: number) => `Mehr Genres (${n})`,
+          fewerGenres: 'Weniger Genres',
+        }
+      : es
+        ? {
+            sort: 'Ordenar',
+            newest: 'Más recientes',
+            oldest: 'Más antiguos',
+            artist: 'Artista A–Z',
+            bpm: 'BPM: de menor a mayor',
+            bpmDesc: 'BPM: de mayor a menor',
+            anyBpm: 'Cualquier BPM',
+            bpmLabel: 'BPM, cualquier tema del lanzamiento',
+            anyKey: 'Cualquier tonalidad',
+            keyLabel: 'Tonalidad, cualquier tema del lanzamiento',
+            bandcamp: 'En Bandcamp ahora',
+            moreGenres: (n: number) => `Más géneros (${n})`,
+            fewerGenres: 'Menos géneros',
+          }
+        : {
+            sort: 'Sort',
+            newest: 'Newest first',
+            oldest: 'Oldest first',
+            artist: 'Artist A–Z',
+            bpm: 'BPM: low to high',
+            bpmDesc: 'BPM: high to low',
+            anyBpm: 'Any BPM',
+            bpmLabel: 'BPM, any track on the release',
+            anyKey: 'Any key',
+            keyLabel: 'Key, any track on the release',
+            bandcamp: 'On Bandcamp now',
+            moreGenres: (n: number) => `More genres (${n})`,
+            fewerGenres: 'Fewer genres',
+          }
 
   return (
     <>
@@ -424,7 +441,7 @@ export default function ReleasesExplorer({
               <option value="">{t.anyBpm}</option>
               {BPM_BUCKETS.map((b) => (
                 <option key={b.id} value={b.id}>
-                  {es ? b.es : b.en}
+                  {b[lang]}
                 </option>
               ))}
             </select>

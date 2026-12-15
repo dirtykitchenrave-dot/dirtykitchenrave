@@ -15,7 +15,7 @@ export interface ReleaseCardData {
   genre: string
   /** Internal genre page. Omit when `genre` is a stand-in label (upcoming date). */
   genreHref?: string
-  /** Used to join artist names ("y" / "&"). */
+  /** Used to join artist names ("y" / "und" / "&"). */
   lang: Lang
   /** Formatted release date, e.g. "30 Sept 2026". */
   date: string
@@ -50,7 +50,7 @@ export default function ReleaseCard({
   r,
   href,
   upcomingLabel,
-  playLabel = 'Play',
+  playLabel,
   placement = 'release_card',
   matchedGenreSlug,
 }: {
@@ -63,12 +63,14 @@ export default function ReleaseCard({
   /** Genre filter currently applied, highlighted in the genre list. */
   matchedGenreSlug?: string
 }) {
+  // Callers pass the dictionary label; this only covers a caller that does not.
+  const play = playLabel ?? (r.lang === 'de' ? 'Abspielen' : 'Play')
   return (
     <article className="drop">
       <Link className="drop-link" href={href} aria-label={`${r.title}, ${r.artists}`} />
       <div className="drop-art">
         <Artwork src={r.artwork} title={r.title} size={500} badge={r.upcoming ? upcomingLabel : undefined} />
-        {r.preview ? <CardPlay track={r.preview} label={playLabel} /> : null}
+        {r.preview ? <CardPlay track={r.preview} label={play} /> : null}
       </div>
       <div className="row">
         {r.upcoming ? <span className="pre">{upcomingLabel}</span> : null}
@@ -95,7 +97,7 @@ export default function ReleaseCard({
           {r.artistLinks.length > 0
             ? r.artistLinks.map((a, i) => (
                 <span key={`${a.slug}-${i}`}>
-                  {i > 0 ? (i === r.artistLinks.length - 1 ? (r.lang === 'es' ? ' y ' : ' & ') : ', ') : null}
+                  {i > 0 ? (i === r.artistLinks.length - 1 ? (r.lang === 'es' ? ' y ' : r.lang === 'de' ? ' und ' : ' & ') : ', ') : null}
                   <Link href={`/${r.lang}/artists/${a.slug}`}>{a.name}</Link>
                 </span>
               ))

@@ -1,4 +1,4 @@
-import type { Lang } from '@/i18n/config'
+import { dateLocales, type Lang } from '@/i18n/config'
 import type { Release } from './types'
 
 export function slugify(input: string): string {
@@ -24,7 +24,7 @@ export function formatDate(iso: string, lang: Lang, style: 'short' | 'long' = 's
   const [y, m, d] = iso.split('-').map(Number)
   if (!y || !m || !d) return iso
   const date = new Date(Date.UTC(y, m - 1, d))
-  return new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-GB', {
+  return new Intl.DateTimeFormat(dateLocales[lang], {
     day: '2-digit',
     month: style === 'long' ? 'long' : 'short',
     year: 'numeric',
@@ -41,7 +41,7 @@ export function catalogNumber(catalog: string | null): string {
 
 export function joinNames(names: string[], lang: Lang): string {
   if (names.length <= 1) return names.join('')
-  const and = lang === 'es' ? ' y ' : ' & '
+  const and = lang === 'es' ? ' y ' : lang === 'de' ? ' und ' : ' & '
   return names.slice(0, -1).join(', ') + and + names[names.length - 1]
 }
 

@@ -20,7 +20,13 @@ export default async function DemosPage({ params }: Props) {
   if (!isLang(lang)) notFound()
   const d = getDictionary(lang)
   const c =
-    lang === 'es'
+    lang === 'de'
+      ? {
+          boxTitle: 'Was du erwarten kannst',
+          boxText:
+            'Dirty Kitchen Rave hört sich jede Demo an, die über LabelRadar eingeht. Auf dieser Seite wird keine Antwortzeit versprochen.',
+        }
+      : lang === 'es'
       ? {
           boxTitle: 'Qué esperar',
           boxText:
