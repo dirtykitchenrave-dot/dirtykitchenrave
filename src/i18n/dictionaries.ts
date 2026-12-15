@@ -1,10 +1,12 @@
 import type { Lang } from './config'
+import { TAGLINE } from '../lib/tagline'
 
 const en = {
   meta: {
-    title: 'Dirty Kitchen Rave | Multi-genre bass label, London',
-    description:
-      'Dirty Kitchen Rave (DKR) is a multi-genre bass label from London: breaks, UK bass, UK garage, bassline, jungle, drum & bass, dubstep and more.',
+    title: 'Dirty Kitchen Rave | Underground bass music without borders',
+    // The exact approved tagline. 157 characters, so the meta description
+    // carries it whole with no trim.
+    description: TAGLINE,
   },
   nav: {
     releases: 'Releases',
@@ -33,7 +35,7 @@ const en = {
   home: {
     latestNumber: 'Latest catalogue number',
     h1: 'Dirty Kitchen Rave',
-    tagline: 'Multi-genre bass, London.',
+    tagline: 'Underground bass music without borders.',
     drop: 'Drop',
     artist: 'Artist',
     out: 'Out',
@@ -308,9 +310,10 @@ const en = {
     title: 'The label',
     lead: 'A full-throttle kitchen rave for bassheads, ravers and late-night misfits.',
     metaDescription:
-      'About Dirty Kitchen Rave, a multi-genre bass label from London run by Afghan Headspin. Breaks, UK garage, jungle, drum & bass, podcast and crew.',
+      'About Dirty Kitchen Rave, founded in London in 2023. Breaks, UK garage, jungle, drum and bass, electro and 140, run by Jason (Afghan Headspin) and Kate.',
     body: [
-      'DIRTY KITCHEN RAVE is a multi-genre bass label based in London. Breaks, UK bass, UK garage, bassline, rave, jungle, drum & bass, breakbeat, dubstep and disco all come out of the same kitchen.',
+      TAGLINE,
+      'DIRTY KITCHEN RAVE is an independent label based in London, founded in 2023. Breaks, UK bass, UK garage, bassline, rave, jungle, drum & bass, breakbeat, dubstep and disco all come out of the same kitchen.',
       'The label is run by Afghan Headspin, who manages releases, signings and the wider DKR community: the podcast, Twitch streams, Discord server, merch and vinyl.',
       'The roster mixes UK producers with a wide international crew, many of them from the Spanish breaks scene.',
     ],
