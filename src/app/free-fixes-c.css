@@ -183,6 +183,65 @@
   max-width: 62ch;
 }
 
+/* Sync and Demos: copy on the left, the box beside it. The single narrow
+   column left the right half of the page empty on a desktop. */
+.c-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas:
+    'body box'
+    'actions box';
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.c-split-body {
+  grid-area: body;
+}
+.c-split .c-box {
+  grid-area: box;
+  margin-top: 0;
+  max-width: none;
+}
+.c-split-actions {
+  grid-area: actions;
+}
+
+/* About: the questions as a two-column sheet of ruled entries, not one
+   long thin column of body text. */
+.c-faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem clamp(2rem, 5vw, 5rem);
+}
+.c-faq > div {
+  border-top: var(--borde);
+  padding-top: 0.9rem;
+}
+.c-faq h3 {
+  font-weight: 900;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  font-size: 1rem;
+  line-height: 1.15;
+  margin-bottom: 0.45rem;
+}
+.c-faq p {
+  font-size: 1.05rem;
+  max-width: 60ch;
+}
+
+@media (max-width: 860px) {
+  .c-split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'body'
+      'box'
+      'actions';
+  }
+  .c-faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 720px) {
   .c-latest {
     grid-template-columns: 1fr;

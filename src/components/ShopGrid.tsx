@@ -3,8 +3,9 @@ import { getDictionary, type Dictionary } from '@/i18n/dictionaries'
 import { kitchenPassOpen } from '@/lib/funnel'
 import { LINKS } from '@/lib/site'
 
-/** Flat shop icons, same pattern as the vinyl, tee and EU cards below. */
-function PassIcon() {
+/** Flat shop icons, same pattern as the vinyl, tee and EU cards below.
+ * Exported: the Kitchen Pass band uses the same badge. */
+export function PassIcon() {
   return (
     <svg className="tee" viewBox="0 0 200 200" aria-hidden="true">
       <rect x="40" y="25" width="120" height="155" rx="10" fill="#101113" />

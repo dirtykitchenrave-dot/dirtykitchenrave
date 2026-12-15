@@ -46,15 +46,17 @@ export default async function DemosPage({ params }: Props) {
         </h1>
         <p className="lead">{d.demos.lead}</p>
       </header>
-      <section className="pad prose">
-        {d.demos.body.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
+      <section className="pad c-split">
+        <div className="prose c-split-body">
+          {d.demos.body.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
         <div className="c-box">
           <h2>{c.boxTitle}</h2>
           <p>{c.boxText}</p>
         </div>
-        <p style={{ marginTop: '2rem' }}>
+        <p className="c-split-actions">
           <a
             className="btn"
             href={LINKS.demos}

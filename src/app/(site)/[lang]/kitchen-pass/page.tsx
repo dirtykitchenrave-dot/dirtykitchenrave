@@ -158,7 +158,7 @@ export default async function KitchenPassPage({ params }: Props) {
         <div className="btns" style={{ marginTop: '1.5rem' }}>
           {open ? (
             <a
-              className="btn"
+              className="btn dark"
               href={LINKS.kitchenPass}
               target="_blank"
               rel="noopener noreferrer"
@@ -172,7 +172,7 @@ export default async function KitchenPassPage({ params }: Props) {
             </a>
           ) : null}
           <Link
-            className={open ? 'btn ghost' : 'btn'}
+            className={open ? 'btn ghost' : 'btn dark'}
             href={`/${lang}/releases`}
             data-dkr-event="nav_click"
             data-dkr-placement="kitchen_pass_page_releases"

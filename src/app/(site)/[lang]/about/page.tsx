@@ -194,7 +194,7 @@ export default async function AboutPage({ params }: Props) {
       {faq.length ? (
         <section className="pad">
           <h2 className="big">{de ? 'Dirty Kitchen Rave, kurz gesagt' : 'Dirty Kitchen Rave, in short'}</h2>
-          <div className="prose">
+          <div className="c-faq">
             {faq.map((f) => (
               <div key={f.q}>
                 <h3>{f.q}</h3>

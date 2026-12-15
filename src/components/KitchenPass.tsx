@@ -3,6 +3,7 @@ import type { Lang } from '@/i18n/config'
 import { getDictionary, type Dictionary } from '@/i18n/dictionaries'
 import { kitchenPassOpen } from '@/lib/funnel'
 import { LINKS } from '@/lib/site'
+import { PassIcon } from './ShopGrid'
 
 /**
  * Window-aware Kitchen Pass band. Open: subscribe on Bandcamp, plus the
@@ -30,14 +31,17 @@ export default function KitchenPass({ d, lang }: { d: Dictionary; lang?: Lang })
         ? 'Nur als Monatsabo. Ältere Releases sind nicht enthalten, außer Universal Breaks Vol. 1.'
         : 'Monthly only. The back catalogue is not included, apart from Universal Breaks Vol. 1.'
   return (
-    <section className="pad" id="kitchen-pass">
+    <section className="pad ffa-pass-band" id="kitchen-pass">
+      <div className="ffa-pass-art" aria-hidden="true">
+        <PassIcon />
+      </div>
       <h2 className="big">{d.pass.title}</h2>
       <p className="lead">{open ? d.pass.openText : d.pass.closedText}</p>
       <p className="ffa-pass-smallprint">{smallPrint}</p>
       <div className="btns" style={{ marginTop: '1.2rem' }}>
         {open ? (
           <a
-            className="btn"
+            className="btn dark"
             href={LINKS.kitchenPass}
             target="_blank"
             rel="noopener noreferrer"
@@ -51,7 +55,7 @@ export default function KitchenPass({ d, lang }: { d: Dictionary; lang?: Lang })
           </a>
         ) : null}
         <Link
-          className={open ? 'btn ghost' : 'btn'}
+          className={open ? 'btn ghost' : 'btn dark'}
           href={`/${language}/kitchen-pass`}
           data-dkr-event="kitchen_pass_click"
           data-dkr-placement="kitchen_pass_band"

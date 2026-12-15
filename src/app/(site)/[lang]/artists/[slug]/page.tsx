@@ -83,6 +83,7 @@ export default async function ArtistPage({ params }: Props) {
   // country or socials.
   const latest = releases[0] || remixes[0]
   const latestBuy = latest ? primaryBuy(latest) : null
+  const latestCover = latest ? artworkAt(latest.artwork, 250) : null
   const genreCounts = new Map<string, { slug: string; name: string; count: number }>()
   for (const r of [...releases, ...remixes]) {
     for (const g of r.genres) {
@@ -128,61 +129,79 @@ export default async function ArtistPage({ params }: Props) {
           {(bio || bioHref) && (
             <p className="lead">{bio || d.artists.bioElsewhere}</p>
           )}
-          {latest && (
-            <aside className="dkrb-pass-decision">
-              <p>
-                <strong>
-                  {isUpcoming(latest) ? (de ? 'Demnächst' : es ? 'Próximamente' : 'Coming soon') : de ? 'Neuestes Release' : es ? 'Último lanzamiento' : 'Latest release'}:
-                </strong>{' '}
-                <Link href={`/${lang}/releases/${latest.slug}`}>{latest.title}</Link>
-                {latest.catalog ? ` · ${latest.catalog}` : ''} · {formatDate(latest.releaseDate, lang)}
-              </p>
-              {latestBuy && (
-                <a
-                  className="btn"
-                  href={latestBuy.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-dkr-event="buy_click"
-                  data-dkr-placement="artist_latest"
-                  data-dkr-platform={latestBuy.platform.toLowerCase()}
-                  data-dkr-catalogue={latest.catalog || undefined}
-                  data-dkr-release={latest.slug}
-                >
-                  {latestBuy.platform === 'Bandcamp' ? d.release.buyBandcamp : d.release.buy}
-                </a>
+          {(artistGenres.length > 0 || links.length > 0) && (
+            <div className="artist-tags">
+              {artistGenres.length > 0 && (
+                <div className="tags" aria-label={d.release.genre}>
+                  {artistGenres.slice(0, 6).map((g) => (
+                    <Link key={g.slug} href={`/${lang}/genres/${g.slug}`}>
+                      {g.name}
+                    </Link>
+                  ))}
+                </div>
               )}
-            </aside>
-          )}
-          {artistGenres.length > 0 && (
-            <div className="tags" aria-label={d.release.genre}>
-              {artistGenres.slice(0, 6).map((g) => (
-                <Link key={g.slug} href={`/${lang}/genres/${g.slug}`}>
-                  {g.name}
-                </Link>
-              ))}
-            </div>
-          )}
-          {links.length > 0 && (
-            <div className="tags" aria-label={d.artists.links}>
-              {links.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.href!}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-dkr-event="outbound_click"
-                  data-dkr-placement="artist_page"
-                  data-dkr-platform={l.platform}
-                >
-                  {l.label}
-                </a>
-              ))}
+              {links.length > 0 && (
+                <div className="tags out" aria-label={d.artists.links}>
+                  {links.map((l) => (
+                    <a
+                      key={l.label}
+                      href={l.href!}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-dkr-event="outbound_click"
+                      data-dkr-placement="artist_page"
+                      data-dkr-platform={l.platform}
+                    >
+                      {l.label}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </div>
         <div className="r">
-          <Artwork src={a.image} title={a.name} size={800} eager />
+          {/* The photo leads. The latest release is its plinth: cover, title
+              and Buy under the artist, not a panel above their own genres. */}
+          <div className="artist-plate">
+            <Artwork src={a.image} title={a.name} size={800} eager />
+            {latest && (
+              <aside className={latestCover ? 'artist-latest' : 'artist-latest no-cover'}>
+                {latestCover ? (
+                  <Link className="artist-latest-cover" href={`/${lang}/releases/${latest.slug}`} tabIndex={-1} aria-hidden="true">
+                    <img src={latestCover} alt="" width={250} height={250} loading="lazy" />
+                  </Link>
+                ) : null}
+                <div className="artist-latest-meta">
+                  <span className="artist-latest-kicker">
+                    {isUpcoming(latest) ? (de ? 'Demnächst' : es ? 'Próximamente' : 'Coming soon') : de ? 'Neuestes Release' : es ? 'Último lanzamiento' : 'Latest release'}
+                  </span>
+                  <Link className="artist-latest-title" href={`/${lang}/releases/${latest.slug}`}>
+                    {latest.title}
+                  </Link>
+                  <span className="artist-latest-date">
+                    {latest.catalog ? `${latest.catalog} · ` : ''}
+                    {formatDate(latest.releaseDate, lang)}
+                  </span>
+                  {latestBuy && (
+                    <a
+                      className="btn"
+                      href={latestBuy.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-dkr-event="buy_click"
+                      data-dkr-placement="artist_latest"
+                      data-dkr-platform={latestBuy.platform.toLowerCase()}
+                      data-dkr-catalogue={latest.catalog || undefined}
+                      data-dkr-release={latest.slug}
+                    >
+                      {latestBuy.platform === 'Bandcamp' ? d.release.buyBandcamp : d.release.buy}
+                    </a>
+                  )}
+                </div>
+              </aside>
+            )}
+          </div>
         </div>
       </section>
 

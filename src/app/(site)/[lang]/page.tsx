@@ -173,7 +173,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <section className="pad">
         <div className="section-head">
           <h2 className="big">{d.genres.indexTitle}</h2>
-          <Link href={`/${lang}/genres`}>{d.genres.indexTitle}</Link>
+          <Link href={`/${lang}/genres`}>{d.releases.allGenres}</Link>
         </div>
         <div className="tags">
           {genres(c).slice(0, 10).map((g) => (

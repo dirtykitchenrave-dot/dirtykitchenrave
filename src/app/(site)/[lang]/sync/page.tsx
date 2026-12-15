@@ -105,13 +105,15 @@ export default async function SyncPage({ params }: Props) {
         <h1 className="page-title">{c.title}</h1>
         <p className="lead">{c.lead}</p>
       </header>
-      <section className="pad prose">
-        {c.body.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
-        <p className="c-counts">
-          <span>{c.released(released)}</span>
-        </p>
+      <section className="pad c-split">
+        <div className="prose c-split-body">
+          {c.body.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          <p className="c-counts">
+            <span>{c.released(released)}</span>
+          </p>
+        </div>
         <div className="c-box">
           <h2>{c.boxTitle}</h2>
           <p>{c.boxLead}</p>
@@ -121,7 +123,7 @@ export default async function SyncPage({ params }: Props) {
             ))}
           </ul>
         </div>
-        <div className="btns" style={{ marginTop: '2rem' }}>
+        <div className="btns c-split-actions">
           {SITE.contactEmail ? (
             <a
               className="btn"

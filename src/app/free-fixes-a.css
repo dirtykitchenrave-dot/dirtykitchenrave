@@ -75,18 +75,63 @@
   font-weight: 600;
   max-width: 52ch;
 }
+/* The Pass is the label's own product: it gets the orange band, on the
+   homepage and at the top of its page, instead of reading as one more
+   grey text section. */
+.ffa-pass-band,
+.ffa-pass-hero {
+  background: var(--naranja);
+}
+.ffa-pass-band .btn.dark:hover,
+.ffa-pass-hero .btn.dark:hover,
+.ffa-pass-band .btn.ghost:hover,
+.ffa-pass-hero .btn.ghost:hover {
+  background: var(--blanco);
+  color: var(--tinta);
+}
+/* The badge from the shop card, tilted like the hero sleeve, fills the
+   right of the band. It is decoration: gone on a phone. */
+.ffa-pass-band {
+  position: relative;
+  overflow: hidden;
+}
+.ffa-pass-art {
+  position: absolute;
+  right: clamp(1.5rem, 7vw, 7rem);
+  top: 50%;
+  width: clamp(150px, 17vw, 250px);
+  transform: translateY(-50%) rotate(7deg);
+  filter: drop-shadow(12px 12px 0 rgba(16, 17, 19, 0.25));
+  pointer-events: none;
+}
+.ffa-pass-art .tee {
+  display: block;
+  width: 100%;
+}
+@media (max-width: 1100px) {
+  .ffa-pass-art {
+    display: none;
+  }
+}
+.ffa-pass-hero .page-title {
+  font-stretch: 62%;
+  font-size: clamp(3.6rem, 13vw, 11rem);
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+}
 .ffa-pass-status {
   display: inline-block;
   margin-top: 1.2rem;
   border: var(--borde);
-  background: var(--naranja);
-  color: var(--tinta);
+  background: var(--tinta);
+  color: var(--hormigon);
   padding: 0.7rem 1rem;
   font-weight: 800;
   max-width: 62ch;
 }
 .ffa-pass-status[data-window='closed'] {
   background: var(--blanco);
+  color: var(--tinta);
 }
 .ffa-pass-grid {
   display: grid;
@@ -95,7 +140,16 @@
 }
 .ffa-pass-grid > div {
   border: var(--borde);
+  background: var(--blanco);
   padding: clamp(1.2rem, 3vw, 2rem);
+}
+/* The price is the one figure on the page: ink panel, orange number. */
+.ffa-pass-grid > div:first-child {
+  background: var(--tinta);
+  color: var(--hormigon);
+}
+.ffa-pass-grid > div:first-child .ffa-pass-price {
+  color: var(--naranja);
 }
 .ffa-pass-h {
   font-weight: 900;
