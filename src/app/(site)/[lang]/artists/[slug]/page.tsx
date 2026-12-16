@@ -9,7 +9,7 @@ import { findArtist, getCatalog, releasesByArtist, remixesByArtist, tracksByArti
 import { LABEL_MANAGER_SLUG, SITE, optimalBreaksArtistUrl } from '@/lib/site'
 import TrackList from '@/components/TrackList'
 import { primaryBuy } from '@/lib/funnel'
-import { artworkAt, formatDate, isUpcoming, slugify } from '@/lib/format'
+import { artworkAt, isUpcoming, slugify } from '@/lib/format'
 import { breadcrumbJsonLd, chipGenre, pageMeta, toCard, toTrackRow, trackListLabels } from '@/lib/view'
 import '@/app/free-fixes-b.css'
 
@@ -159,49 +159,36 @@ export default async function ArtistPage({ params }: Props) {
               )}
             </div>
           )}
+          {/* The latest release is one button at the foot of the text, with
+              its cover inside: the photo stays clean and the artist leads. */}
+          {latest && latestBuy && (
+            <a
+              className="btn artist-buy"
+              href={latestBuy.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-dkr-event="buy_click"
+              data-dkr-placement="artist_latest"
+              data-dkr-platform={latestBuy.platform.toLowerCase()}
+              data-dkr-catalogue={latest.catalog || undefined}
+              data-dkr-release={latest.slug}
+            >
+              {latestCover ? <img src={latestCover} alt="" width={250} height={250} loading="lazy" /> : null}
+              <span className="artist-buy-text">
+                <span className="artist-buy-kicker">
+                  {isUpcoming(latest) ? (de ? 'Demnächst' : es ? 'Próximamente' : 'Coming soon') : de ? 'Neuestes Release' : es ? 'Último lanzamiento' : 'Latest release'}
+                  {' · '}
+                  {latest.title}
+                </span>
+                <span className="artist-buy-label">
+                  {latestBuy.platform === 'Bandcamp' ? d.release.buyBandcamp : d.release.buy}
+                </span>
+              </span>
+            </a>
+          )}
         </div>
         <div className="r">
-          {/* The photo leads. The latest release is its plinth: cover, title
-              and Buy under the artist, not a panel above their own genres. */}
-          <div className="artist-plate">
-            <Artwork src={a.image} title={a.name} size={800} eager />
-            {latest && (
-              <aside className={latestCover ? 'artist-latest' : 'artist-latest no-cover'}>
-                {latestCover ? (
-                  <Link className="artist-latest-cover" href={`/${lang}/releases/${latest.slug}`} tabIndex={-1} aria-hidden="true">
-                    <img src={latestCover} alt="" width={250} height={250} loading="lazy" />
-                  </Link>
-                ) : null}
-                <div className="artist-latest-meta">
-                  <span className="artist-latest-kicker">
-                    {isUpcoming(latest) ? (de ? 'Demnächst' : es ? 'Próximamente' : 'Coming soon') : de ? 'Neuestes Release' : es ? 'Último lanzamiento' : 'Latest release'}
-                  </span>
-                  <Link className="artist-latest-title" href={`/${lang}/releases/${latest.slug}`}>
-                    {latest.title}
-                  </Link>
-                  <span className="artist-latest-date">
-                    {latest.catalog ? `${latest.catalog} · ` : ''}
-                    {formatDate(latest.releaseDate, lang)}
-                  </span>
-                  {latestBuy && (
-                    <a
-                      className="btn"
-                      href={latestBuy.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-dkr-event="buy_click"
-                      data-dkr-placement="artist_latest"
-                      data-dkr-platform={latestBuy.platform.toLowerCase()}
-                      data-dkr-catalogue={latest.catalog || undefined}
-                      data-dkr-release={latest.slug}
-                    >
-                      {latestBuy.platform === 'Bandcamp' ? d.release.buyBandcamp : d.release.buy}
-                    </a>
-                  )}
-                </div>
-              </aside>
-            )}
-          </div>
+          <Artwork src={a.image} title={a.name} size={800} eager />
         </div>
       </section>
 
