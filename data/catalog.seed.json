@@ -2223,6 +2223,42 @@
         "beatport": "https://www.beatport.com/artist/agentcopy/761532"
       },
       "roster": false
+    },
+    {
+      "id": 9783,
+      "slug": "simply-jeff",
+      "name": "Simply Jeff",
+      "image": null,
+      "country": null,
+      "bio": null,
+      "links": {
+        "beatport": "https://www.beatport.com/artist/simply-jeff/9783"
+      },
+      "roster": false
+    },
+    {
+      "id": 767559,
+      "slug": "sharyn-maceren",
+      "name": "Sharyn Maceren",
+      "image": "https://geo-media.beatport.com/image_size/590x404/f0d4f287-62c9-42b0-af4c-44da1b30fc7b.jpg",
+      "country": null,
+      "bio": null,
+      "links": {
+        "beatport": "https://www.beatport.com/artist/sharyn-maceren/767559"
+      },
+      "roster": false
+    },
+    {
+      "id": 1475934,
+      "slug": "lenster",
+      "name": "LENSTER",
+      "image": "https://geo-media.beatport.com/image_size/590x404/ab2d1d04-233d-4b08-8234-9782b34dcab8.jpg",
+      "country": null,
+      "bio": null,
+      "links": {
+        "beatport": "https://www.beatport.com/artist/lenster/1475934"
+      },
+      "roster": false
     }
   ],
   "releases": [
@@ -13199,6 +13235,116 @@
       "links": {
         "beatport": "https://www.beatport.com/release/head-for-the-green/7624202"
       },
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": -39300,
+      "slug": "dkr0393-fireball",
+      "catalog": "DKR0393",
+      "title": "Fireball",
+      "type": "single",
+      "releaseDate": "2026-12-24",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/86dd3cf0-d17d-4302-9470-c11f511646e3.jpg",
+      "genres": [
+        "Breaks / Breakbeat / UK Bass"
+      ],
+      "artistIds": [
+        30700,
+        1176911,
+        355093
+      ],
+      "remixerIds": [],
+      "upc": "5054290422788",
+      "series": null,
+      "links": {},
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": 7788021,
+      "slug": "dkr0397-move-ep",
+      "catalog": "DKR0397",
+      "title": "MOVE EP",
+      "type": "ep",
+      "releaseDate": "2026-12-29",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/85b98ded-1e70-4423-b6a6-4f8b9b53b7f5.jpg",
+      "genres": [
+        "Techno (Peak Time / Driving)",
+        "Techno (Raw / Deep / Hypnotic)"
+      ],
+      "artistIds": [
+        1315368
+      ],
+      "remixerIds": [],
+      "upc": null,
+      "series": null,
+      "links": {
+        "beatport": "https://www.beatport.com/release/move-ep/7788021"
+      },
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": -39900,
+      "slug": "dkr0399-crowd-goes",
+      "catalog": "DKR0399",
+      "title": "Crowd Goes",
+      "type": "single",
+      "releaseDate": "2026-12-31",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/5a4436e0-eee7-4189-8ffc-680084bab9a3.jpg",
+      "genres": [
+        "Breaks / Breakbeat / UK Bass"
+      ],
+      "artistIds": [
+        1384671
+      ],
+      "remixerIds": [],
+      "upc": "5054290446814",
+      "series": null,
+      "links": {},
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": 7837318,
+      "slug": "dkr0409-elevate",
+      "catalog": "DKR0409",
+      "title": "Elevate",
+      "type": "single",
+      "releaseDate": "2027-01-14",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/a6f67f94-286e-4d2e-a99e-aa8590939880.jpg",
+      "genres": [],
+      "artistIds": [
+        9783,
+        767559,
+        1475934
+      ],
+      "remixerIds": [],
+      "upc": null,
+      "series": null,
+      "links": {
+        "beatport": "https://www.beatport.com/release/elevate/7837318"
+      },
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": -41400,
+      "slug": "dkr0414-heavy-metal",
+      "catalog": "DKR0414",
+      "title": "Heavy Metal",
+      "type": "single",
+      "releaseDate": "2027-02-12",
+      "artwork": null,
+      "genres": [],
+      "artistIds": [
+        30700
+      ],
+      "remixerIds": [],
+      "upc": "5054290472325",
+      "series": null,
+      "links": {},
       "note": null,
       "featured": false
     }
@@ -47224,6 +47370,183 @@
       ],
       "remixerIds": [],
       "tidalUrl": null
+    },
+    {
+      "id": -39301,
+      "releaseId": -39300,
+      "position": 1,
+      "title": "Fireball",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": "F Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:37",
+      "isrc": "GBLV62628230",
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        30700,
+        1176911,
+        355093
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -39302,
+      "releaseId": -39300,
+      "position": 2,
+      "title": "Fireball",
+      "mix": "Instrumental Mix",
+      "bpm": 136,
+      "key": "F Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:37",
+      "isrc": "GBLV62628231",
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        30700,
+        1176911,
+        355093
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -39701,
+      "releaseId": 7788021,
+      "position": 1,
+      "title": "Drive",
+      "mix": "Original Mix",
+      "bpm": 138,
+      "key": "Bb Minor",
+      "genre": "Techno (Peak Time / Driving)",
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        1315368
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -39702,
+      "releaseId": 7788021,
+      "position": 2,
+      "title": "Dance Patrol",
+      "mix": "Original Mix",
+      "bpm": 140,
+      "key": "E Minor",
+      "genre": "Techno (Peak Time / Driving)",
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        1315368
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -39703,
+      "releaseId": 7788021,
+      "position": 3,
+      "title": "The Abyss",
+      "mix": "Original Mix",
+      "bpm": 140,
+      "key": "E Minor",
+      "genre": "Techno (Raw / Deep / Hypnotic)",
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        1315368
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -39704,
+      "releaseId": 7788021,
+      "position": 4,
+      "title": "Move",
+      "mix": "Original Mix",
+      "bpm": 138,
+      "key": "A Major",
+      "genre": "Techno (Peak Time / Driving)",
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        1315368
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -39901,
+      "releaseId": -39900,
+      "position": 1,
+      "title": "Crowd Goes",
+      "mix": "Original Mix",
+      "bpm": 134,
+      "key": null,
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": null,
+      "isrc": "GBLV62631412",
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        1384671
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": 31697842,
+      "releaseId": 7837318,
+      "position": 1,
+      "title": "Elevate",
+      "mix": "Extended Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": "4:47",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/elevate/31697842",
+      "spotifyUrl": null,
+      "artistIds": [
+        9783,
+        767559,
+        1475934
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -41401,
+      "releaseId": -41400,
+      "position": 1,
+      "title": "Heavy Metal",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": "3:30",
+      "isrc": "GBLV62635683",
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        30700
+      ],
+      "remixerIds": []
     }
   ]
 }
