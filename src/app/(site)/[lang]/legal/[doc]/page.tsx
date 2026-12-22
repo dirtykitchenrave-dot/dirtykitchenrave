@@ -8,6 +8,8 @@ const DOCS = ['notice', 'privacy', 'cookies'] as const
 type Doc = (typeof DOCS)[number]
 const isDoc = (v: string): v is Doc => (DOCS as readonly string[]).includes(v)
 
+const TEXT_KEYS = { notice: 'noticeText', privacy: 'privacyText', cookies: 'cookiesText' } as const
+
 type Props = { params: Promise<{ lang: string; doc: string }> }
 
 export function generateStaticParams() {
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { ...pageMeta(lang, `/legal/${doc}`, d.legal[doc], d.legal.meta[doc]), robots: { index: false, follow: true } }
 }
 
-/** Legal texts. TODO: replace the placeholder copy with the label's real legal information. */
+/** Legal texts, taken from the dictionaries. */
 export default async function LegalPage({ params }: Props) {
   const { lang, doc } = await params
   if (!isLang(lang) || !isDoc(doc)) notFound()
@@ -35,7 +37,9 @@ export default async function LegalPage({ params }: Props) {
         <h1 className="page-title">{d.legal[doc]}</h1>
       </header>
       <section className="pad prose">
-        {doc === 'cookies' ? d.legal.cookiesText.map((p) => <p key={p}>{p}</p>) : <p>{d.legal.pending}</p>}
+        {d.legal[TEXT_KEYS[doc]].map((p) => (
+          <p key={p}>{p}</p>
+        ))}
       </section>
     </>
   )
