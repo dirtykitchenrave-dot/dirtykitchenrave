@@ -2259,6 +2259,16 @@
         "beatport": "https://www.beatport.com/artist/lenster/1475934"
       },
       "roster": false
+    },
+    {
+      "id": -40590,
+      "slug": "dj-boka",
+      "name": "DJ Boka",
+      "image": null,
+      "country": null,
+      "bio": null,
+      "links": {},
+      "roster": false
     }
   ],
   "releases": [
@@ -13330,19 +13340,232 @@
       "featured": false
     },
     {
-      "id": -41400,
-      "slug": "dkr0414-heavy-metal",
-      "catalog": "DKR0414",
-      "title": "Heavy Metal",
-      "type": "single",
-      "releaseDate": "2027-02-12",
-      "artwork": null,
+      "id": -39600,
+      "slug": "dkr0396-la-pulsacion-applying-pressure",
+      "catalog": "DKR0396",
+      "title": "La Pulsacion / Applying Pressure",
+      "type": "ep",
+      "releaseDate": "2026-12-24",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/1bfcac27-5667-419e-916c-5f13f44f6942.jpg",
       "genres": [],
       "artistIds": [
-        30700
+        996078
       ],
       "remixerIds": [],
-      "upc": "5054290472325",
+      "upc": null,
+      "series": null,
+      "links": {},
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": -92300,
+      "slug": "timonk-pumbass-cant-stop",
+      "catalog": null,
+      "title": "Can't Stop",
+      "type": "single",
+      "releaseDate": "2026-12-23",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/e86dfdf6-d467-424a-92f6-cbba9ab3f6e2.jpg",
+      "genres": [],
+      "artistIds": [
+        378900
+      ],
+      "remixerIds": [],
+      "upc": null,
+      "series": null,
+      "links": {},
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": -39800,
+      "slug": "dkr0398-hump-day",
+      "catalog": "DKR0398",
+      "title": "Hump Day",
+      "type": "single",
+      "releaseDate": "2026-12-30",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/8ae1acc8-f3a0-450b-b859-f8355c2776f5.jpg",
+      "genres": [],
+      "artistIds": [
+        72360
+      ],
+      "remixerIds": [],
+      "upc": null,
+      "series": null,
+      "links": {},
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": -40000,
+      "slug": "dkr0400-give-it-to-them",
+      "catalog": "DKR0400",
+      "title": "Give It To Them",
+      "type": "single",
+      "releaseDate": "2027-01-01",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/0896ae15-ca48-4022-a0a2-95d6f4805198.jpg",
+      "genres": [],
+      "artistIds": [
+        729197
+      ],
+      "remixerIds": [],
+      "upc": null,
+      "series": null,
+      "links": {},
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": -40100,
+      "slug": "dkr0401-wreck-da-disco",
+      "catalog": "DKR0401",
+      "title": "Wreck Da Disco",
+      "type": "single",
+      "releaseDate": "2027-01-06",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/23efc163-014e-48fc-a829-c07a09f5ac73.jpg",
+      "genres": [],
+      "artistIds": [
+        1237777
+      ],
+      "remixerIds": [],
+      "upc": null,
+      "series": null,
+      "links": {},
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": -40200,
+      "slug": "dkr0402-mbg-i-want-it",
+      "catalog": "DKR0402",
+      "title": "MBG / I Want It",
+      "type": "ep",
+      "releaseDate": "2027-01-08",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/48d64649-6296-4db9-b8f3-593eb32b75a2.jpg",
+      "genres": [],
+      "artistIds": [
+        770998
+      ],
+      "remixerIds": [],
+      "upc": null,
+      "series": null,
+      "links": {},
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": -40300,
+      "slug": "dkr0403-spaceman",
+      "catalog": "DKR0403",
+      "title": "Spaceman",
+      "type": "single",
+      "releaseDate": "2027-01-07",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/07372b89-1668-4e70-84bf-edb9fddf6b5a.jpg",
+      "genres": [],
+      "artistIds": [
+        998525
+      ],
+      "remixerIds": [],
+      "upc": null,
+      "series": null,
+      "links": {},
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": -40500,
+      "slug": "dkr0405-hold-it",
+      "catalog": "DKR0405",
+      "title": "Hold It",
+      "type": "ep",
+      "releaseDate": "2027-01-08",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/58019bcc-3ebb-48db-b0ab-1f70fb933068.jpg",
+      "genres": [],
+      "artistIds": [
+        1176911,
+        -40590
+      ],
+      "remixerIds": [],
+      "upc": null,
+      "series": null,
+      "links": {},
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": 7820111,
+      "slug": "dkr0406-sense",
+      "catalog": "DKR0406",
+      "title": "Sense",
+      "type": "single",
+      "releaseDate": "2027-01-05",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/a7aaca0d-efcd-43b2-9026-7f7259476fa3.jpg",
+      "genres": [],
+      "artistIds": [
+        30700,
+        1092455
+      ],
+      "remixerIds": [],
+      "upc": null,
+      "series": null,
+      "links": {
+        "beatport": "https://www.beatport.com/release/sense/7820111"
+      },
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": -40700,
+      "slug": "dkr0407-planet-techno-ep",
+      "catalog": "DKR0407",
+      "title": "PLANET TECHNO EP",
+      "type": "ep",
+      "releaseDate": "2027-01-12",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/4f0248e3-34bc-4b35-88f0-47e220188051.jpg",
+      "genres": [],
+      "artistIds": [
+        1315368
+      ],
+      "remixerIds": [],
+      "upc": null,
+      "series": null,
+      "links": {},
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": -40800,
+      "slug": "dkr0408-chasing-a-dream",
+      "catalog": "DKR0408",
+      "title": "Chasing A Dream",
+      "type": "single",
+      "releaseDate": "2027-01-13",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/fc3d10f9-7efa-4021-b9e4-54e620a40996.jpg",
+      "genres": [],
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "upc": null,
+      "series": null,
+      "links": {},
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": -41000,
+      "slug": "dkr0410-dark-hearts-la-noche",
+      "catalog": "DKR0410",
+      "title": "Dark Hearts / La Noche",
+      "type": "ep",
+      "releaseDate": "2027-01-15",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/e5ca4ab9-af30-43c1-bac5-8ea0d37d6e16.jpg",
+      "genres": [],
+      "artistIds": [
+        996078
+      ],
+      "remixerIds": [],
+      "upc": null,
       "series": null,
       "links": {},
       "note": null,
@@ -47530,21 +47753,368 @@
       "remixerIds": []
     },
     {
-      "id": -41401,
-      "releaseId": -41400,
+      "id": -39601,
+      "releaseId": -39600,
       "position": 1,
-      "title": "Heavy Metal",
+      "title": "La Pulsacion",
       "mix": "Original Mix",
       "bpm": null,
       "key": null,
       "genre": null,
-      "length": "3:30",
-      "isrc": "GBLV62635683",
+      "length": null,
+      "isrc": null,
       "sampleUrl": null,
       "beatportUrl": null,
       "spotifyUrl": null,
       "artistIds": [
-        30700
+        996078
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -39602,
+      "releaseId": -39600,
+      "position": 2,
+      "title": "Applying Pressure",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        996078
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -92301,
+      "releaseId": -92300,
+      "position": 1,
+      "title": "Can't Stop",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        378900
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -39801,
+      "releaseId": -39800,
+      "position": 1,
+      "title": "Hump Day",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        72360
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -40001,
+      "releaseId": -40000,
+      "position": 1,
+      "title": "Give It To Them",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        729197
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -40101,
+      "releaseId": -40100,
+      "position": 1,
+      "title": "Wreck Da Disco",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        1237777
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -40201,
+      "releaseId": -40200,
+      "position": 1,
+      "title": "MBG",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        770998
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -40202,
+      "releaseId": -40200,
+      "position": 2,
+      "title": "I Want It",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        770998
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -40301,
+      "releaseId": -40300,
+      "position": 1,
+      "title": "Spaceman",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        998525
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -40501,
+      "releaseId": -40500,
+      "position": 1,
+      "title": "Hold It",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        1176911,
+        -40590
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -40502,
+      "releaseId": -40500,
+      "position": 2,
+      "title": "Hold It",
+      "mix": "Kid Ellipsis Remix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        1176911,
+        -40590
+      ],
+      "remixerIds": [
+        1206672
+      ]
+    },
+    {
+      "id": -40601,
+      "releaseId": 7820111,
+      "position": 1,
+      "title": "Sense",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        30700,
+        1092455
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -40701,
+      "releaseId": -40700,
+      "position": 1,
+      "title": "We Have The Technology",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        1315368
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -40702,
+      "releaseId": -40700,
+      "position": 2,
+      "title": "Detroit Bounce",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        1315368
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -40703,
+      "releaseId": -40700,
+      "position": 3,
+      "title": "Planet Techno",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        1315368
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -40704,
+      "releaseId": -40700,
+      "position": 4,
+      "title": "Perfect Storm",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        1315368
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -40801,
+      "releaseId": -40800,
+      "position": 1,
+      "title": "Chasing A Dream",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": null,
+      "genre": null,
+      "length": "3:45",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -41001,
+      "releaseId": -41000,
+      "position": 1,
+      "title": "Dark Hearts",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        996078
+      ],
+      "remixerIds": []
+    },
+    {
+      "id": -41002,
+      "releaseId": -41000,
+      "position": 2,
+      "title": "La Noche",
+      "mix": "Original Mix",
+      "bpm": null,
+      "key": null,
+      "genre": null,
+      "length": null,
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": null,
+      "spotifyUrl": null,
+      "artistIds": [
+        996078
       ],
       "remixerIds": []
     }
