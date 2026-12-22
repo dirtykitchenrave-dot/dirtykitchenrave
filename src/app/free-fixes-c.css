@@ -140,16 +140,21 @@
 /* Shop: real catalogue covers under the digital icon, icons kept */
 .c-shop-covers {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  /* minmax(0, 1fr): no column may size to its image, so all four tiles
+     are identical whatever the served cover file looks like. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.4rem;
+  align-items: start;
 }
 .c-shop-covers img {
+  display: block;
   width: 100%;
   /* height:auto or the 250px height attribute wins over aspect-ratio
      and the covers render stretched tall. */
   height: auto;
-  aspect-ratio: 1;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: center;
   border: var(--borde);
 }
 .c-shop-covers-note {
@@ -250,6 +255,6 @@
     max-width: 240px;
   }
   .c-shop-covers {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
