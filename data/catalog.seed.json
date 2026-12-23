@@ -13359,21 +13359,25 @@
       "featured": false
     },
     {
-      "id": -92300,
-      "slug": "timonk-pumbass-cant-stop",
-      "catalog": null,
+      "id": 7761431,
+      "slug": "dkr0392-cant-stop",
+      "catalog": "DKR0392",
       "title": "Can't Stop",
       "type": "single",
       "releaseDate": "2026-12-23",
       "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/e86dfdf6-d467-424a-92f6-cbba9ab3f6e2.jpg",
-      "genres": [],
+      "genres": [
+        "Breaks / Breakbeat / UK Bass"
+      ],
       "artistIds": [
         378900
       ],
       "remixerIds": [],
-      "upc": null,
+      "upc": "5054290422740",
       "series": null,
-      "links": {},
+      "links": {
+        "beatport": "https://www.beatport.com/release/cant-stop/7761431"
+      },
       "note": null,
       "featured": false
     },
@@ -47791,18 +47795,18 @@
       "remixerIds": []
     },
     {
-      "id": -92301,
-      "releaseId": -92300,
+      "id": 31461596,
+      "releaseId": 7761431,
       "position": 1,
       "title": "Can't Stop",
       "mix": "Original Mix",
-      "bpm": null,
-      "key": null,
-      "genre": null,
-      "length": null,
+      "bpm": 138,
+      "key": "E Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "3:46",
       "isrc": null,
       "sampleUrl": null,
-      "beatportUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/cant-stop/31461596",
       "spotifyUrl": null,
       "artistIds": [
         378900
