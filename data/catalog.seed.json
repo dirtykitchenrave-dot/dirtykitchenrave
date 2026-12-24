@@ -13249,7 +13249,7 @@
       "featured": false
     },
     {
-      "id": -39300,
+      "id": 7762014,
       "slug": "dkr0393-fireball",
       "catalog": "DKR0393",
       "title": "Fireball",
@@ -13267,7 +13267,9 @@
       "remixerIds": [],
       "upc": "5054290422788",
       "series": null,
-      "links": {},
+      "links": {
+        "beatport": "https://www.beatport.com/release/fireball/7762014"
+      },
       "note": null,
       "featured": false
     },
@@ -13340,21 +13342,25 @@
       "featured": false
     },
     {
-      "id": -39600,
+      "id": 7802819,
       "slug": "dkr0396-la-pulsacion-applying-pressure",
       "catalog": "DKR0396",
       "title": "La Pulsacion / Applying Pressure",
       "type": "ep",
       "releaseDate": "2026-12-24",
       "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/1bfcac27-5667-419e-916c-5f13f44f6942.jpg",
-      "genres": [],
+      "genres": [
+        "Indie Dance"
+      ],
       "artistIds": [
         996078
       ],
       "remixerIds": [],
       "upc": null,
       "series": null,
-      "links": {},
+      "links": {
+        "beatport": "https://www.beatport.com/release/la-pulsacion-applying-pressure/7802819"
+      },
       "note": null,
       "featured": false
     },
@@ -47599,8 +47605,8 @@
       "tidalUrl": null
     },
     {
-      "id": -39301,
-      "releaseId": -39300,
+      "id": 31463405,
+      "releaseId": 7762014,
       "position": 1,
       "title": "Fireball",
       "mix": "Original Mix",
@@ -47610,7 +47616,7 @@
       "length": "4:37",
       "isrc": "GBLV62628230",
       "sampleUrl": null,
-      "beatportUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/fireball/31463405",
       "spotifyUrl": null,
       "artistIds": [
         30700,
@@ -47620,8 +47626,8 @@
       "remixerIds": []
     },
     {
-      "id": -39302,
-      "releaseId": -39300,
+      "id": 31463406,
+      "releaseId": 7762014,
       "position": 2,
       "title": "Fireball",
       "mix": "Instrumental Mix",
@@ -47631,7 +47637,7 @@
       "length": "4:37",
       "isrc": "GBLV62628231",
       "sampleUrl": null,
-      "beatportUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/fireball-instrumental/31463406",
       "spotifyUrl": null,
       "artistIds": [
         30700,
@@ -47757,18 +47763,18 @@
       "remixerIds": []
     },
     {
-      "id": -39601,
-      "releaseId": -39600,
+      "id": 31592983,
+      "releaseId": 7802819,
       "position": 1,
       "title": "La Pulsacion",
       "mix": "Original Mix",
-      "bpm": null,
-      "key": null,
-      "genre": null,
-      "length": null,
+      "bpm": 130,
+      "key": "G Minor",
+      "genre": "Indie Dance",
+      "length": "3:43",
       "isrc": null,
       "sampleUrl": null,
-      "beatportUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/la-pulsacion/31592983",
       "spotifyUrl": null,
       "artistIds": [
         996078
@@ -47776,18 +47782,18 @@
       "remixerIds": []
     },
     {
-      "id": -39602,
-      "releaseId": -39600,
+      "id": 31592987,
+      "releaseId": 7802819,
       "position": 2,
       "title": "Applying Pressure",
       "mix": "Original Mix",
-      "bpm": null,
-      "key": null,
-      "genre": null,
-      "length": null,
+      "bpm": 132,
+      "key": "C Major",
+      "genre": "Indie Dance",
+      "length": "4:10",
       "isrc": null,
       "sampleUrl": null,
-      "beatportUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/applying-pressure/31592987",
       "spotifyUrl": null,
       "artistIds": [
         996078
