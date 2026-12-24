@@ -13298,7 +13298,7 @@
       "featured": false
     },
     {
-      "id": -39900,
+      "id": 7792353,
       "slug": "dkr0399-crowd-goes",
       "catalog": "DKR0399",
       "title": "Crowd Goes",
@@ -13314,7 +13314,9 @@
       "remixerIds": [],
       "upc": "5054290446814",
       "series": null,
-      "links": {},
+      "links": {
+        "beatport": "https://www.beatport.com/release/crowd-goes/7792353"
+      },
       "note": null,
       "featured": false
     },
@@ -13388,109 +13390,133 @@
       "featured": false
     },
     {
-      "id": -39800,
+      "id": 7779922,
       "slug": "dkr0398-hump-day",
       "catalog": "DKR0398",
       "title": "Hump Day",
       "type": "single",
       "releaseDate": "2026-12-30",
       "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/8ae1acc8-f3a0-450b-b859-f8355c2776f5.jpg",
-      "genres": [],
+      "genres": [
+        "Electro (Classic / Detroit / Modern)"
+      ],
       "artistIds": [
         72360
       ],
       "remixerIds": [],
       "upc": null,
       "series": null,
-      "links": {},
+      "links": {
+        "beatport": "https://www.beatport.com/release/hump-day/7779922"
+      },
       "note": null,
       "featured": false
     },
     {
-      "id": -40000,
+      "id": 7802699,
       "slug": "dkr0400-give-it-to-them",
       "catalog": "DKR0400",
       "title": "Give It To Them",
       "type": "single",
       "releaseDate": "2027-01-01",
       "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/0896ae15-ca48-4022-a0a2-95d6f4805198.jpg",
-      "genres": [],
+      "genres": [
+        "Breaks / Breakbeat / UK Bass"
+      ],
       "artistIds": [
         729197
       ],
       "remixerIds": [],
       "upc": null,
       "series": null,
-      "links": {},
+      "links": {
+        "beatport": "https://www.beatport.com/release/give-it-to-them/7802699"
+      },
       "note": null,
       "featured": false
     },
     {
-      "id": -40100,
+      "id": 7802740,
       "slug": "dkr0401-wreck-da-disco",
       "catalog": "DKR0401",
       "title": "Wreck Da Disco",
       "type": "single",
       "releaseDate": "2027-01-06",
       "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/23efc163-014e-48fc-a829-c07a09f5ac73.jpg",
-      "genres": [],
+      "genres": [
+        "Breaks / Breakbeat / UK Bass"
+      ],
       "artistIds": [
         1237777
       ],
       "remixerIds": [],
       "upc": null,
       "series": null,
-      "links": {},
+      "links": {
+        "beatport": "https://www.beatport.com/release/wreck-da-disco/7802740"
+      },
       "note": null,
       "featured": false
     },
     {
-      "id": -40200,
+      "id": 7832298,
       "slug": "dkr0402-mbg-i-want-it",
       "catalog": "DKR0402",
       "title": "MBG / I Want It",
       "type": "ep",
       "releaseDate": "2027-01-08",
       "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/48d64649-6296-4db9-b8f3-593eb32b75a2.jpg",
-      "genres": [],
+      "genres": [
+        "UK Garage / Bassline",
+        "Breaks / Breakbeat / UK Bass"
+      ],
       "artistIds": [
         770998
       ],
       "remixerIds": [],
       "upc": null,
       "series": null,
-      "links": {},
+      "links": {
+        "beatport": "https://www.beatport.com/release/mbg-i-want-it/7832298"
+      },
       "note": null,
       "featured": false
     },
     {
-      "id": -40300,
+      "id": 7810387,
       "slug": "dkr0403-spaceman",
       "catalog": "DKR0403",
       "title": "Spaceman",
       "type": "single",
       "releaseDate": "2027-01-07",
       "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/07372b89-1668-4e70-84bf-edb9fddf6b5a.jpg",
-      "genres": [],
+      "genres": [
+        "Breaks / Breakbeat / UK Bass"
+      ],
       "artistIds": [
         998525
       ],
       "remixerIds": [],
       "upc": null,
       "series": null,
-      "links": {},
+      "links": {
+        "beatport": "https://www.beatport.com/release/spaceman/7810387"
+      },
       "note": null,
       "featured": false
     },
     {
-      "id": -40500,
+      "id": 7820086,
       "slug": "dkr0405-hold-it",
       "catalog": "DKR0405",
       "title": "Hold It",
       "type": "ep",
       "releaseDate": "2027-01-08",
       "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/58019bcc-3ebb-48db-b0ab-1f70fb933068.jpg",
-      "genres": [],
+      "genres": [
+        "Drum & Bass",
+        "Breaks / Breakbeat / UK Bass"
+      ],
       "artistIds": [
         1176911,
         -40590
@@ -13498,7 +13524,9 @@
       "remixerIds": [],
       "upc": null,
       "series": null,
-      "links": {},
+      "links": {
+        "beatport": "https://www.beatport.com/release/hold-it/7820086"
+      },
       "note": null,
       "featured": false
     },
@@ -13525,59 +13553,71 @@
       "featured": false
     },
     {
-      "id": -40700,
+      "id": 7820090,
       "slug": "dkr0407-planet-techno-ep",
       "catalog": "DKR0407",
       "title": "PLANET TECHNO EP",
       "type": "ep",
       "releaseDate": "2027-01-12",
       "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/4f0248e3-34bc-4b35-88f0-47e220188051.jpg",
-      "genres": [],
+      "genres": [
+        "Techno (Peak Time / Driving)"
+      ],
       "artistIds": [
         1315368
       ],
       "remixerIds": [],
       "upc": null,
       "series": null,
-      "links": {},
+      "links": {
+        "beatport": "https://www.beatport.com/release/planet-techno-ep/7820090"
+      },
       "note": null,
       "featured": false
     },
     {
-      "id": -40800,
+      "id": 7835756,
       "slug": "dkr0408-chasing-a-dream",
       "catalog": "DKR0408",
       "title": "Chasing A Dream",
       "type": "single",
       "releaseDate": "2027-01-13",
       "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/fc3d10f9-7efa-4021-b9e4-54e620a40996.jpg",
-      "genres": [],
+      "genres": [
+        "Breaks / Breakbeat / UK Bass"
+      ],
       "artistIds": [
         355093
       ],
       "remixerIds": [],
       "upc": null,
       "series": null,
-      "links": {},
+      "links": {
+        "beatport": "https://www.beatport.com/release/chasing-a-dream/7835756"
+      },
       "note": null,
       "featured": false
     },
     {
-      "id": -41000,
+      "id": 7835870,
       "slug": "dkr0410-dark-hearts-la-noche",
       "catalog": "DKR0410",
       "title": "Dark Hearts / La Noche",
       "type": "ep",
       "releaseDate": "2027-01-15",
       "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/e5ca4ab9-af30-43c1-bac5-8ea0d37d6e16.jpg",
-      "genres": [],
+      "genres": [
+        "Breaks / Breakbeat / UK Bass"
+      ],
       "artistIds": [
         996078
       ],
       "remixerIds": [],
       "upc": null,
       "series": null,
-      "links": {},
+      "links": {
+        "beatport": "https://www.beatport.com/release/dark-hearts-la-noche/7835870"
+      },
       "note": null,
       "featured": false
     }
@@ -48127,6 +48167,330 @@
         996078
       ],
       "remixerIds": []
+    },
+    {
+      "id": 31518138,
+      "releaseId": 7779922,
+      "position": 1,
+      "title": "Hump Day",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": "E Minor",
+      "genre": "Electro (Classic / Detroit / Modern)",
+      "length": "3:21",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/hump-day/31518138",
+      "spotifyUrl": null,
+      "artistIds": [
+        72360
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31558855,
+      "releaseId": 7792353,
+      "position": 1,
+      "title": "Crowd Goes",
+      "mix": "Original Mix",
+      "bpm": 134,
+      "key": "C Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "3:54",
+      "isrc": "GBLV62631412",
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/crowd-goes/31558855",
+      "spotifyUrl": null,
+      "artistIds": [
+        1384671
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31592515,
+      "releaseId": 7802699,
+      "position": 1,
+      "title": "Give It To Them",
+      "mix": "Original Mix",
+      "bpm": 134,
+      "key": "E Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:53",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/give-it-to-them/31592515",
+      "spotifyUrl": null,
+      "artistIds": [
+        729197
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31592637,
+      "releaseId": 7802740,
+      "position": 1,
+      "title": "Wreck Da Disco",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": "F Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "3:18",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/wreck-da-disco/31592637",
+      "spotifyUrl": null,
+      "artistIds": [
+        1237777
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31684581,
+      "releaseId": 7832298,
+      "position": 1,
+      "title": "MBG",
+      "mix": "Original Mix",
+      "bpm": 135,
+      "key": "D Minor",
+      "genre": "UK Garage / Bassline",
+      "length": "4:37",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/mbg/31684581",
+      "spotifyUrl": null,
+      "artistIds": [
+        770998
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31684582,
+      "releaseId": 7832298,
+      "position": 2,
+      "title": "I Want It",
+      "mix": "Original Mix",
+      "bpm": 135,
+      "key": "G Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "3:54",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/i-want-it/31684582",
+      "spotifyUrl": null,
+      "artistIds": [
+        770998
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31614418,
+      "releaseId": 7810387,
+      "position": 1,
+      "title": "SPACEMAN",
+      "mix": "Original Mix",
+      "bpm": 134,
+      "key": "G Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:22",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/spaceman/31614418",
+      "spotifyUrl": null,
+      "artistIds": [
+        998525
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31646567,
+      "releaseId": 7820086,
+      "position": 1,
+      "title": "Hold It",
+      "mix": "Original Mix",
+      "bpm": 107,
+      "key": "Eb Major",
+      "genre": "Drum & Bass",
+      "length": "4:55",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/hold-it/31646567",
+      "spotifyUrl": null,
+      "artistIds": [
+        1176911,
+        -40590
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31646568,
+      "releaseId": 7820086,
+      "position": 2,
+      "title": "Hold It",
+      "mix": "Kid Ellipsis Remix",
+      "bpm": 140,
+      "key": "Eb Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:09",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/hold-it/31646568",
+      "spotifyUrl": null,
+      "artistIds": [
+        1176911,
+        -40590
+      ],
+      "remixerIds": [
+        1206672
+      ],
+      "tidalUrl": null
+    },
+    {
+      "id": 31646573,
+      "releaseId": 7820090,
+      "position": 1,
+      "title": "We Have The Technology",
+      "mix": "Original Mix",
+      "bpm": 138,
+      "key": "Eb Minor",
+      "genre": "Techno (Peak Time / Driving)",
+      "length": "8:06",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/we-have-the-technology/31646573",
+      "spotifyUrl": null,
+      "artistIds": [
+        1315368
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31646574,
+      "releaseId": 7820090,
+      "position": 2,
+      "title": "Detroit Bounce",
+      "mix": "Original Mix",
+      "bpm": 140,
+      "key": "E Minor",
+      "genre": "Techno (Peak Time / Driving)",
+      "length": "8:00",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/detroit-bounce/31646574",
+      "spotifyUrl": null,
+      "artistIds": [
+        1315368
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31646575,
+      "releaseId": 7820090,
+      "position": 3,
+      "title": "Planet Techno",
+      "mix": "Original Mix",
+      "bpm": 69,
+      "key": "E Major",
+      "genre": "Techno (Peak Time / Driving)",
+      "length": "8:06",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/planet-techno/31646575",
+      "spotifyUrl": null,
+      "artistIds": [
+        1315368
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31646576,
+      "releaseId": 7820090,
+      "position": 4,
+      "title": "Perfect Storm",
+      "mix": "Original Mix",
+      "bpm": 138,
+      "key": "B Major",
+      "genre": "Techno (Peak Time / Driving)",
+      "length": "6:36",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/perfect-storm/31646576",
+      "spotifyUrl": null,
+      "artistIds": [
+        1315368
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31694067,
+      "releaseId": 7835756,
+      "position": 1,
+      "title": "Chasing A Dream",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": "F Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "3:44",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/chasing-a-dream/31694067",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31694285,
+      "releaseId": 7835870,
+      "position": 1,
+      "title": "Dark Hearts",
+      "mix": "Original Mix",
+      "bpm": 135,
+      "key": "F Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:19",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/dark-hearts/31694285",
+      "spotifyUrl": null,
+      "artistIds": [
+        996078
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31694286,
+      "releaseId": 7835870,
+      "position": 2,
+      "title": "La Noche",
+      "mix": "Original Mix",
+      "bpm": 141,
+      "key": "E Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "5:00",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/la-noche/31694286",
+      "spotifyUrl": null,
+      "artistIds": [
+        996078
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
     }
   ]
 }
