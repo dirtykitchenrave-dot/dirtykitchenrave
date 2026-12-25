@@ -2269,6 +2269,18 @@
       "bio": null,
       "links": {},
       "roster": false
+    },
+    {
+      "id": 2534035,
+      "slug": "kajika",
+      "name": "Kajika",
+      "image": "https://geo-media.beatport.com/image_size/{w}x{h}/ab2d1d04-233d-4b08-8234-9782b34dcab8.jpg",
+      "country": null,
+      "bio": null,
+      "links": {
+        "beatport": "https://www.beatport.com/artist/kajika/2534035"
+      },
+      "roster": false
     }
   ],
   "releases": [
@@ -13617,6 +13629,52 @@
       "series": null,
       "links": {
         "beatport": "https://www.beatport.com/release/dark-hearts-la-noche/7835870"
+      },
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": 7766452,
+      "slug": "dkr0395-making-it-that-easy",
+      "catalog": "DKR0395",
+      "title": "Making It That Easy",
+      "type": "single",
+      "releaseDate": "2026-12-18",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/76013c97-1697-464f-a382-058544cc9143.jpg",
+      "genres": [
+        "UK Garage / Bassline"
+      ],
+      "artistIds": [
+        1048007
+      ],
+      "remixerIds": [],
+      "upc": null,
+      "series": null,
+      "links": {
+        "beatport": "https://www.beatport.com/release/making-it-that-easy/7766452"
+      },
+      "note": null,
+      "featured": false
+    },
+    {
+      "id": 7837395,
+      "slug": "dkr0411-deep-dive-new-day",
+      "catalog": "DKR0411",
+      "title": "Deep Dive / New Day",
+      "type": "ep",
+      "releaseDate": "2027-01-21",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/485537cc-d42a-4a88-86df-f6b7bc4004cc.jpg",
+      "genres": [
+        "Progressive House"
+      ],
+      "artistIds": [
+        2534035
+      ],
+      "remixerIds": [],
+      "upc": null,
+      "series": null,
+      "links": {
+        "beatport": "https://www.beatport.com/release/deep-dive-new-day/7837395"
       },
       "note": null,
       "featured": false
@@ -48488,6 +48546,66 @@
       "spotifyUrl": null,
       "artistIds": [
         996078
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31475812,
+      "releaseId": 7766452,
+      "position": 1,
+      "title": "Making It That Easy",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": "D Minor",
+      "genre": "UK Garage / Bassline",
+      "length": "4:00",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/making-it-that-easy/31475812",
+      "spotifyUrl": null,
+      "artistIds": [
+        1048007
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31698000,
+      "releaseId": 7837395,
+      "position": 1,
+      "title": "Deep Dive",
+      "mix": "Original Mix",
+      "bpm": 135,
+      "key": "A Minor",
+      "genre": "Progressive House",
+      "length": "5:16",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/deep-dive/31698000",
+      "spotifyUrl": null,
+      "artistIds": [
+        2534035
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31698001,
+      "releaseId": 7837395,
+      "position": 2,
+      "title": "New Day",
+      "mix": "Original Mix",
+      "bpm": 135,
+      "key": "A Minor",
+      "genre": "Progressive House",
+      "length": "5:44",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/new-day/31698001",
+      "spotifyUrl": null,
+      "artistIds": [
+        2534035
       ],
       "remixerIds": [],
       "tidalUrl": null
