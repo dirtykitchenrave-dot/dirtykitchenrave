@@ -13340,7 +13340,9 @@
       "type": "single",
       "releaseDate": "2027-01-14",
       "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/a6f67f94-286e-4d2e-a99e-aa8590939880.jpg",
-      "genres": [],
+      "genres": [
+        "Breaks / Breakbeat / UK Bass"
+      ],
       "artistIds": [
         9783,
         767559,
@@ -13550,7 +13552,9 @@
       "type": "single",
       "releaseDate": "2027-01-05",
       "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/a7aaca0d-efcd-43b2-9026-7f7259476fa3.jpg",
-      "genres": [],
+      "genres": [
+        "Breaks / Breakbeat / UK Bass"
+      ],
       "artistIds": [
         30700,
         1092455
@@ -47745,7 +47749,7 @@
       "remixerIds": []
     },
     {
-      "id": -39701,
+      "id": 31543345,
       "releaseId": 7788021,
       "position": 1,
       "title": "Drive",
@@ -47756,7 +47760,7 @@
       "length": null,
       "isrc": null,
       "sampleUrl": null,
-      "beatportUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/drive/31543345",
       "spotifyUrl": null,
       "artistIds": [
         1315368
@@ -47764,7 +47768,7 @@
       "remixerIds": []
     },
     {
-      "id": -39702,
+      "id": 31543346,
       "releaseId": 7788021,
       "position": 2,
       "title": "Dance Patrol",
@@ -47775,7 +47779,7 @@
       "length": null,
       "isrc": null,
       "sampleUrl": null,
-      "beatportUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/dance-patrol/31543346",
       "spotifyUrl": null,
       "artistIds": [
         1315368
@@ -47783,7 +47787,7 @@
       "remixerIds": []
     },
     {
-      "id": -39703,
+      "id": 31543347,
       "releaseId": 7788021,
       "position": 3,
       "title": "The Abyss",
@@ -47794,7 +47798,7 @@
       "length": null,
       "isrc": null,
       "sampleUrl": null,
-      "beatportUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/the-abyss/31543347",
       "spotifyUrl": null,
       "artistIds": [
         1315368
@@ -47802,7 +47806,7 @@
       "remixerIds": []
     },
     {
-      "id": -39704,
+      "id": 31543348,
       "releaseId": 7788021,
       "position": 4,
       "title": "Move",
@@ -47813,7 +47817,7 @@
       "length": null,
       "isrc": null,
       "sampleUrl": null,
-      "beatportUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/move/31543348",
       "spotifyUrl": null,
       "artistIds": [
         1315368
@@ -47845,9 +47849,9 @@
       "position": 1,
       "title": "Elevate",
       "mix": "Extended Mix",
-      "bpm": null,
-      "key": null,
-      "genre": null,
+      "bpm": 134,
+      "key": "Ab Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
       "length": "4:47",
       "isrc": null,
       "sampleUrl": null,
@@ -48074,18 +48078,18 @@
       ]
     },
     {
-      "id": -40601,
+      "id": 31646630,
       "releaseId": 7820111,
       "position": 1,
       "title": "Sense",
       "mix": "Original Mix",
-      "bpm": null,
-      "key": null,
-      "genre": null,
-      "length": null,
+      "bpm": 68,
+      "key": "E Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "3:23",
       "isrc": null,
       "sampleUrl": null,
-      "beatportUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/sense/31646630",
       "spotifyUrl": null,
       "artistIds": [
         30700,
