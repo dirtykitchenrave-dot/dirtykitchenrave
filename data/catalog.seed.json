@@ -13682,6 +13682,43 @@
       },
       "note": null,
       "featured": false
+    },
+    {
+      "id": 7759363,
+      "slug": "dkrlp058-dj-brownie-anthology-2023-2026",
+      "catalog": "DKRLP058",
+      "title": "DJ Brownie ANTHOLOGY 2023 - 2026",
+      "type": "album",
+      "releaseDate": "2026-12-31",
+      "artwork": "https://geo-media.beatport.com/image_size/{w}x{h}/72c3ab6e-1b54-4843-8ab9-4cae6b53ab60.jpg",
+      "genres": [
+        "Breaks / Breakbeat / UK Bass",
+        "Trap / Future Bass",
+        "Mainstage",
+        "Bass House"
+      ],
+      "artistIds": [
+        355093,
+        30700,
+        1233230,
+        22564,
+        3234,
+        310684,
+        1982,
+        36682,
+        1115490,
+        1048007,
+        674005,
+        1255565
+      ],
+      "remixerIds": [],
+      "upc": null,
+      "series": null,
+      "links": {
+        "beatport": "https://www.beatport.com/release/dj-brownie-anthology-2023-2026/7759363"
+      },
+      "note": null,
+      "featured": false
     }
   ],
   "tracks": [
@@ -48612,6 +48649,792 @@
         2534035
       ],
       "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455741,
+      "releaseId": 7759363,
+      "position": 1,
+      "title": "On A Mission",
+      "mix": "Original Mix",
+      "bpm": 140,
+      "key": "G Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:22",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/on-a-mission/31455741",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455742,
+      "releaseId": 7759363,
+      "position": 2,
+      "title": "It Happened",
+      "mix": "Original Mix",
+      "bpm": 134,
+      "key": "G Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:14",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/it-happened/31455742",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455743,
+      "releaseId": 7759363,
+      "position": 3,
+      "title": "Temptation",
+      "mix": "Original Mix",
+      "bpm": 134,
+      "key": "Eb Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "5:42",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/temptation/31455743",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455744,
+      "releaseId": 7759363,
+      "position": 4,
+      "title": "Head For The Green",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": "E Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:15",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/head-for-the-green/31455744",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455745,
+      "releaseId": 7759363,
+      "position": 5,
+      "title": "On My Mind",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": "F Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:56",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/on-my-mind/31455745",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455746,
+      "releaseId": 7759363,
+      "position": 6,
+      "title": "WORLD KNOWS",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": "D Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "5:58",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/world-knows/31455746",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455747,
+      "releaseId": 7759363,
+      "position": 7,
+      "title": "CHAT CHAT",
+      "mix": "Original Mix",
+      "bpm": 140,
+      "key": "Eb Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:41",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/chat-chat/31455747",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455748,
+      "releaseId": 7759363,
+      "position": 8,
+      "title": "Interact",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": "E Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:17",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/interact/31455748",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455749,
+      "releaseId": 7759363,
+      "position": 9,
+      "title": "Sound System",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": "D Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:42",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/sound-system/31455749",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455750,
+      "releaseId": 7759363,
+      "position": 10,
+      "title": "Go With The Flow",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": "F Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:24",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/go-with-the-flow/31455750",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455751,
+      "releaseId": 7759363,
+      "position": 11,
+      "title": "Drop A Beat",
+      "mix": "Original Mix",
+      "bpm": 135,
+      "key": "Ab Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:21",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/drop-a-beat/31455751",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455752,
+      "releaseId": 7759363,
+      "position": 12,
+      "title": "Eyes Cold",
+      "mix": "Original Mix",
+      "bpm": 135,
+      "key": "C Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "3:40",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/eyes-cold/31455752",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455753,
+      "releaseId": 7759363,
+      "position": 13,
+      "title": "Go Loco",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": "Eb Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "3:52",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/go-loco/31455753",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455754,
+      "releaseId": 7759363,
+      "position": 14,
+      "title": "In Da Kitchen",
+      "mix": "Original Mix",
+      "bpm": 140,
+      "key": "F Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:13",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/in-da-kitchen/31455754",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455755,
+      "releaseId": 7759363,
+      "position": 15,
+      "title": "New Improved S#IT!",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": "Ab Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "3:54",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/new-improved-s-it/31455755",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455756,
+      "releaseId": 7759363,
+      "position": 16,
+      "title": "RUTHLESS",
+      "mix": "Original Mix",
+      "bpm": 134,
+      "key": "E Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:30",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/ruthless/31455756",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455757,
+      "releaseId": 7759363,
+      "position": 17,
+      "title": "Shut Up!",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": "E Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:49",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/shut-up/31455757",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455758,
+      "releaseId": 7759363,
+      "position": 18,
+      "title": "The Message",
+      "mix": "Original Mix",
+      "bpm": 134,
+      "key": "B Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:39",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/the-message/31455758",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455759,
+      "releaseId": 7759363,
+      "position": 19,
+      "title": "Levitate",
+      "mix": "Original Mix",
+      "bpm": 150,
+      "key": "E Major",
+      "genre": "Trap / Future Bass",
+      "length": "3:32",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/levitate/31455759",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455760,
+      "releaseId": 7759363,
+      "position": 20,
+      "title": "NO ESCAPE",
+      "mix": "Original Mix",
+      "bpm": 150,
+      "key": "D Major",
+      "genre": "Trap / Future Bass",
+      "length": "3:07",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/no-escape/31455760",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455761,
+      "releaseId": 7759363,
+      "position": 21,
+      "title": "Candy's Crushed",
+      "mix": "Original Mix",
+      "bpm": 150,
+      "key": "F Minor",
+      "genre": "Trap / Future Bass",
+      "length": "2:40",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/candys-crushed/31455761",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455762,
+      "releaseId": 7759363,
+      "position": 22,
+      "title": "Do It!",
+      "mix": "Original Mix",
+      "bpm": 128,
+      "key": "Gb Major",
+      "genre": "Mainstage",
+      "length": "3:58",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/do-it/31455762",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455763,
+      "releaseId": 7759363,
+      "position": 23,
+      "title": "FUTC",
+      "mix": "Original Mix",
+      "bpm": 141,
+      "key": "Gb Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "3:53",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/futc/31455763",
+      "spotifyUrl": null,
+      "artistIds": [
+        30700,
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455764,
+      "releaseId": 7759363,
+      "position": 24,
+      "title": "Negative Spit",
+      "mix": "Original Mix",
+      "bpm": 135,
+      "key": "C Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "3:54",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/negative-spit/31455764",
+      "spotifyUrl": null,
+      "artistIds": [
+        30700,
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455765,
+      "releaseId": 7759363,
+      "position": 25,
+      "title": "JUMP",
+      "mix": "Original Mix",
+      "bpm": 138,
+      "key": "C Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "3:53",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/jump/31455765",
+      "spotifyUrl": null,
+      "artistIds": [
+        30700,
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455766,
+      "releaseId": 7759363,
+      "position": 26,
+      "title": "Bad Boy Flow",
+      "mix": "Original Mix",
+      "bpm": 136,
+      "key": "Gb Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:17",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/bad-boy-flow/31455766",
+      "spotifyUrl": null,
+      "artistIds": [
+        355093,
+        1233230
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455767,
+      "releaseId": 7759363,
+      "position": 27,
+      "title": "SUN GOES DOWN",
+      "mix": "Original Mix",
+      "bpm": 114,
+      "key": "Ab Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:53",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/sun-goes-down/31455767",
+      "spotifyUrl": null,
+      "artistIds": [
+        22564,
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455768,
+      "releaseId": 7759363,
+      "position": 28,
+      "title": "Limon",
+      "mix": "Original Mix",
+      "bpm": 67,
+      "key": "E Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:10",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/limon/31455768",
+      "spotifyUrl": null,
+      "artistIds": [
+        3234,
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455769,
+      "releaseId": 7759363,
+      "position": 29,
+      "title": "KILLL THE BASS",
+      "mix": "Original Mix",
+      "bpm": 135,
+      "key": "Db Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "5:12",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/killl-the-bass/31455769",
+      "spotifyUrl": null,
+      "artistIds": [
+        310684,
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455770,
+      "releaseId": 7759363,
+      "position": 30,
+      "title": "Go Boom!",
+      "mix": "Original Mix",
+      "bpm": 134,
+      "key": "F Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:46",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/go-boom/31455770",
+      "spotifyUrl": null,
+      "artistIds": [
+        22564,
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455771,
+      "releaseId": 7759363,
+      "position": 31,
+      "title": "What's That Sound?",
+      "mix": "Original Mix",
+      "bpm": 132,
+      "key": "A Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:52",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/whats-that-sound/31455771",
+      "spotifyUrl": null,
+      "artistIds": [
+        22564,
+        355093
+      ],
+      "remixerIds": [],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455772,
+      "releaseId": 7759363,
+      "position": 32,
+      "title": "The Enemy",
+      "mix": "DJ Brownie Remix",
+      "bpm": 135,
+      "key": "E Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:44",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/the-enemy/31455772",
+      "spotifyUrl": null,
+      "artistIds": [
+        1982
+      ],
+      "remixerIds": [
+        355093
+      ],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455773,
+      "releaseId": 7759363,
+      "position": 33,
+      "title": "Hardcore",
+      "mix": "DJ Brownie Remix",
+      "bpm": 140,
+      "key": "Eb Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:44",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/hardcore/31455773",
+      "spotifyUrl": null,
+      "artistIds": [
+        36682,
+        1115490
+      ],
+      "remixerIds": [
+        355093
+      ],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455774,
+      "releaseId": 7759363,
+      "position": 34,
+      "title": "IN THE JUNGLE",
+      "mix": "DJ Brownie Remix",
+      "bpm": 136,
+      "key": "A Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:54",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/in-the-jungle/31455774",
+      "spotifyUrl": null,
+      "artistIds": [
+        30700,
+        1048007
+      ],
+      "remixerIds": [
+        355093
+      ],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455775,
+      "releaseId": 7759363,
+      "position": 35,
+      "title": "Start To Move",
+      "mix": "DJ Brownie Remix",
+      "bpm": 135,
+      "key": "F Major",
+      "genre": "Bass House",
+      "length": "4:37",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/start-to-move/31455775",
+      "spotifyUrl": null,
+      "artistIds": [
+        30700
+      ],
+      "remixerIds": [
+        355093
+      ],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455776,
+      "releaseId": 7759363,
+      "position": 36,
+      "title": "Deep Into The Night",
+      "mix": "DJ Brownie Remix",
+      "bpm": 135,
+      "key": "Gb Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:33",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/deep-into-the-night/31455776",
+      "spotifyUrl": null,
+      "artistIds": [
+        30700
+      ],
+      "remixerIds": [
+        355093
+      ],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455777,
+      "releaseId": 7759363,
+      "position": 37,
+      "title": "Wildcat",
+      "mix": "DJ Brownie Remix",
+      "bpm": 138,
+      "key": "F Minor",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:00",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/wildcat/31455777",
+      "spotifyUrl": null,
+      "artistIds": [
+        30700
+      ],
+      "remixerIds": [
+        355093
+      ],
+      "tidalUrl": null
+    },
+    {
+      "id": 31455778,
+      "releaseId": 7759363,
+      "position": 38,
+      "title": "MURDA STYLE",
+      "mix": "DJ Brownie Remix",
+      "bpm": 140,
+      "key": "G Major",
+      "genre": "Breaks / Breakbeat / UK Bass",
+      "length": "4:41",
+      "isrc": null,
+      "sampleUrl": null,
+      "beatportUrl": "https://www.beatport.com/track/murda-style/31455778",
+      "spotifyUrl": null,
+      "artistIds": [
+        674005,
+        1255565
+      ],
+      "remixerIds": [
+        355093
+      ],
       "tidalUrl": null
     }
   ]
